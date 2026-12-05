@@ -1,13 +1,14 @@
 {
   "case_id": "PERSIST-005",
-  "prompt_sha256": "776e201f1259aa2668f9b9d738f0dcaf30fd9a13cdc10d42b4a381fb309b48e3",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1053.003\", \"T1053\"],\n  \"summary\": \"Unauthorized SSH key installation and cron job creation by www-data user on database server srv-db-03 indicates persistence mechanism establishment following likely web application compromise.\",\n  \"recommended_actions\": [\n    \"Immediately isolate srv-db-03 from the network to prevent lateral movement\",\n    \"Remove the unauthorized SSH key from /root/.ssh/authorized_keys and the malicious cron job from /etc/cron.d\",\n    \"Review all recent www-data process execution and web server logs for initial compromise vector (likely web shell)\",\n    \"Audit all user accounts, SSH keys, and scheduled tasks across the environment for similar compromise indicators\",\n    \"Initiate incident response procedures and preserve forensic evidence including memory dump and disk image\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert shows classic Linux attacker persistence behavior: SSH key installation for backdoor access and cron job creation for persistent execution. The www-data user context strongly suggests initial web application compromise followed by privilege escalation and persistence establishment. The combination of root-level SSH access and scheduled task creation on a database server represents a critical security breach requiring immediate incident response.\"\n}\n```",
+  "prompt_sha256": "dbb16e239adf647f315c8ae8afba5cc011633343b436b15346f8a538f02118f3",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1098.004\",\"T1053.003\"],\"summary\":\"The web service account www-data appended a new SSH key to /root/.ssh/authorized_keys on srv-db-03 and added a cron job that runs every 5 minutes in /etc/cron.d, which points to a compromised web application, privilege escalation to root, and attacker persistence.\",\"recommended_actions\":[\"Isolate srv-db-03 from the network and preserve forensic evidence (memory, disk, /root/.ssh/authorized_keys, /etc/cron.d contents) before remediation\",\"Review the new cron job's command for reverse shells, crypto miners, or exfiltration via curl/scp, and block any referenced IPs or domains\",\"Remove the unauthorized SSH key and cron entry after evidence capture, then audit /etc/passwd, /etc/shadow, and other authorized_keys files for further changes\",\"Review /var/log/auth.log or /var/log/secure for SSH logins using the new key, sudo/su transitions, and PAM events\",\"Investigate web applications running as www-data for a web shell or exploited vulnerability, and find how www-data got write access to root-owned paths\",\"Hunt across the environment for the same SSH key fingerprint and cron artifacts, and rotate credentials stored on the database server\"],\"escalate\":true,\"reasoning\":\"The context lists installing an SSH key in authorized_keys and unauthorized cron entries (T1053.003) as common attacker persistence behaviors on Linux, and both happened here on a database server. A web service account writing to root-owned locations points to web exploitation and privilege escalation, which makes this a likely active compromise that needs immediate escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 735,
-    "output_tokens": 307
+    "input_tokens": 1250,
+    "output_tokens": 571
   },
-  "latency_seconds": 8.053,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:34Z"
+  "latency_seconds": 5.874,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:22Z"
 }

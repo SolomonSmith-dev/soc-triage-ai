@@ -1,13 +1,14 @@
 {
   "case_id": "RANSOM-004",
-  "prompt_sha256": "1a9fa38bf8f9e2e1258d0a433ac393c89831938b25b588c021fa30a3b384d4a8",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1486\", \"T1490\"],\n  \"summary\": \"Active BlackCat/ALPHV ransomware encryption in progress on file server FS-01 with 12,000 files encrypted in 10 minutes and backup destruction on BK-01.\",\n  \"recommended_actions\": [\n    \"Immediately isolate FS-01 and BK-01 from the network to prevent lateral spread\",\n    \"Identify and contain any other hosts showing high file modification rates or SMB connections to/from FS-01\",\n    \"Engage incident response team and executive leadership for ransomware response procedures\",\n    \"Preserve forensic evidence including ransom notes, system memory, and network connection logs\",\n    \"Verify integrity of offline/offsite backups before attempting any recovery\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert matches multiple high-confidence indicators of active ransomware encryption from the threat intelligence: .blackcat extension associated with BlackCat/ALPHV ransomware family, mass file modifications (12,000 files in 10 minutes exceeds the thousands per minute threshold), ransom notes in every share, and deliberate backup destruction 15 minutes prior to encryption. The backup server compromise indicates sophisticated attacker behavior targeting recovery capabilities before deploying encryption payload.\"\n}\n```",
+  "prompt_sha256": "402995f97815f98342c4ba3ede3eac14c2953b6e7e09654bba5fb2cbde1eb427",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1486\",\"T1490\"],\"summary\":\"Active BlackCat/ALPHV ransomware encryption on file server FS-01: 12,000 files were renamed to .blackcat in 10 minutes and ransom notes appeared in every share, 15 minutes after backup server BK-01 lost its repository volume, which suggests backups were deliberately destroyed.\",\"recommended_actions\":[\"Immediately isolate FS-01 and BK-01 from the network and disable SMB access to the affected shares to halt further encryption\",\"Activate the incident response plan and escalate to IR leadership as a major ransomware incident\",\"Identify the source host and account of the SMB write activity and the BK-01 volume deletion, then disable or reset the compromised credentials, including privileged and service accounts\",\"Verify that offline or immutable backups exist and protect them from further tampering\",\"Hunt across the environment for other hosts showing mass file renames, ransom notes, or CPU spikes\",\"Investigate for prior data exfiltration given BlackCat's triple extortion model and the typical 7-30 day dwell time\",\"Preserve forensic evidence, including memory, logs, and a ransom note sample, before remediation\"],\"escalate\":true,\"reasoning\":\"The alert matches the context's encryption-phase indicators: thousands of file modifications per minute, the BlackCat-specific .blackcat extension, and ransom notes in every directory, all tied to the BlackCat/ALPHV family. The loss of the backup repository just before encryption indicates deliberate recovery inhibition, and the multi-stage behavior described in the context means exfiltration may already have occurred.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 926,
-    "output_tokens": 327
+    "input_tokens": 1516,
+    "output_tokens": 557
   },
-  "latency_seconds": 8.032,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:53Z"
+  "latency_seconds": 5.381,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:38Z"
 }

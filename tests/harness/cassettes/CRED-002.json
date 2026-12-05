@@ -1,13 +1,14 @@
 {
   "case_id": "CRED-002",
-  "prompt_sha256": "d9d01037d15b48e5efb2e0f3f8f46767ba328485ba9cb375abe853da1fb1e2ae",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1003\", \"T1003.001\"],\n  \"summary\": \"Unsigned process 'updater.exe' accessed LSASS memory on domain controller DC-01 with full access rights, consistent with credential dumping activity.\",\n  \"recommended_actions\": [\n    \"Immediately isolate DC-01 from the network to prevent lateral movement\",\n    \"Capture memory dump of DC-01 and collect updater.exe for malware analysis\",\n    \"Review process creation logs (Sysmon Event ID 1) to identify parent process and execution chain of updater.exe\",\n    \"Audit all privileged account activity and reset credentials for accounts that authenticated to DC-01\",\n    \"Search for updater.exe across other systems and check for indicators of compromise\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert matches T1003.001 LSASS Memory dumping with high fidelity. The unsigned process from C:\\\\Users\\\\Public accessed LSASS with 0x1FFFFF (PROCESS_ALL_ACCESS) on a domain controller, which is a critical indicator of credential theft. The threat intelligence context explicitly identifies suspicious access to LSASS handle as a critical severity indicator enabling broad lateral movement.\"\n}\n```",
+  "prompt_sha256": "0ad93f2a7b70a6bad9e1e0aaeefa89a60e2bec070be89372c970e951ba9efffe",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1003.001\"],\"summary\":\"Unsigned process 'updater.exe' running from C:\\\\Users\\\\Public on domain controller DC-01 opened lsass.exe with full access rights (0x1FFFFF), consistent with LSASS credential dumping.\",\"recommended_actions\":[\"Isolate DC-01 from the network or restrict it to essential DC traffic while preserving forensic state\",\"Acquire updater.exe and memory artifacts, collect the file hash, and check its parent process, origin, and any network connections (Sysmon Event IDs 1, 3, 11)\",\"Hunt for related activity, including NTDS.dit extraction, volume shadow copy creation, or DCSync attempts on domain controllers\",\"Initiate credential reset procedures for privileged accounts, including a double krbtgt reset if compromise is confirmed\",\"Escalate to Tier 2/IR for full domain compromise assessment\"],\"escalate\":true,\"reasoning\":\"The context lists suspicious access to the LSASS handle as a key indicator of T1003.001 LSASS Memory dumping, and an unsigned binary in a world-writable path requesting full access (0x1FFFFF) matches that pattern. Because this occurred on a domain controller, the context's guidance applies: compromised credentials enable broad lateral movement, so severity is critical and escalation is required.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 866,
-    "output_tokens": 316
+    "input_tokens": 1423,
+    "output_tokens": 469
   },
-  "latency_seconds": 7.744,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:42Z"
+  "latency_seconds": 4.985,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:37Z"
 }

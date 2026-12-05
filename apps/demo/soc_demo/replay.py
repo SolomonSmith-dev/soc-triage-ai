@@ -102,7 +102,7 @@ class CachedClient:
         usage = SimpleNamespace(input_tokens=rec.input_tokens, output_tokens=rec.output_tokens)
         if rec.response_text is None:
             return SimpleNamespace(content=[], usage=usage)
-        return SimpleNamespace(content=[SimpleNamespace(text=rec.response_text)], usage=usage)
+        return SimpleNamespace(content=[SimpleNamespace(text=rec.response_text, type="text")], usage=usage)
 
     def begin(self) -> None:
         self._local.called, self._local.recording = False, None

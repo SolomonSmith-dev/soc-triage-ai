@@ -1,13 +1,14 @@
 {
   "case_id": "NOISE-001",
-  "prompt_sha256": "fc6e7c8d61f6234b40f24d1939c9357a027931f9e4bed48efb9db6c49471de24",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Multiple file servers exhibiting high-volume file modification activity consistent with active ransomware encryption phase.\",\n  \"recommended_actions\": [\n    \"Immediately isolate affected file servers from the network to prevent further encryption and potential lateral spread\",\n    \"Check for presence of ransom notes (README.txt, HOW_TO_DECRYPT.txt, DECRYPT_INFO.html) and file extension changes (.lockbit, .blackcat, .akira, .clop)\",\n    \"Identify and investigate the initial access vector and any lateral movement indicators including unusual SMB write activity sources\",\n    \"Engage incident response team and initiate ransomware response playbook\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"The alert matches critical ransomware encryption phase indicators from threat intelligence: thousands of file modifications per minute per host across multiple file servers. This pattern is a definitive sign of active ransomware execution requiring immediate containment. No MITRE technique IDs were provided in the threat intelligence context for ransomware encryption behavior.\",\n  \"confidence_note\": \"High confidence based on direct correlation with documented ransomware encryption patterns\"\n}\n```",
+  "prompt_sha256": "8d00542bcf88affd5882fb1127eb5b3c17b508a132927d8842f29722613fa7c1",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1486\"],\"summary\":\"Multiple file servers are showing thousands of file modifications per minute, which matches the ransomware encryption-phase indicators in the threat intelligence.\",\"recommended_actions\":[\"Immediately isolate the affected file servers from the network to stop further encryption and spread\",\"Check affected shares for ransomware-specific extensions (.lockbit, .blackcat, .akira, .clop) and ransom notes such as README.txt or HOW_TO_DECRYPT.txt\",\"Identify the source accounts and hosts behind the SMB write activity and disable compromised accounts\",\"Look for lateral movement (psexec, smbexec, wmiexec, RDP, WinRM) and credential access such as LSASS access or volume shadow copy activity\",\"Verify that backups are intact and protected, and preserve forensic evidence before remediation\",\"Escalate to incident response and invoke the ransomware playbook\"],\"escalate\":true,\"reasoning\":\"The threat intelligence lists thousands of file modifications per minute per host as an encryption-phase ransomware indicator, and it is occurring on multiple file servers at once, which is consistent with Data Encrypted for Impact (T1486). Confidence is medium because the alert does not yet confirm extension changes or ransom notes, but the scale and potential impact warrant immediate containment and escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 800,
-    "output_tokens": 291
+    "input_tokens": 1356,
+    "output_tokens": 468
   },
-  "latency_seconds": 6.788,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:05Z"
+  "latency_seconds": 4.321,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:04Z"
 }

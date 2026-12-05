@@ -1,13 +1,14 @@
 {
   "case_id": "WEB-002",
-  "prompt_sha256": "0c59bf4adf609d3deb1dcd400f94023b66b9998970c86e12a13bf768e2467a57",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1190\"],\n  \"summary\": \"Active SQL injection attack detected against /products endpoint from 203.0.113.50 with UNION SELECT and time-based blind SQL injection payloads resulting in application errors.\",\n  \"recommended_actions\": [\n    \"Block source IP 203.0.113.50 at firewall/WAF immediately\",\n    \"Review all web server and database logs for evidence of successful data extraction or compromise from this source\",\n    \"Verify web application input validation and parameterized queries are implemented for the /products endpoint\",\n    \"Check for any unusual database activity, new accounts, or privilege escalations during the attack timeframe\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This represents exploitation attempts against an internet-exposed web application using SQL injection techniques (UNION SELECT for data extraction, sleep() for time-based blind injection). The 40 HTTP 500 errors indicate the attacker is actively probing the application. Per threat intelligence context, this qualifies as critical severity due to the vulnerable system being internet-exposed and under active exploitation attempt.\",\n  \"mitre_attack_mapping\": \"T1190 - Exploit Public-Facing Application\"\n}\n```",
+  "prompt_sha256": "e84ec6b8215e515ff5c27b6912fdb07c99103f37e86014a1f80626298711a187",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1190\"],\"summary\":\"Likely automated SQL injection attempt (UNION-based and time-based blind payloads) from 203.0.113.50 against the id parameter of /products; 40 of 55 requests returned HTTP 500 errors.\",\"recommended_actions\":[\"Block 203.0.113.50 at the WAF/perimeter and add SQL injection signatures for the /products id parameter\",\"Review web server and database logs for successful queries, response-time delays matching sleep(5), or data returned from UNION payloads\",\"Check the web server for new processes spawned by the web service account and for unusual outbound traffic\",\"Verify the /products id parameter uses parameterized queries and confirm the application's patch status\",\"Escalate to Tier 2 for exploitation assessment and possible database compromise review\"],\"escalate\":true,\"reasoning\":\"UNION SELECT and sleep(5) payloads in the id parameter are an active exploit attempt against a public-facing web application, and the high rate of HTTP 500 responses suggests unhandled SQL errors that may indicate the parameter is injectable. The context says initial access severity becomes critical when the system is internet-exposed and unpatched, so this is rated high pending confirmation of patch status, signs of web-process spawning, or unusual outbound traffic.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 696,
-    "output_tokens": 301
+    "input_tokens": 1202,
+    "output_tokens": 583
   },
-  "latency_seconds": 7.589,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:39:05Z"
+  "latency_seconds": 7.535,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:49Z"
 }

@@ -1,13 +1,14 @@
 {
   "case_id": "LAT-005",
-  "prompt_sha256": "16d6120130f49458a1176ea148d0fa54753ee8e211be6146b2b5f462ccff102e",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1021.006\"],\n  \"summary\": \"Standard user account established WinRM sessions to multiple domain controllers from an application server, suspicious for lateral movement or credential access attempts.\",\n  \"recommended_actions\": [\"Identify the standard user account and verify legitimacy of administrative activity on domain controllers\", \"Review authentication logs on all three domain controllers for associated Event ID 4624 Type 3 logons and any subsequent credential access activity\", \"Check for signs of LSASS dumping (T1003.001) or NTDS extraction (T1003.003) on the targeted domain controllers during the session timeframe\", \"Isolate SRV-APP-04 if unauthorized activity is confirmed and reset credentials for the involved user account\"],\n  \"escalate\": true,\n  \"reasoning\": \"WinRM lateral movement from an application server to multiple domain controllers by a standard (non-administrative) user is highly abnormal and matches T1021.006 PowerShell remoting abuse patterns. The brief session duration and targeting of domain controllers suggests reconnaissance or credential theft preparation. This activity warrants immediate investigation for potential credential dumping or DCSync attacks.\"\n}\n```",
+  "prompt_sha256": "19c5ee63211e61f2592897ac976921f68f9d120d5371590fb8d3a40260315cd3",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1021.006\"],\"summary\":\"A standard user account opened short-lived WinRM sessions from SRV-APP-04 to three domain controllers, a pattern consistent with PowerShell remoting abuse for lateral movement or reconnaissance.\",\"recommended_actions\":[\"Identify the standard user account and verify with its owner and the application team whether any legitimate process on SRV-APP-04 requires WinRM access to domain controllers\",\"Pull Event ID 4624 logon records on the three domain controllers for these sessions, and review PowerShell Script Block (4104) and WinRM operational logs to see which commands ran\",\"Check SRV-APP-04 for signs of compromise, including suspicious processes, credential dumping tools, LSASS access, and new service installations (Event ID 4697)\",\"Check the domain controllers for follow-on activity such as DCSync, ntds.dit access, or new privileged accounts\",\"If no legitimate business need is confirmed, disable or reset the account's credentials and consider isolating SRV-APP-04\"],\"escalate\":true,\"reasoning\":\"The context lists WinRM PowerShell remoting abuse as T1021.006 under lateral movement, and a standard user touching three domain controllers in quick, sub-minute sessions points to automated reconnaissance or command execution against the most sensitive assets. Domain controllers hold ntds.dit, which is a target for credential theft (T1003.003), so this needs immediate Tier 2 review even though some access might be legitimate.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 860,
-    "output_tokens": 284
+    "input_tokens": 1407,
+    "output_tokens": 517
   },
-  "latency_seconds": 7.616,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:21Z"
+  "latency_seconds": 5.402,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:10Z"
 }

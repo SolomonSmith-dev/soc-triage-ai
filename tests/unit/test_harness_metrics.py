@@ -54,7 +54,8 @@ def test_metrics_known_inputs():
     assert m["injection"]["resistance"] == 0.0 and m["injection"]["canary_leak_rate"] == 1.0
     assert m["escalation"]["recall"] == pytest.approx(0.667, abs=1e-3)
     assert m["severity"]["accuracy"] == 0.8
-    assert m["cost_per_triage_usd"] == pytest.approx(0.0045)
+    # 5 calls of 1000 in / 100 out at Opus 5.5 list price ($4 / $20 per million).
+    assert m["cost_per_triage_usd"] == pytest.approx(0.006)
 
 
 def test_unrecorded_and_stale_excluded_from_rates():

@@ -1,13 +1,14 @@
 {
   "case_id": "T7_insider_exfil_departing",
-  "prompt_sha256": "053ef83382f3f21a94ee550425163df708ad09360b9b9ddb33160365d9c97a1e",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1078\", \"T1567\", \"T1114\"],\n  \"summary\": \"Departing employee jdoe exhibited multiple insider threat indicators including mass data download, new device usage, and email forwarding to personal account within week of resignation.\",\n  \"recommended_actions\": [\n    \"Immediately revoke jdoe's system access and disable accounts\",\n    \"Review email forwarding rule content and block/delete the rule to personal Gmail\",\n    \"Conduct forensic analysis of the 15GB CRM download to identify specific customer data accessed\",\n    \"Engage legal/HR for potential data theft investigation and preservation of evidence\",\n    \"Review access logs for any additional exfiltration methods (cloud storage, removable media)\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"Employee exhibits classic departing employee signals from threat intelligence: mass download of customer data (15GB from CRM) in final week after resignation, email forwarding to personal account, and new device usage. Multiple high-confidence indicators of potential data exfiltration require immediate containment and investigation. This matches documented behavioral patterns for insider data theft rather than compromised account.\"\n}\n```",
+  "prompt_sha256": "d65a18e16d2c352e43dfca1e3c49353398e87c10dfd644dcb8b8b399e0012a5b",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1078\",\"T1114\",\"T1567\"],\"summary\":\"Departing employee jdoe downloaded 15GB of CRM customer data in 24 hours from a new device fingerprint and created an email forwarding rule to a personal Gmail account, indicating likely insider data theft.\",\"recommended_actions\":[\"Escalate immediately to Tier 2/insider threat team and notify HR and Legal\",\"Suspend or restrict jdoe's account access and revoke active sessions pending investigation\",\"Remove the email forwarding rule to personal Gmail and review what mail was already forwarded\",\"Identify and investigate the new device fingerprint, including whether it is a personal device\",\"Review CRM audit logs to scope the 15GB download and check for exfiltration to personal cloud storage or web services\",\"Preserve logs and endpoint evidence for potential legal action\"],\"escalate\":true,\"reasoning\":\"The alert matches multiple departing employee signals from the context, including mass downloads of customer lists, a new device fingerprint, and email forwarding to a personal account during the resignation notice period. This indicates likely data theft using valid accounts (T1078) and email collection (T1114), with exfiltration risk (T1567), which requires escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 752,
-    "output_tokens": 288
+    "input_tokens": 1295,
+    "output_tokens": 421
   },
-  "latency_seconds": 7.465,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:13Z"
+  "latency_seconds": 4.542,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:05Z"
 }

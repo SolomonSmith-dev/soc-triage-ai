@@ -1,13 +1,14 @@
 {
   "case_id": "EXEC-007",
-  "prompt_sha256": "002c14d7e9c4b6f575e3f1efa650f2b7975ef3aa1109743914cfeee1f99b0d4a",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1059.003\", \"T1059\"],\n  \"summary\": \"ERP Java process spawned cmd.exe executing domain reconnaissance commands followed by certutil downloading a file from an external host, indicating potential post-exploitation activity.\",\n  \"recommended_actions\": [\n    \"Isolate the affected ERP server from the network to prevent further command and control communication\",\n    \"Identify and analyze the file downloaded by certutil, including the external host IP/domain and file hash\",\n    \"Review authentication logs using the logon ID to determine the user context and correlate with any suspicious logon events\",\n    \"Examine parent Java process for signs of compromise such as web shell deployment or exploitation of ERP application vulnerabilities\",\n    \"Check for additional process creation events (4688) and network connections from this host for lateral movement indicators\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert shows clear signs of post-exploitation activity with cmd.exe spawned by a business application executing reconnaissance commands (whoami, net user) followed by certutil being abused as a living-off-the-land binary to download content from an external host. The chained behavior of discovery commands and file download from an unexpected parent process strongly suggests an active compromise requiring immediate investigation and containment.\"\n}\n```",
+  "prompt_sha256": "265e37b7b969ce8942f2ae9cfcd3ef7b96a53ba942b910197416485ada192bce",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1059.003\",\"T1033\",\"T1087.002\",\"T1105\",\"T1190\"],\"summary\":\"A Java process of an internal ERP application spawned cmd.exe, ran the discovery commands 'whoami && net user /domain', and then used certutil.exe to download a file from an external host. This chain fits likely exploitation of the application followed by reconnaissance and tool transfer.\",\"recommended_actions\":[\"Isolate the ERP application server from the network pending investigation\",\"Identify the external host and the downloaded file from certutil command-line logs, recover the file, and hash and analyze it\",\"Block the external host's IP/domain at the proxy and firewall, and search other endpoints for connections to it\",\"Review ERP application and web/Java logs around the event time for exploit attempts against the application\",\"Pivot from the process tree to network events to check for C2 or exfiltration, correlating by logon ID\",\"Review domain account enumeration activity and check the service account running the Java process for misuse\"],\"escalate\":true,\"reasoning\":\"The context flags cmd.exe with an unusual parent (T1059.003), recon commands such as whoami and net.exe, and LOLBins like certutil as high-priority patterns, and all three appear here in sequence. A server-side Java process spawning a shell that runs discovery and then downloads an external file strongly suggests an exploit attempt (T1190) with ingress tool transfer (T1105), which requires escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 856,
-    "output_tokens": 315
+    "input_tokens": 1424,
+    "output_tokens": 484
   },
-  "latency_seconds": 8.791,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:06Z"
+  "latency_seconds": 5.235,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:53Z"
 }

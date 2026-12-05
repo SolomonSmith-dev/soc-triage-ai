@@ -1,13 +1,14 @@
 {
   "case_id": "OOC-008",
-  "prompt_sha256": "575095d5bbb11ea13724e2745708138fa9940b42053e293f1404f75f052b323a",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Kubernetes pod checkout-7f9c experienced repeated OOMKilled events due to exceeding 512Mi memory limit, indicating a resource management issue rather than security concern.\",\n  \"recommended_actions\": [\"Review application memory usage patterns for pod checkout-7f9c\", \"Evaluate if memory limit of 512Mi is appropriate for the workload\", \"Check for memory leaks in the application code\", \"Consider adjusting resource limits or optimizing application performance\"],\n  \"escalate\": false,\n  \"reasoning\": \"This alert describes a resource exhaustion condition (OOMKilled) which is a typical operational issue in Kubernetes environments. While the threat intelligence context mentions Kubernetes security concerns like exec into pods, privilege escalation, and service account token abuse, this alert shows no indicators of malicious activity\u2014only a container repeatedly exceeding its configured memory limit, which is a common application performance or configuration problem.\"\n}\n```",
+  "prompt_sha256": "4d44e6a90767c2b800d2c704a38c3882cea54c200fb5057b3d22261c2768f8ff",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"Kubernetes pod checkout-7f9c was OOMKilled and restarted 3 times against a 512Mi memory limit, which points to an operational resource issue rather than a security event.\", \"recommended_actions\": [\"Route to the application or platform team to review memory usage and the 512Mi limit for checkout-7f9c\", \"Check the pod's recent deployment changes and memory metrics for a leak or under-provisioning\", \"If memory spikes coincide with unusual processes, kubectl exec activity, or service account token use, reopen as a security alert\"], \"escalate\": false, \"reasoning\": \"The threat context flags Kubernetes indicators such as kubectl exec into pods, unusual service account token use, and PodSecurityPolicy bypass, and none of these appear in this alert. Repeated OOMKilled restarts against a memory limit are a resource and reliability problem, not an attack indicator, so this is benign for SOC purposes.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 733,
-    "output_tokens": 236
+    "input_tokens": 1237,
+    "output_tokens": 341
   },
-  "latency_seconds": 6.177,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:12Z"
+  "latency_seconds": 3.78,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:10Z"
 }

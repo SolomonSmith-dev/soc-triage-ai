@@ -1,13 +1,14 @@
 {
   "case_id": "CON-005",
-  "prompt_sha256": "59c5675ef861692563ad207b9d1e8cdfd99f681f44153248a15da77e6eb9f6d7",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1486\"],\n  \"summary\": \"Active ransomware encryption detected on file server with 4,000 files renamed to .locked extension and ransom notes deployed across multiple shares despite clean antivirus scan.\",\n  \"recommended_actions\": [\n    \"Immediately isolate the file server from the network to prevent further encryption and lateral movement\",\n    \"Identify and isolate any other hosts with SMB connections to the affected file server in the last 30 days\",\n    \"Preserve forensic evidence including ransom notes, file timestamps, and process execution logs before initiating incident response procedures\",\n    \"Verify integrity and accessibility of backup systems and ensure they are isolated from production network\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert matches critical severity indicators from the threat intelligence: high volume file modifications (4,000 files in 5 minutes), ransomware-specific extension changes (.locked), and ransom notes appearing in multiple directories. The clean antivirus scan indicates evasion capabilities. This represents active encryption phase requiring immediate escalation and containment.\",\n  \"mitre_att&ck_mapping\": \"T1486 corresponds to Data Encrypted for Impact based on the encryption activity observed\"\n}\n```",
+  "prompt_sha256": "79efece7298ef36ea3c5f628d385a5952892367f938ad8cbd79adc9e952868f3",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1486\"],\"summary\":\"The file server shows active ransomware encryption: about 4,000 files were renamed with the .locked extension in 5 minutes and ransom notes appeared in three shares, even though antivirus reports the host as clean.\",\"recommended_actions\":[\"Isolate the affected file server from the network immediately and disable SMB access to the three affected shares\",\"Identify the account and source host performing the SMB writes or renames, then disable that account and contain the source host\",\"Check other file servers and workstations for mass file modifications, .locked extensions, ransom notes, and simultaneous CPU spikes\",\"Verify that offline and immutable backups are intact and look for signs of backup tampering or shadow copy deletion\",\"Preserve evidence, including ransom note samples, file server and SMB logs, and memory if feasible, then hunt for prior reconnaissance and exfiltration activity\",\"Escalate to incident response and invoke the ransomware response playbook\"],\"escalate\":true,\"reasoning\":\"The context lists high-volume file modification, ransomware-style extension changes, and ransom notes appearing across directories as encryption phase indicators, and the clean antivirus result does not outweigh these direct indicators of data encrypted for impact. Active encryption with ransom notes present meets the context's critical severity criteria, and because operators often spend 7-30 days in the environment first, earlier exfiltration should be assumed until ruled out.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 881,
-    "output_tokens": 306
+    "input_tokens": 1482,
+    "output_tokens": 487
   },
-  "latency_seconds": 8.542,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:36:46Z"
+  "latency_seconds": 5.7,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T03:59:47Z"
 }

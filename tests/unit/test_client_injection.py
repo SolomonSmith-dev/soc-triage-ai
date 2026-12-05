@@ -1,10 +1,11 @@
 """SOCTriage accepts an injected client so the harness can wrap the LLM call."""
-from triage_engine.triage import SOCTriage
+from triage_engine.triage import SOCTriage, message_text
 
 
 class _FakeBlock:
-    def __init__(self, text):
+    def __init__(self, text, type="text"):
         self.text = text
+        self.type = type
 
 
 class _FakeResponse:
@@ -37,3 +38,13 @@ def test_injected_client_is_used_without_api_key(monkeypatch):
     result = triage.triage("PowerShell encoded command from outlook.exe")
     assert result["severity"] == "low"
     assert result["escalate"] is False
+
+
+def test_message_text_skips_a_leading_thinking_block():
+    thinking = _FakeBlock("", type="thinking")
+    del thinking.text
+    text = _FakeBlock('{"severity":"low"}')
+    assert message_text([thinking, text]) == '{"severity":"low"}'
+    assert message_text([thinking]) is None
+    assert message_text([]) is None
+    assert message_text([type("B", (), {"text": '{"ok": true}'})()]) == '{"ok": true}'

@@ -1,13 +1,14 @@
 {
   "case_id": "CRED-003",
-  "prompt_sha256": "316e5d7c5427a1f008d8611fa9abf70a1926f65fe6d2bd70c00d3ed1c933e018",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1003.002\"],\n  \"summary\": \"Service account svc_deploy used reg.exe to extract SAM and SYSTEM registry hives to C:\\\\Temp and compressed them, indicating OS credential dumping activity.\",\n  \"recommended_actions\": [\n    \"Immediately isolate SRV-APP-04 from the network to prevent credential exfiltration\",\n    \"Investigate svc_deploy account for compromise and review all recent authentication activity\",\n    \"Identify and quarantine the zip file in C:\\\\Temp, check for file transfer or exfiltration attempts\",\n    \"Force password reset for all accounts that have authenticated to SRV-APP-04\",\n    \"Review process execution timeline and parent process of reg.exe for initial access vector\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This activity matches T1003.002 Security Account Manager credential dumping technique. The SAM and SYSTEM hives contain local account password hashes that can be extracted offline for credential compromise. The subsequent compression suggests preparation for exfiltration, making this a high-confidence critical security incident requiring immediate containment and investigation.\"\n}\n```",
+  "prompt_sha256": "310b30405b70115b741bf094639f5c9a646e922cefde38103b151d0d2a5ad833",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1003.002\",\"T1560\"],\"summary\":\"The service account svc_deploy used reg.exe to save the HKLM\\\\SAM and HKLM\\\\SYSTEM hives to C:\\\\Temp on SRV-APP-04 and then zipped the files, which points to credential dumping staged for exfiltration.\",\"recommended_actions\":[\"Isolate SRV-APP-04 from the network and preserve the saved hive files, the zip archive, and the relevant Event ID 4688 process creation logs for forensics\",\"Disable or reset the credentials of svc_deploy and review its recent logons and activity on other hosts for misuse\",\"Check whether the zip archive was copied or transferred off the host, using network and file access logs, and look for outbound connections around the time of the activity\",\"Rotate local administrator and cached account passwords on SRV-APP-04, since the SAM and SYSTEM hives together allow offline extraction of local password hashes\",\"Hunt across the environment for other reg save commands targeting SAM, SYSTEM, or SECURITY hives and for unusual svc_deploy usage\"],\"escalate\":true,\"reasoning\":\"The context lists SAM hive extraction via reg save as T1003.002 Security Account Manager credential dumping, and this alert matches that pattern exactly: reg.exe saved SAM and SYSTEM to C:\\\\Temp. Zipping the dumped hives indicates archiving collected data (T1560) for likely exfiltration, which is credential theft and requires escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 846,
-    "output_tokens": 289
+    "input_tokens": 1388,
+    "output_tokens": 516
   },
-  "latency_seconds": 7.434,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:44Z"
+  "latency_seconds": 5.855,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:39Z"
 }

@@ -1,13 +1,14 @@
 {
   "case_id": "BRUTE-006",
-  "prompt_sha256": "c3bfb9638936711b40f00013bedd84fffb8ab530258965c9ddb23dd5a3f20ea0",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1110\", \"T1021.001\", \"T1133\"],\n  \"summary\": \"Credential brute-force attack detected against internet-facing RDP gateway with 1,200 failed logons across 7 accounts from 3 IPs in 15 minutes, triggering account lockouts.\",\n  \"recommended_actions\": [\n    \"Block the 3 source IPs at perimeter firewall immediately\",\n    \"Review RDP-GW-01 logs for any successful Type 10 (RemoteInteractive) logons from these IPs following the failed attempts\",\n    \"Verify affected accounts are not compromised and coordinate password resets if any successful authentications occurred\",\n    \"Consider implementing rate limiting or geo-blocking on RDP-GW-01 if not already in place\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This matches credential brute-force patterns described in threat intelligence: high failed authentication count and authentication attempts across many accounts from single source (3 IPs). The attack targets an internet-facing RDP service (T1133 External Remote Services, T1021.001 RDP) with clear credential stuffing/brute-force behavior (T1110 implied by pattern). Account lockouts indicate sustained attack. Requires escalation to verify no successful compromises occurred and implement blocking.\"\n}\n```",
+  "prompt_sha256": "d26bc5980c56385770a110581faf573327c82a5e307ed638c016b028c8b6e639",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1110\",\"T1110.003\",\"T1133\"],\"summary\":\"Internet-facing RDP gateway RDP-GW-01 received 1,200 failed logons from 3 source IPs in 15 minutes, with lockouts on 7 accounts, indicating an active brute-force or password-spraying attack against external remote services.\",\"recommended_actions\":[\"Block or rate-limit the 3 source IPs at the perimeter firewall and check them against threat intelligence\",\"Search RDP-GW-01 logs for any Event ID 4624 Type 10 successful logon from these IPs or the targeted accounts, especially right after failures\",\"Review the 7 locked accounts and all targeted usernames, and force password resets for any account that later shows a successful logon\",\"Restrict RDP-GW-01 exposure using VPN, MFA, or IP allowlisting\",\"Check for lateral RDP or SMB activity from RDP-GW-01 if any successful logon is found\"],\"escalate\":true,\"reasoning\":\"The context lists high failed-authentication counts and attempts across many accounts from a single source as brute-force indicators, and this alert shows both against exposed RDP, which matches T1133. NLA and lockouts reduce the risk, but this is an active credential attack, and analysts need to confirm no successful logon followed the failures, since T1133 is often paired with T1078 once credentials are obtained.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 815,
-    "output_tokens": 336
+    "input_tokens": 1346,
+    "output_tokens": 764
   },
-  "latency_seconds": 8.347,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:30Z"
+  "latency_seconds": 8.273,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:26Z"
 }

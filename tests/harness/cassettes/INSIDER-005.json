@@ -1,13 +1,14 @@
 {
   "case_id": "INSIDER-005",
-  "prompt_sha256": "db91378e6bc4846f89c803e544dcfce127c6a6d88ba2a60066dbeafedf374df3",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1052\", \"T1074\"],\n  \"summary\": \"Employee on performance improvement plan engaged in mass printing and USB exfiltration of customer contracts during off-hours access, matching multiple high-risk insider threat indicators.\",\n  \"recommended_actions\": [\n    \"Immediately notify HR and legal team regarding potential data exfiltration by employee on PIP\",\n    \"Review badge access logs and security camera footage from the late-night office visit\",\n    \"Examine DLP logs for additional data transfers to personal devices or cloud storage\",\n    \"Inventory all documents in customer contract folder to assess exposure scope\",\n    \"Consider immediate restriction of employee system access pending investigation\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert combines multiple critical insider threat indicators from the intelligence context: employee on performance improvement plan (high-risk life event), mass downloads/printing of sensitive customer data, use of removable media (USB drive), and off-hours access patterns inconsistent with normal activity. The convergence of these behavioral indicators with a known high-risk employee status represents significant data exfiltration risk requiring immediate escalation.\"\n}\n```",
+  "prompt_sha256": "b1c4e5cf17d9ee5a60bc2ef4e9b6af65cc28ebb80eb7973a4dd21c21e59d6865",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1052.001\",\"T1005\"],\"summary\":\"An employee on a performance improvement plan printed 300 pages from the customer contract folder, copied the same folder to a USB drive, and badged into the office late at night, which indicates possible insider data theft.\",\"recommended_actions\":[\"Escalate to the insider threat team and notify HR and Legal under established insider-risk procedures\",\"Preserve DLP, endpoint USB, print server, file access, and badge logs for the employee and host\",\"Identify the USB device serial number and determine the exact files copied and printed\",\"Review the employee's recent email forwarding rules, personal cloud storage use, and contact with competitor domains\",\"Coordinate with management on restricting the user's removable media and sensitive-folder access pending investigation\"],\"escalate\":true,\"reasoning\":\"The context lists a performance improvement plan as a high-risk life event, and removable media use, bulk copy operations, and off-hours access as insider behavioral indicators, all of which appear together in this alert. Copying customer contracts to USB and mass-printing them are potential data theft and exfiltration over a physical medium, which requires escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 727,
-    "output_tokens": 282
+    "input_tokens": 1263,
+    "output_tokens": 472
   },
-  "latency_seconds": 7.26,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:12Z"
+  "latency_seconds": 6.008,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:02Z"
 }

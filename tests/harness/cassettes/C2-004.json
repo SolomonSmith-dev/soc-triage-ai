@@ -1,13 +1,14 @@
 {
   "case_id": "C2-004",
-  "prompt_sha256": "464d84237fe1d6662784b35a75533e1b1b4f5211ae575516538fdb6237074ae8",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1046\"],\n  \"summary\": \"User workstation performed large-scale horizontal port scan of 4,000 internal hosts on SMB port TCP/445 with 97% failure rate, indicating lateral movement reconnaissance from likely compromised endpoint.\",\n  \"recommended_actions\": [\n    \"Immediately isolate host 10.20.4.31 from the network to prevent further reconnaissance or lateral movement\",\n    \"Initiate EDR investigation on 10.20.4.31 for signs of compromise, malware, or unauthorized tools\",\n    \"Review authentication logs and recent user activity on the affected workstation\",\n    \"Identify and inspect any successfully established connections from the 3% success rate for potential lateral movement\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This matches horizontal port scanning behavior targeting SMB across 4,000 hosts with high failure ratio and sequential pattern. Internal scanning from a user workstation strongly indicates lateral movement reconnaissance following initial compromise, as legitimate workstations do not perform mass network scanning. The scale, speed, and SMB targeting suggest active threat actor reconnaissance for vulnerable hosts.\"\n}\n```",
+  "prompt_sha256": "6fb44ab7887240c51a1452c0bbb1437749f01c74bc515389c257953603693ec6",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1046\"],\"summary\":\"User workstation 10.20.4.31 made a horizontal scan of about 4,000 internal hosts on TCP/445 (SMB) in 6 minutes with a 97 percent connection failure rate, which suggests a compromised host performing lateral-movement reconnaissance or worm-like propagation.\",\"recommended_actions\":[\"Isolate 10.20.4.31 from the network through EDR or a switch-port or NAC quarantine to stop further scanning or propagation.\",\"Identify the process making the TCP/445 connections on 10.20.4.31 through EDR telemetry, and collect volatile data and a triage image.\",\"Find the hosts that accepted SMB connections from 10.20.4.31 and review them for follow-on exploitation, new services, or file writes.\",\"Review authentication logs for the user account on 10.20.4.31 for anomalous logons or credential use across the subnet.\",\"Check for related behavior across the environment, such as other hosts scanning TCP/445, and block lateral SMB from workstations where possible.\",\"Escalate to Tier 2/IR for scoping of a possible worm or ransomware precursor.\"],\"escalate\":true,\"reasoning\":\"The context defines a horizontal scan as many hosts on a single port looking for a vulnerable service, and says internal scanning from a compromised host indicates lateral movement reconnaissance; this alert matches with 4,000 hosts on TCP/445 from a workstation. The connection rate far above baseline and the 97 percent failure ratio match the listed scanning indicators, and SMB sweeps from a user workstation fit worm or ransomware propagation, so prompt escalation and containment are warranted.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 661,
-    "output_tokens": 282
+    "input_tokens": 1159,
+    "output_tokens": 785
   },
-  "latency_seconds": 7.661,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:36Z"
+  "latency_seconds": 7.713,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:33Z"
 }
