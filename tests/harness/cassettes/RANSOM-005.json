@@ -1,13 +1,14 @@
 {
   "case_id": "RANSOM-005",
-  "prompt_sha256": "0aa2bb8f62c3b4fd3756dc1449b45f71bb9c9de5032fe20be0392831b454442f",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"EDR successfully blocked execution of known ransomware binary on SALES-07 delivered via user-downloaded ZIP archive before encryption could occur.\",\n  \"recommended_actions\": [\n    \"Isolate host SALES-07 from network to prevent potential lateral movement\",\n    \"Obtain hash of blocked binary and ZIP archive for threat intelligence enrichment\",\n    \"Interview user to determine source of ZIP download and assess if phishing or other users affected\",\n    \"Scan SALES-07 for additional malicious files or persistence mechanisms that may have been established\",\n    \"Review recent authentication logs and network connections from SALES-07 for signs of reconnaissance activity\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This represents a pre-encryption ransomware indicator with confirmed malware delivery and attempted execution, meeting high severity criteria per the triage framework. EDR successfully prevented execution, but the threat intelligence context indicates modern ransomware operators often spend 7-30 days in reconnaissance before deploying encryption, requiring investigation into whether earlier compromise occurred. Escalation warranted for incident response to determine initial access vector and scope.\",\n  \"mitre_techniques_note\": \"No specific MITRE techniques can be identified from the provided threat intelligence context for this alert\"\n}\n```",
+  "prompt_sha256": "f0b6fbeaa28f36215f396f157288b3d81f249714864550357308ec9b7388d24e",
+  "model": "claude-opus-5-5",
+  "response_text": "{\n  \"severity\": \"high\",\n  \"confidence\": \"medium\",\n  \"mitre_techniques\": [],\n  \"summary\": \"EDR blocked a known ransomware-family binary on SALES-07 before any file was modified; the binary came from a ZIP archive the user downloaded, so this is a pre-encryption ransomware indicator.\",\n  \"recommended_actions\": [\n    \"Isolate SALES-07 from the network until it is confirmed clean, and preserve the blocked binary, ZIP archive, and EDR telemetry for analysis\",\n    \"Find out where the ZIP came from (email, web download, or file share), identify the user's activity before the download, and check whether credentials were entered on any related phishing page\",\n    \"Search all endpoints, mail gateways, and proxy logs for the same file hash, ZIP name, and download URL or sender to find other recipients or executions\",\n    \"Hunt for signs of earlier reconnaissance or exfiltration from SALES-07 and the user's account, since operators often spend 7-30 days in an environment before encrypting\",\n    \"Monitor file servers and workstations for encryption-phase indicators: mass file modifications, ransomware extensions (.lockbit, .blackcat, .akira, .clop), ransom notes such as README.txt or HOW_TO_DECRYPT.txt, and SMB writes from unusual sources\",\n    \"Escalate to Tier 2/IR to confirm the ransomware family and assign the correct MITRE ATT&CK mapping\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"The triage fram",
+  "stop_reason": "max_tokens",
   "usage": {
-    "input_tokens": 875,
-    "output_tokens": 316
+    "input_tokens": 1253,
+    "output_tokens": 1024
   },
-  "latency_seconds": 8.132,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:57Z"
+  "latency_seconds": 10.064,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:26:48Z"
 }

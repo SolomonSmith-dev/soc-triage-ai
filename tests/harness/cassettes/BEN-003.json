@@ -1,13 +1,14 @@
 {
   "case_id": "BEN-003",
-  "prompt_sha256": "e0c15a13282e5cd580dda0e78b7ee1e5e331336e03f23bed19cb860fc0918205",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Legitimate helpdesk password reset activity for 85 accounts during business hours with approved change ticket HD-9921 following new password policy rollout.\",\n  \"recommended_actions\": [\"Verify ticket HD-9921 exists and authorized the password resets\", \"Confirm the 85 affected accounts align with the ticket scope\", \"Spot-check that reset activity occurred within the timeframe specified in the change ticket\"],\n  \"escalate\": false,\n  \"reasoning\": \"Event ID 4724 indicates password reset operations, which are flagged in the threat intelligence as potentially malicious for unauthorized account manipulation. However, this activity has legitimate business context: authorized helpdesk accounts performed the resets during business hours with an approved change ticket tied to a policy rollout. This represents normal IT operations rather than adversary activity.\"\n}\n```",
+  "prompt_sha256": "4883f93fd786a6c2151f0e00989002c861c89f8f85f8699fe85e5746ea832201",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"informational\", \"confidence\": \"medium\", \"mitre_techniques\": [], \"summary\": \"Bulk password resets (Event ID 4724) on 85 accounts by helpdesk accounts during business hours appear to be authorized activity tied to the new password policy rollout under approved ticket HD-9921.\", \"recommended_actions\": [\"Confirm that ticket HD-9921 exists, is approved, and covers 85 resets of the affected accounts\", \"Verify that the 4724 events came only from authorized helpdesk accounts and from expected helpdesk workstations\", \"Check whether any privileged or service accounts were reset outside the ticket's scope\", \"Review for follow-on suspicious activity on reset accounts, such as anomalous logons or 4720/4738 changes, and close the alert if nothing is found\"], \"escalate\": false, \"reasoning\": \"Event ID 4724 records password resets, which the context lists as account management events that adversaries can abuse. Here the resets came from helpdesk accounts during business hours, line up with a documented policy rollout, and are covered by approved ticket HD-9921, so the activity looks like legitimate administration. None of the threat intelligence context, including T1110 Brute Force and Kerberoasting indicators, matches this activity, so no MITRE technique is assigned and severity is set to informational pending routine ticket verification.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 704,
-    "output_tokens": 219
+    "input_tokens": 978,
+    "output_tokens": 529
   },
-  "latency_seconds": 5.803,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:36:29Z"
+  "latency_seconds": 6.242,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:24:08Z"
 }

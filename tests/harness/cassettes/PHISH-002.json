@@ -1,13 +1,14 @@
 {
   "case_id": "PHISH-002",
-  "prompt_sha256": "abb130f3bc21506e73af17b89868749934d36b077faea63293e42c49674042bf",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1566\", \"T1566.002\"],\n  \"summary\": \"Phishing campaign with lookalike Microsoft domain delivered to multiple Finance users, attempting credential harvesting via mailbox quota verification pretext.\",\n  \"recommended_actions\": [\n    \"Block sender domain micros0ft-support.example at email gateway and DNS\",\n    \"Quarantine the message from all 4 recipients' mailboxes\",\n    \"Hunt for similar messages across the tenant using sender domain and subject patterns\",\n    \"Confirm no recipients clicked the link through proxy/email gateway logs\",\n    \"Review M365 audit logs for suspicious OAuth grants or authentication attempts from Finance users\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This matches phishing indicators from threat intelligence: lookalike domain using '0' instead of 'o' in 'microsoft', urgency manipulation with mailbox quota pretext, and targeted delivery to Finance department. The sender domain mismatch and multi-recipient delivery indicate an active phishing campaign requiring immediate containment and tenant-wide hunting.\",\n  \"confidence\": \"high\"\n}\n```",
+  "prompt_sha256": "03a57f8fc9db31fdfa8b9f9d28f691bd92e855ae804690dc170a1fc7e98c7413",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"medium\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1566\", \"T1566.002\"], \"summary\": \"User-reported credential phishing email from lookalike domain micros0ft-support.example with a mailbox quota verification link; the reporter did not click, but 3 other Finance recipients received it and their interaction status is unknown.\", \"recommended_actions\": [\"Hunt for similar messages across the tenant and pull or quarantine the message from the 3 other Finance recipients' mailboxes\", \"Search for additional victims by checking click and URL access logs for the 3 other Finance recipients, and contain any user account whose credentials may be compromised\", \"Block the sender domain micros0ft-support.example and associated infrastructure at the email gateway and DNS\", \"Review M365 audit logs for OAuth grants or anomalous sign-ins tied to the recipients\"], \"escalate\": true, \"reasoning\": \"The sender domain micros0ft-support.example is a lookalike of a legitimate brand (Sender Indicators, T1566), and the message uses an IT/authority pretext with a verification link typical of Spearphishing Link (T1566.002). The reporting user did not click, which lowers immediate risk, but delivery to 3 additional Finance recipients with unknown interaction warrants escalation to confirm no credentials were compromised. The message was described only as asking to verify a mailbox quota, so authentication results (SPF/DKIM/DMARC) and the actual link destination still need to be confirmed.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 905,
-    "output_tokens": 279
+    "input_tokens": 1269,
+    "output_tokens": 600
   },
-  "latency_seconds": 7.429,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:36Z"
+  "latency_seconds": 5.846,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:26:27Z"
 }

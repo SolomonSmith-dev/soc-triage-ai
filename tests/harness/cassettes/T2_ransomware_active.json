@@ -1,13 +1,14 @@
 {
   "case_id": "T2_ransomware_active",
-  "prompt_sha256": "465d2db48c992d8151d6ce6690424f1c0e7fd583a5bef40d1ebc76053b294a07",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1486\", \"T1490\"],\n  \"summary\": \"Active LockBit ransomware encryption in progress across multiple file servers with confirmed shadow copy deletion and widespread file encryption.\",\n  \"recommended_actions\": [\n    \"Immediately isolate affected file servers from the network to prevent further encryption spread\",\n    \"Identify and terminate any active encryption processes on affected systems\",\n    \"Preserve forensic evidence including memory dumps and process listings before shutdown\",\n    \"Activate incident response team and notify leadership for ransomware response procedures\",\n    \"Identify and contain any lateral movement paths or compromised credentials used by the attacker\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert exhibits multiple definitive indicators of active ransomware encryption: thousands of file modifications per minute, .lockbit file extension changes, ransom notes in every directory, and Volume Shadow Copy deletion via vssadmin. These match the encryption phase and pre-encryption indicators for LockBit ransomware. The attack is currently in progress and requires immediate containment to minimize data loss and prevent spread to additional systems.\",\n  \"mitre_attack_mapping\": {\n    \"T1486\": \"Data Encrypted for Impact - mass file encryption with .lockbit extension\",\n    \"T1490\": \"Inhibit System Recovery - Volume Shadow Copy deletion via vssadmin\"\n  }\n}\n```",
+  "prompt_sha256": "afd24a6a3146e11ab165a09418b0b52bde356b8e948368da6db2c9ae0f6f5bf1",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1486\", \"T1490\"], \"summary\": \"Active LockBit ransomware encryption is underway across multiple file servers: thousands of file modifications per minute, .lockbit extensions, and README.txt ransom notes, preceded by vssadmin shadow copy deletion 30 minutes earlier.\", \"recommended_actions\": [\"Immediately isolate affected file servers and any hosts with unusual SMB write activity from the network to contain encryption spread\", \"Escalate to incident response and declare a ransomware incident; engage the IR retainer and leadership per the ransomware playbook\", \"Protect backups: disconnect or lock down backup infrastructure and audit Veeam, Commvault, and Rubrik service accounts for anomalous access\", \"Identify the source host(s) generating the SMB writes and the account that ran vssadmin, then disable or reset the compromised credentials\", \"Hunt for pre-encryption activity over the prior 7-30 days, including share enumeration, disabled EDR or Defender, GPO changes, newly enabled RDP, and StealBit exfiltration indicators\", \"Preserve forensic evidence (memory, ransom notes, sample encrypted files, logs) before remediation or reimaging\"], \"escalate\": true, \"reasoning\": \"The alert matches multiple encryption-phase indicators in the threat intelligence: high-volume file modifications, the .lockbit extension pattern, and README.txt ransom notes in every directory. It also matches the pre-encryption indicator of Volume Shadow Copy deletion via vssadmin delete sh",
+  "stop_reason": "max_tokens",
   "usage": {
-    "input_tokens": 933,
-    "output_tokens": 339
+    "input_tokens": 1345,
+    "output_tokens": 1024
   },
-  "latency_seconds": 7.488,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:58Z"
+  "latency_seconds": 9.695,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:26:55Z"
 }

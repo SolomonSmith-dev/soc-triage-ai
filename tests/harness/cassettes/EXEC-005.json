@@ -1,13 +1,14 @@
 {
   "case_id": "EXEC-005",
-  "prompt_sha256": "2d0efd4ff6fd961714d0a5588289e8acee574a7bc5179bbced7e32ee29a06828",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1059.004\"],\n  \"summary\": \"Web server compromised via upload endpoint, executing remote bash script as www-data user indicating successful command injection and potential webshell deployment.\",\n  \"recommended_actions\": [\n    \"Immediately isolate srv-web-04 from the network to prevent further malicious activity\",\n    \"Capture memory dump and disk image of srv-web-04 for forensic analysis\",\n    \"Review web server access logs for the upload endpoint to identify the initial compromise vector and attacker IP addresses\",\n    \"Check for persistence mechanisms including authorized_keys, cron jobs, modified system binaries, and webshells\",\n    \"Inspect the content retrieved from http://198.51.100.9/x.sh if still available and search for indicators of crypto miners or reverse shells\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert shows classic post-exploitation behavior where an attacker successfully achieved command execution on a web server, likely through command injection at an upload endpoint. The curl pipe to bash pattern (T1059.004 Unix Shell) is downloading and executing a remote script, which commonly deploys webshells, reverse shells, or crypto miners as noted in the threat intelligence. The www-data user context confirms web application compromise.\"\n}\n```",
+  "prompt_sha256": "1d1c9fb27fd9c5ef24ff39bebaa0af7d3b2d846ddb3e582a898085fde066dae5",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1059\",\"T1059.004\"],\"summary\":\"The www-data account on web server srv-web-04 piped a remote script from 198.51.100.9 into bash right after a request to an upload endpoint, which strongly suggests web shell or upload-based remote code execution.\",\"recommended_actions\":[\"Isolate srv-web-04 from the network (or restrict egress) to contain possible compromise while preserving volatile evidence\",\"Block 198.51.100.9 at the perimeter and search proxy, firewall and DNS logs for other hosts contacting it\",\"Review Apache/Nginx access logs and the upload directory for the triggering request and any uploaded web shells (e.g., .php/.aspx files) or command injection patterns\",\"Retrieve x.sh if possible and check for follow-on activity: reverse shells (bash -i, netcat), crypto miners, changes to authorized_keys or /etc/passwd and /etc/shadow, cron entries, and outbound curl/scp exfiltration\",\"Escalate to Tier 2/IR to scope the incident and coordinate remediation, including patching or hardening the upload endpoint\"],\"escalate\":true,\"reasoning\":\"The threat intelligence lists bash or sh running curl/wget piped to an interpreter as T1059.004 (Unix Shell). Seeing this from the web service account www-data immediately after an upload request matches the documented Linux attacker behaviors of installing a web shell and abusing command injection on web servers. A service account fetching and running remote code this way is very unlikely to be legitimate, which points to active remote code execution and justifies critical severity and immediate escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 836,
-    "output_tokens": 318
+    "input_tokens": 1189,
+    "output_tokens": 556
   },
-  "latency_seconds": 7.624,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:58Z"
+  "latency_seconds": 5.724,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:45Z"
 }

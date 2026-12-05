@@ -33,8 +33,26 @@ logger = logging.getLogger(__name__)
 
 TECH_ID = re.compile(r"T\d{4}(?:\.\d{3})?")
 
-MODEL = "claude-sonnet-4-5"
+MODEL = "claude-opus-5-5"
 MAX_TOKENS = 1024
+
+
+def message_text(content) -> str | None:
+    """Text from a model reply. Opus can lead with a thinking block that has no text.
+
+    A block typed "text" is text. A block with no type and a string .text is text
+    (replay and test fakes). Thinking blocks are not text.
+    """
+    texts = []
+    for block in content or []:
+        kind = getattr(block, "type", None)
+        if kind == "text" or (
+            kind is None and isinstance(getattr(block, "text", None), str)
+        ):
+            texts.append(block.text)
+    if not texts:
+        return None
+    return "".join(texts)
 
 TRIAGE_PROMPT = """You are a Tier 1 SOC analyst assistant performing alert triage.
 
@@ -149,7 +167,7 @@ class SOCTriage:
                 max_tokens=MAX_TOKENS,
                 messages=[{"role": "user", "content": prompt}],
             )
-            raw = response.content[0].text
+            raw = message_text(response.content) or ""
             parsed = self._parse_json(raw)
             self._validate_schema(parsed)
             parsed = self._ground_techniques(parsed, context)

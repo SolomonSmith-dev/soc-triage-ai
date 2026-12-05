@@ -1,13 +1,14 @@
 {
   "case_id": "BEN-002",
-  "prompt_sha256": "4882ced822ec16cda04951b7576d3b22f422985036a2ea105e75481bcda1aa42",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"SCCM-deployed Patch Tuesday updates executed encoded PowerShell via signed scripts across 400 managed workstations during scheduled maintenance window.\",\n  \"recommended_actions\": [\"Verify the PowerShell script signature chain matches expected SCCM certificates\", \"Confirm execution aligns with published Patch Tuesday maintenance schedule\", \"Spot-check 3-5 workstations to validate successful patch deployment and expected system state\"],\n  \"escalate\": false,\n  \"reasoning\": \"While encoded PowerShell (-enc) is flagged as high-priority in threat intelligence, this execution originates from the legitimate SCCM service (CCMExec), uses a signed script, occurs during a scheduled maintenance window (03:00), and aligns with expected Patch Tuesday deployment patterns across managed infrastructure. The context indicates authorized systems management activity rather than malicious behavior.\"\n}\n```",
+  "prompt_sha256": "a628dc327548b68a8d23a829c6d727e946b88c750a7bd923480cc4df32238fe3",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"low\", \"confidence\": \"medium\", \"mitre_techniques\": [\"T1059.001\"], \"summary\": \"Encoded PowerShell executed by the SCCM CCMExec service on 400 managed workstations at 03:00 with a signed script, consistent with a scheduled Patch Tuesday deployment pending change-record verification.\", \"recommended_actions\": [\"Confirm a matching approved change ticket and SCCM deployment record for Patch Tuesday at 03:00\", \"Validate the script signature: check that the certificate thumbprint matches the organization's trusted code-signing cert and the hash matches the approved package in the SCCM content library\", \"Decode a sample of the -enc command lines and confirm they only perform patch installation, with no download cradles, AMSI bypass, or network callbacks\", \"Review SCCM console audit logs to confirm the deployment was created by an authorized admin account\", \"If all checks pass, close as benign and consider a tuned suppression for signed CCMExec-parented PowerShell during approved maintenance windows\"], \"escalate\": false, \"reasoning\": \"powershell.exe with -enc is a high-priority Event ID 4688 pattern, and encoded commands map to T1059.001 PowerShell. However, the CCMExec parent, signed script, fleet-wide scope, and 03:00 maintenance-window timing strongly indicate legitimate SCCM patch deployment rather than adversary activity. Severity is low rather than informational because a compromised SCCM server could push malicious encoded payloads the same way, so the change record and signature should be verified before closure.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 897,
-    "output_tokens": 230
+    "input_tokens": 1254,
+    "output_tokens": 757
   },
-  "latency_seconds": 6.078,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:36:29Z"
+  "latency_seconds": 8.265,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:24:10Z"
 }

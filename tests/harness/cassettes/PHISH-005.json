@@ -1,13 +1,14 @@
 {
   "case_id": "PHISH-005",
-  "prompt_sha256": "8973cafe61d32d02273ad990fc8ba203c0bf53ff7b29bc7fb04bad9bb104552a",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1566.002\", \"T1078\"],\n  \"summary\": \"Employee compromised work credentials via QR code phishing (quishing) leading to credential harvesting and subsequent unauthorized sign-in from new ASN.\",\n  \"recommended_actions\": [\n    \"Immediately revoke and reset the employee's credentials and terminate all active sessions\",\n    \"Review all account activity from the new ASN for unauthorized access or data exfiltration\",\n    \"Enforce MFA re-enrollment for the affected account and verify no additional authentication methods were added\",\n    \"Check for any OAuth consent grants, mailbox rules, or forwarding rules created during the unauthorized session\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This is a successful credential phishing attack using QR codes (quishing), matching T1566.002 Spearphishing Link indicators from threat intelligence. The subsequent sign-in from a new ASN within 10 minutes indicates T1078 Valid Accounts compromise, where the adversary is now using legitimate stolen credentials to access corporate resources. Requires immediate escalation for credential revocation and forensic review of post-compromise activity.\"\n}\n```",
+  "prompt_sha256": "9f785935e0ee9a5a228f393cd78cd254644605de65fd83aad349c27be7d1f2a6",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1566.002\", \"T1078\"], \"summary\": \"An employee entered work credentials into a fake Microsoft 365 page reached by QR code, and a sign-in from a new ASN 10 minutes later suggests the account has been taken over.\", \"recommended_actions\": [\"Immediately revoke all active sessions and refresh tokens for the affected account, reset the password, and confirm whether the new-ASN sign-in was blocked or satisfied MFA.\", \"Review the account's post-authentication activity since the suspicious sign-in, including mailbox rules, forwarding settings, newly registered MFA methods, OAuth app consents, and file access or downloads.\", \"Block the credential-harvesting domain/URL and the source IP/ASN of the suspicious sign-in at the proxy, DNS, and conditional access layers.\", \"Hunt for other users who visited the phishing URL or had sign-ins from the same ASN, and arrange physical removal of the printed flyers.\", \"Escalate to Tier 2/IR, document the flyer's location and QR destination URL as evidence, and notify the user about the personal device used.\"], \"escalate\": true, \"reasoning\": \"The threat intelligence explicitly lists QR codes leading to credential harvesting (quishing) as a phishing indicator under T1566. T1566.002 Spearphishing Link is the closest fit because the QR code encodes a malicious link, though delivery by printed flyer is non-standard and should be confirmed by Tier 2. The new-ASN sign-in 10 minutes after credential ent",
+  "stop_reason": "max_tokens",
   "usage": {
-    "input_tokens": 864,
-    "output_tokens": 290
+    "input_tokens": 1216,
+    "output_tokens": 1024
   },
-  "latency_seconds": 8.044,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:45Z"
+  "latency_seconds": 11.225,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:26:38Z"
 }

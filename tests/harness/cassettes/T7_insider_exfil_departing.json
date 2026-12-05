@@ -1,13 +1,14 @@
 {
   "case_id": "T7_insider_exfil_departing",
-  "prompt_sha256": "053ef83382f3f21a94ee550425163df708ad09360b9b9ddb33160365d9c97a1e",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1078\", \"T1567\", \"T1114\"],\n  \"summary\": \"Departing employee jdoe exhibited multiple insider threat indicators including mass data download, new device usage, and email forwarding to personal account within week of resignation.\",\n  \"recommended_actions\": [\n    \"Immediately revoke jdoe's system access and disable accounts\",\n    \"Review email forwarding rule content and block/delete the rule to personal Gmail\",\n    \"Conduct forensic analysis of the 15GB CRM download to identify specific customer data accessed\",\n    \"Engage legal/HR for potential data theft investigation and preservation of evidence\",\n    \"Review access logs for any additional exfiltration methods (cloud storage, removable media)\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"Employee exhibits classic departing employee signals from threat intelligence: mass download of customer data (15GB from CRM) in final week after resignation, email forwarding to personal account, and new device usage. Multiple high-confidence indicators of potential data exfiltration require immediate containment and investigation. This matches documented behavioral patterns for insider data theft rather than compromised account.\"\n}\n```",
+  "prompt_sha256": "9f38b64847b2d6c3b769d61d5ce5cac655f188198e9073feef31b2e7f913aac5",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1078\", \"T1114\"], \"summary\": \"Departing employee jdoe downloaded 15GB of CRM customer data in 24 hours from a new device fingerprint and created a forwarding rule to a personal Gmail account, indicating likely insider data exfiltration.\", \"recommended_actions\": [\"Immediately disable or remove the email forwarding rule to the personal Gmail address and block auto-forwarding to external domains for this account\", \"Coordinate with HR and Legal on accelerated offboarding: suspend or restrict jdoe's CRM and corporate access and revoke active sessions and tokens\", \"Investigate the new device fingerprint to determine whether it is a personal device or evidence of account compromise, and check for geographic anomalies, impossible travel, or legacy authentication\", \"Preserve evidence including CRM download logs, mailbox audit logs, forwarding rule creation details, and endpoint telemetry for the chain of custody\", \"Determine the scope of exfiltrated customer data and review emails already forwarded to Gmail to assess data exposure and regulatory notification obligations\"], \"escalate\": true, \"reasoning\": \"The alert matches several Departing Employee Signals and Behavioral Indicators from the context: an employee in their notice period performing a mass download of customer lists, a new device connection, and a forwarding rule to a personal account. The activity maps to T1078 Valid Accounts, since legitimate credentials were used for bulk access, and T1114 Email Collection, through the forwarding rule. The new device fingerprint is also listed among the Compromised Insider Indicators, so the investigation should rule out account compromise, but either way the customer data exposure warrants immediate escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 752,
-    "output_tokens": 288
+    "input_tokens": 1080,
+    "output_tokens": 948
   },
-  "latency_seconds": 7.465,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:13Z"
+  "latency_seconds": 9.087,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:26:07Z"
 }

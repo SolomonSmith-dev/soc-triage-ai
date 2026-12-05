@@ -1,13 +1,14 @@
 {
   "case_id": "C2-003",
-  "prompt_sha256": "2c0351964c30f796cbce6718c4d1fd8cf21fd27b556abeaf1dc14de3bb138e4a",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1071.004\", \"T1048.003\", \"T1568.002\"],\n  \"summary\": \"Suspected DNS tunneling from SRV-WEB-01 with 4,000 high-entropy queries per hour to single domain, consistent with data exfiltration or C2 communication.\",\n  \"recommended_actions\": [\n    \"Immediately capture full packet data for DNS queries to a1b2.example-tunnel.net for content analysis\",\n    \"Isolate SRV-WEB-01 from network and initiate endpoint forensics to identify potential malware or compromise\",\n    \"Block domain a1b2.example-tunnel.net at DNS and firewall level across the environment\",\n    \"Review recent file access and data movement on SRV-WEB-01 for evidence of exfiltration\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"Alert exhibits classic DNS tunneling indicators from threat intelligence: unusually long DNS query names (78 characters), high entropy content, very high query volume (4,000/hour) to a single domain. This matches documented exfiltration or C2 over DNS techniques. The volume and characteristics strongly suggest active data exfiltration or command and control activity requiring immediate investigation.\"\n}\n```",
+  "prompt_sha256": "6a56271f3a28545c14de34cd79bfda7157d2c4249c20222878ecb4e2a209073e",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"SRV-WEB-01 is sending about 4,000 DNS queries per hour, averaging 78 characters with high entropy, to the single domain a1b2.example-tunnel.net, consistent with DNS tunneling for data exfiltration or C2.\", \"recommended_actions\": [\"Isolate or restrict SRV-WEB-01's outbound DNS while preserving volatile evidence\", \"Sinkhole or block resolution of example-tunnel.net at internal resolvers and perimeter DNS controls\", \"Capture and decode sample query subdomains to check for base64/hex-encoded data and estimate exfiltrated content\", \"Identify the process generating the queries on SRV-WEB-01 and check for web shells or unauthorized binaries\", \"Search DNS logs for other hosts querying example-tunnel.net or showing similar high-volume, high-entropy query patterns\", \"Escalate to Tier 2/IR and assign the correct MITRE ATT&CK technique mapping\"], \"escalate\": true, \"reasoning\": \"The alert matches several DNS Tunneling indicators in the context: unusually long query names, high query volume to a single domain, and high-entropy encoded-looking subdomains. The high-entropy subdomains also fit the C2 Beaconing indicators. The threat intelligence context contains no MITRE ATT&CK technique IDs, so mitre_techniques is left empty rather than inventing IDs, which conflicts with the instruction to include one; Tier 2 should assign the mapping.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 819,
-    "output_tokens": 320
+    "input_tokens": 1151,
+    "output_tokens": 731
   },
-  "latency_seconds": 8.451,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:34Z"
+  "latency_seconds": 6.97,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:19Z"
 }

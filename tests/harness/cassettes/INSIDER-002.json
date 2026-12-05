@@ -1,13 +1,14 @@
 {
   "case_id": "INSIDER-002",
-  "prompt_sha256": "036506f2dd15b658aed8b515edbaf12f5a52e2083b9f1f2d3001cb70944f0aaf",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"medium\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Contractor account c-wells exhibited potential insider threat behavior by mass downloading 4,200 out-of-scope files in a short timeframe.\",\n  \"recommended_actions\": [\n    \"Immediately review the specific files downloaded and their classification level\",\n    \"Verify c-wells' legitimate business need for accessing the SharePoint site in question\",\n    \"Check for other indicators such as personal device connections, external email forwarding, or connections to competitor domains\",\n    \"Contact c-wells' manager to confirm project scope and current employment status\",\n    \"Review account activity logs for the past 6 weeks to establish baseline behavior\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert matches multiple insider threat indicators from the threat intelligence context, specifically mass downloads of files outside normal scope in a compressed timeframe. While the behavior is consistent with departing employee signals, no specific MITRE ATT&CK techniques from the provided context directly apply to this insider threat scenario. Escalation is warranted due to potential data exfiltration risk and the contractor's limited tenure.\",\n  \"confidence_note\": \"Confidence is medium pending verification of legitimate business justification and review of file sensitivity\"\n}\n```",
+  "prompt_sha256": "5dd508bc86bdb903a1afb62203eba6cee2a2ff69fc81074e1ee10fc53d82d7c7",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"high\", \"confidence\": \"medium\", \"mitre_techniques\": [], \"summary\": \"Contractor account c-wells, created 6 weeks ago, downloaded 4,200 files from a SharePoint site outside its project scope within 2 hours, which suggests possible insider data collection or a compromised account.\", \"recommended_actions\": [\"Contact the contractor's sponsor or project manager to confirm whether c-wells has any business reason to access this SharePoint site, and check the contract end date for departing-contractor risk.\", \"Pull SharePoint and Entra/AD audit logs for c-wells, including the list and sensitivity of downloaded files, source IPs, devices, user agents (flag curl, wget, python-requests, PowerShell, or empty agents that would indicate scripted bulk download), and sign-in anomalies.\", \"Check for other insider-threat signals: personal device or USB connections, sync clients, email forwarding to personal accounts, communication with competitor domains, and attempts to access other out-of-scope systems.\", \"Coordinate with the IR lead or HR/Legal on containment, such as temporarily suspending the account or revoking active sessions and SharePoint access, while preserving all logs and evidence.\", \"Fix the SharePoint permission gap that let a contractor reach out-of-scope content, and review other contractor accounts for similar overly broad access.\"], \"escalate\": true, \"reasoning\": \"The context's insider threat guidance lists mass downloads of customer lists, source code, and design documents, plus access to systems outside a user's normal scope, as key risk signals. A contractor pulling 4,200 out-of-scope files in 2 hours strongly matches this pattern and could also indicate account compromise. No MITRE technique is listed because the provided context contains only T1204 (User Execution) and T1003 (OS Credential Dumping), and neither fits this activity; assigning one would mislead responders, so the technique mapping is a known gap for a T",
+  "stop_reason": "max_tokens",
   "usage": {
-    "input_tokens": 756,
-    "output_tokens": 303
+    "input_tokens": 1041,
+    "output_tokens": 1024
   },
-  "latency_seconds": 7.44,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:05Z"
+  "latency_seconds": 11.822,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:58Z"
 }

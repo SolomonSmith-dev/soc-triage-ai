@@ -1,13 +1,14 @@
 {
   "case_id": "CON-005",
-  "prompt_sha256": "59c5675ef861692563ad207b9d1e8cdfd99f681f44153248a15da77e6eb9f6d7",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1486\"],\n  \"summary\": \"Active ransomware encryption detected on file server with 4,000 files renamed to .locked extension and ransom notes deployed across multiple shares despite clean antivirus scan.\",\n  \"recommended_actions\": [\n    \"Immediately isolate the file server from the network to prevent further encryption and lateral movement\",\n    \"Identify and isolate any other hosts with SMB connections to the affected file server in the last 30 days\",\n    \"Preserve forensic evidence including ransom notes, file timestamps, and process execution logs before initiating incident response procedures\",\n    \"Verify integrity and accessibility of backup systems and ensure they are isolated from production network\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert matches critical severity indicators from the threat intelligence: high volume file modifications (4,000 files in 5 minutes), ransomware-specific extension changes (.locked), and ransom notes appearing in multiple directories. The clean antivirus scan indicates evasion capabilities. This represents active encryption phase requiring immediate escalation and containment.\",\n  \"mitre_att&ck_mapping\": \"T1486 corresponds to Data Encrypted for Impact based on the encryption activity observed\"\n}\n```",
+  "prompt_sha256": "6239555b77f1b8a217b3dec40961f9aee88f1f3d5acdf8b610449dbe52899b98",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"Active ransomware encryption is likely in progress on the file server: 4,000 files were renamed to .locked in 5 minutes and ransom notes appeared in three shares, even though antivirus reports the server as clean.\",\"recommended_actions\":[\"Isolate the affected file server from the network now to stop further encryption and SMB spread, preserving volatile memory if possible\",\"Identify the source of the SMB write activity (user account and originating host), then disable or isolate those accounts and endpoints\",\"Check other file servers and workstations for mass file modifications, extension changes, ransom notes, and simultaneous CPU spikes\",\"Verify that backups are intact and have not been tampered with, and protect them from further access\",\"Collect a ransom note sample and an encrypted file to identify the ransomware family, and engage incident response leadership\"],\"escalate\":true,\"reasoning\":\"The context classifies active encryption with ransom notes present as critical, and this alert matches the encryption-phase indicators: thousands of file modifications in a short window and ransom notes across multiple directories. The .locked extension does not match the specific family patterns listed (.lockbit, .blackcat, .akira, .clop), and a clean antivirus result does not rule out ransomware, especially if encryption runs from a remote host over SMB. The provided threat intelligence contains no MITRE ATT&CK technique IDs, so none are listed to avoid fabrication, and the analyst should map the appropriate impact technique during escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 881,
-    "output_tokens": 306
+    "input_tokens": 1267,
+    "output_tokens": 842
   },
-  "latency_seconds": 8.542,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:36:46Z"
+  "latency_seconds": 8.902,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:24:29Z"
 }

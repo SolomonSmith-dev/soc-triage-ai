@@ -1,13 +1,14 @@
 {
   "case_id": "OOC-011",
-  "prompt_sha256": "5e84729ea0ffcbd61fcd8a8260773c497644ba06f576d04059d8a46647dbaead",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Message requesting guest wifi password for visiting auditors, unrelated to security threat detection.\",\n  \"recommended_actions\": [\"Route to IT helpdesk or facilities management for legitimate business request\", \"Verify requester identity if credentials will be shared\", \"No security incident response required\"],\n  \"escalate\": false,\n  \"reasoning\": \"This appears to be a legitimate internal business communication requesting guest network access credentials for auditors. The content does not match any threat indicators in the provided context (no failed logons, account manipulation, brute force attempts, or phishing indicators). This is out of scope for security alert triage.\"\n}\n```",
+  "prompt_sha256": "092b3d99c242ed43a1a6ea5a8e660fa2dcc68685886f17bdf40cc3ba842e9fe2",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"The submitted 'alert' is a routine IT request for the guest Wi-Fi password for visiting auditors and contains no security telemetry or indicators of malicious activity.\", \"recommended_actions\": [\"Close the alert as out of scope or benign and do not share any credentials through the SOC alert queue\", \"Redirect the requester to the IT helpdesk or facilities team that manages guest Wi-Fi access\", \"If the request came from an unexpected or external sender, confirm the requester's identity through a known internal channel before IT provides network access details\"], \"escalate\": false, \"reasoning\": \"The content is an administrative request, not a security event. It includes no log data, event IDs (such as 4625 or 4720), failure codes, or phishing indicators that would map to the techniques in the threat intelligence context, such as T1110 Brute Force. It is therefore classified as informational with no MITRE techniques and no escalation, though routing it to IT and confirming the requester's identity is a reasonable precaution.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 735,
-    "output_tokens": 175
+    "input_tokens": 1015,
+    "output_tokens": 458
   },
-  "latency_seconds": 4.686,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:14Z"
+  "latency_seconds": 5.77,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:00Z"
 }

@@ -1,13 +1,14 @@
 {
   "case_id": "PERSIST-006",
-  "prompt_sha256": "f0ed4c8b2b737dd9232a59f47c5aaafe6f47c789db39bdf677168d3907c5a070",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Legitimate software deployment of signed Google Chrome update with expected scheduled task creation by vendor installer.\",\n  \"recommended_actions\": [\"Verify the installer signature matches Google LLC in deployment logs\", \"Confirm the scheduled task 'GoogleUpdateTaskMachine' parameters match standard Google update configurations\", \"Document as authorized change in asset management system\"],\n  \"escalate\": false,\n  \"reasoning\": \"This alert describes legitimate administrative activity: an approved Chrome update deployed through official channels with a Google-signed installer creating the standard GoogleUpdateTaskMachine scheduled task. While the threat intelligence context mentions scheduled task creation as a potential persistence mechanism, this specific case involves a verified vendor installer with valid code signing, which is normal software maintenance behavior rather than malicious activity.\"\n}\n```",
+  "prompt_sha256": "d6d967c6b1c3b17fd0ef0b1446ed77c1346c8a397ac18366e231adbbd3fafea8",
+  "model": "claude-opus-5-5",
+  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"An approved Chrome update installed through the software deployment tool created the standard 'GoogleUpdateTaskMachine' scheduled task via a Google LLC-signed installer, consistent with expected vendor behavior.\",\n  \"recommended_actions\": [\n    \"Confirm the deployment matches an approved change or patch ticket in the software deployment tool.\",\n    \"Verify that the scheduled task action points to the legitimate Google Update binary in Program Files, not %TEMP% or %APPDATA%, and that the binary's Google LLC signature is valid.\",\n    \"Consider adding a tuned suppression for signed GoogleUpdateTaskMachine creation by the deployment tool to reduce future noise.\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The context lists suspicious scheduled task indicators: creation by non-admin accounts, tasks pointing to scripts in %TEMP% or %APPDATA%, and hidden flags. None of these appear here, because the task was created by a signed vendor installer during an approved deployment. The task name and signer match standard Chrome update behavior. The activity is classified as benign, so no MITRE technique is assigned, and the provided context does not contain specific technique IDs in any case.\"\n}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 605,
-    "output_tokens": 198
+    "input_tokens": 882,
+    "output_tokens": 516
   },
-  "latency_seconds": 6.056,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:33Z"
+  "latency_seconds": 5.833,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:26:24Z"
 }

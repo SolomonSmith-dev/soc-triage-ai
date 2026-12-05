@@ -1,13 +1,14 @@
 {
   "case_id": "CON-004",
-  "prompt_sha256": "13634b797f794e8513f75641bd213daa554885c06117bdfd48a11870d5cf47e9",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"medium\",\n  \"mitre_techniques\": [\"T1078\"],\n  \"summary\": \"Impossible travel detected for account jdoe with successful MFA authentication from US and hosting provider on different continent within 6 minutes, indicating potential credential compromise or MFA fatigue attack.\",\n  \"recommended_actions\": [\n    \"Disable account jdoe immediately and revoke all active sessions\",\n    \"Force password reset with MFA re-enrollment\",\n    \"Contact user through alternative verified channel to confirm legitimate travel and recent MFA approvals\",\n    \"Investigate source IP from hosting provider for additional suspicious activity\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This matches impossible travel indicators from the threat intelligence context with use of valid credentials (T1078). While the user claims to be traveling, the 6-minute timeframe between geographically distant logins is physically impossible, and the use of a hosting provider IP is suspicious. However, confidence is medium rather than high because both MFA prompts were approved, suggesting either MFA fatigue attack, compromised MFA device, or legitimate but unusual user behavior requiring investigation.\",\n  \"reasoning\": \"Alert matches impossible travel and login from new geography indicators with successful authentication using valid credentials (T1078). The 6-minute interval between US and another continent is physically impossible despite user's travel claim. MFA approval on both sessions suggests either credential compromise with MFA fatigue attack or stolen session token, warranting immediate escalation.\"\n}\n```",
+  "prompt_sha256": "27f21e3d26cafebc99fc58b064cc9ee76f9b51c3def46f10fdcfa908e936e054",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"high\", \"confidence\": \"medium\", \"mitre_techniques\": [\"T1078\"], \"summary\": \"Account jdoe shows impossible travel, with sign-ins from the US and from a hosting provider on another continent within 6 minutes, and MFA was approved for both sessions, suggesting possible credential compromise with MFA approval obtained by the adversary.\", \"recommended_actions\": [\"Disable the jdoe account and revoke all active sessions and tokens\", \"Force a password reset and re-enroll MFA, then contact the user through a verified out-of-band channel to confirm which sign-in and MFA approval were legitimate\", \"Review sign-in and MFA logs for the hosting-provider IP, including legacy authentication use, other accounts targeted from that IP, and post-login activity in jdoe's session\"], \"escalate\": true, \"reasoning\": \"The threat intelligence lists impossible travel and login from a new geography as indicators of Valid Accounts abuse (T1078), and sign-ins on two continents within 6 minutes cannot be explained by the user's travel alone. A hosting-provider source IP is consistent with adversary infrastructure, though it could also be a VPN or cloud service the user uses, which keeps confidence at medium. MFA approval on both sessions means MFA did not stop the access, either because the user approved an attacker's prompt or because the second factor was otherwise bypassed, so escalation is warranted.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 696,
-    "output_tokens": 346
+    "input_tokens": 958,
+    "output_tokens": 713
   },
-  "latency_seconds": 8.962,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:36:44Z"
+  "latency_seconds": 6.842,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:24:24Z"
 }

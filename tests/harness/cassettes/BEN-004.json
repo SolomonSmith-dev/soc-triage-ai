@@ -1,13 +1,14 @@
 {
   "case_id": "BEN-004",
-  "prompt_sha256": "2b10bb048a976b59df4d434bf53ac0af78f648e8d9bca130c636fb85bd394501",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"CFO logged in from new country with valid MFA on managed device following pre-filed travel notice, consistent with legitimate business travel.\",\n  \"recommended_actions\": [\"Document event in travel log for audit trail\", \"Verify travel notice details match sign-in location and timeframe\", \"No further action required unless additional suspicious activity observed\"],\n  \"escalate\": false,\n  \"reasoning\": \"This alert exhibits an expected behavior pattern for authorized travel. All risk indicators are mitigated: MFA was successfully used, the device is corporate-managed, and a travel notice was proactively filed. The threat intelligence context identifies login from new geography as suspicious, but the presence of pre-authorization and strong authentication controls make this a legitimate business activity rather than compromise.\"\n}\n```",
+  "prompt_sha256": "d9fc9c0ef998a8d312d0583f47a895a5cc6eff1d9598402a4c5469273176adff",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"informational\", \"confidence\": \"medium\", \"mitre_techniques\": [], \"summary\": \"CFO sign-in from a new country matches a travel notice filed yesterday, with approved MFA and a managed laptop, so this is likely legitimate travel activity.\", \"recommended_actions\": [\"Confirm the sign-in country and dates match the travel notice on file\", \"Check that the session has a matching login event and MFA approval, and that there are no concurrent sign-ins from other locations (impossible travel)\", \"Watch the CFO account for unusual post-authentication activity during the travel period and escalate if anything appears\"], \"escalate\": false, \"reasoning\": \"The context lists login from a new geography as an initial access indicator, but the expected attacker signs are absent here: MFA was approved, the device is managed, and a travel notice was filed in advance. The Citrix Bleed entry warns that stolen session tokens can bypass MFA and produce post-auth activity without a login event, so confirming a matching login and no concurrent sessions is a sensible check given the CFO's high-value status. The context contains no explicit MITRE technique IDs, so none are assigned, which is consistent with the informational severity.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 752,
-    "output_tokens": 202
+    "input_tokens": 1044,
+    "output_tokens": 671
   },
-  "latency_seconds": 6.08,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:36:29Z"
+  "latency_seconds": 6.876,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:24:09Z"
 }

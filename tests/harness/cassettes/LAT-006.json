@@ -1,13 +1,14 @@
 {
   "case_id": "LAT-006",
-  "prompt_sha256": "064b8aab6ab6655042059eff2133ec843d6ad9c7fc38941eb64f9639c1861e4d",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Authorized administrative RDP session from documented jump host to file server during approved change window.\",\n  \"recommended_actions\": [\"Verify change ticket CHG-4412 details and approval chain\", \"Confirm session activity aligns with documented change scope\", \"Document as baseline administrative behavior for future correlation\"],\n  \"escalate\": false,\n  \"reasoning\": \"This activity matches expected administrative behavior: admin account connecting via RDP from an authorized jump host (JH-01) during a documented change window with reasonable session duration. While RDP lateral movement (T1021.001) can indicate compromise, the context of approved change control, use of proper jump host architecture, and controlled session duration suggests legitimate administrative access rather than adversary lateral movement.\"\n}\n```",
+  "prompt_sha256": "9ac677f3ee225e40cc900c306a97ba6440bc76317af70f1eedf1a7d185aed233",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"Admin account 'padmin' made an expected 25-minute RDP session from documented jump host JH-01 to SRV-FILE-02 during approved change window CHG-4412.\", \"recommended_actions\": [\"Confirm that CHG-4412 lists 'padmin' as the implementer and SRV-FILE-02 as an in-scope asset, and that the session fell within the approved window.\", \"Review the corresponding Event ID 4624 to verify Logon Type 10 (RemoteInteractive) with JH-01 as the source host.\", \"Close the alert as expected activity, referencing CHG-4412. Consider a suppression rule for jump-host RDP sessions tied to approved change tickets.\"], \"escalate\": false, \"reasoning\": \"The threat intelligence flags lateral RDP (T1021.001) as highly suspicious when it comes from non-admin workstations. This session came from a documented admin jump host, used an administrative account, and fell within an approved change window. Every contextual indicator points to sanctioned administrative activity rather than adversary lateral movement, so no MITRE technique is assigned and severity is informational.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 855,
-    "output_tokens": 199
+    "input_tokens": 1174,
+    "output_tokens": 519
   },
-  "latency_seconds": 5.589,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:19Z"
+  "latency_seconds": 5.821,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:26:13Z"
 }

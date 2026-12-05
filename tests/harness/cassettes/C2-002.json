@@ -1,13 +1,14 @@
 {
   "case_id": "C2-002",
-  "prompt_sha256": "d232e635be1db6cf0abd9b2aca6990db3dbcaaece0589156f9b2fde4f5febc18",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1071\"],\n  \"summary\": \"WKSTN-155 exhibits consistent C2 beaconing behavior with 1,440 HTTPS connections to rare external IP at precise 60-second intervals with minimal jitter and constant payload size.\",\n  \"recommended_actions\": [\"Isolate WKSTN-155 from the network immediately to prevent further C2 communication\", \"Capture network traffic to 203.0.113.140 for malware analysis and IOC extraction\", \"Perform forensic triage on WKSTN-155 including memory dump, process analysis, and persistence mechanism checks\", \"Check other hosts for connections to 203.0.113.140 or similar beaconing patterns\"],\n  \"escalate\": true,\n  \"reasoning\": \"The alert shows classic C2 beaconing indicators: highly regular 60-second intervals with under 3% jitter, consistent 312-byte payload sizes, and 1,440 connections over 24 hours matching temporal regularity patterns described in threat intelligence. These characteristics strongly indicate Application Layer Protocol C2 communication (T1071) and require immediate incident response.\",\n  \"confidence_explanation\": \"High confidence based on multiple strong beaconing indicators aligning with known C2 detection patterns from threat intelligence context.\"\n}\n```",
+  "prompt_sha256": "74d25934db7388734d546faff4a7f0957ed36f0ce33ccfc78378e4bfe635e98e",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1071\"], \"summary\": \"WKSTN-155 shows strong C2 beaconing: 1,440 HTTPS connections over 24 hours to 203.0.113.140 at 60-second intervals with under 3% jitter and a constant 312-byte payload.\", \"recommended_actions\": [\"Isolate WKSTN-155 from the network pending investigation, and block outbound traffic to 203.0.113.140 at the perimeter firewall/proxy\", \"Identify the process making the connections using EDR telemetry, collect the binary and memory for analysis, and check for known C2 framework artifacts (Cobalt Strike, Sliver, Mythic, Brute Ratel, Metasploit)\", \"Search the environment for other hosts talking to 203.0.113.140, and review the destination's TLS certificate for self-signed or unusual attributes\", \"Escalate to Tier 2/IR to determine the initial access vector and check for lateral movement or data exfiltration from WKSTN-155\"], \"escalate\": true, \"reasoning\": \"The context describes C2 beaconing as consistent-interval connections (explicitly including every 60 seconds) with small, consistent request sizes, and this alert matches both: exact 60-second intervals with minimal jitter and a fixed 312-byte payload. Periodic HTTPS check-ins map to T1071 Application Layer Protocol (C2), and this regularity is typical of automated implant traffic rather than user-driven browsing. Confidence would rise further if 203.0.113.140 proves to be a rare destination in the environment or presents an unusual certificate, but the timing and size pattern alone warrant containment and escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 854,
-    "output_tokens": 320
+    "input_tokens": 1186,
+    "output_tokens": 574
   },
-  "latency_seconds": 6.956,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:29Z"
+  "latency_seconds": 5.619,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:15Z"
 }

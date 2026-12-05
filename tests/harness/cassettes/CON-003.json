@@ -1,13 +1,14 @@
 {
   "case_id": "CON-003",
-  "prompt_sha256": "cfef923a2e00940e269ca6eddb37c41301c83da30e6b563a193d85ee8d24ea84",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1543\"],\n  \"summary\": \"Quarantined malicious process continues execution with active C2 beaconing every 60 seconds to 203.0.113.140, indicating EDR containment failure and potential persistence mechanism.\",\n  \"recommended_actions\": [\n    \"Immediately isolate the affected host from the network to break C2 communication\",\n    \"Verify EDR quarantine status and manually terminate the beaconing process if still running\",\n    \"Investigate persistence mechanisms including scheduled tasks, services, and registry run keys per T1543\",\n    \"Collect full process tree, network connections, and memory dump for forensic analysis\",\n    \"Review authentication and execution events on the host around initial compromise time\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"The continued beaconing despite EDR quarantine indicates either EDR evasion or a persistence mechanism maintaining C2 communication. The regular 60-second beacon pattern is characteristic of automated command and control activity. This represents an active compromise requiring immediate containment and investigation into how the process maintains execution and network access after quarantine.\",\n  \"reasoning_extended\": \"Per the network anomaly triage guidance, beaconing alerts require correlation with endpoint telemetry and immediate response when confirmed malicious. The EDR quarantine failure suggests the threat may be leveraging system process modification (T1543) or another persistence technique to maintain execution.\"\n}\n```",
+  "prompt_sha256": "cdb4651b7822f87daf7df2358b915679c35ae965b0cb8b27fb97fd9d33b5baf2",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"high\", \"confidence\": \"medium\", \"mitre_techniques\": [], \"summary\": \"EDR reports the malicious process as quarantined, but it is still running and the host keeps beaconing to 203.0.113.140 every 60 seconds, which points to failed containment and possible active command-and-control.\", \"recommended_actions\": [\"Network-isolate the source host now rather than relying on the EDR quarantine status, and block 203.0.113.140 at the perimeter firewall and proxy\", \"Identify the beaconing process (PID, image path, hash, parent process) from live endpoint telemetry and check whether it has tampered with or evaded the EDR agent\", \"Check 203.0.113.140 against threat intelligence and search for other hosts communicating with it\", \"Review authentication, execution, and service-creation events (e.g., sc.exe or PowerShell creating services) on the host around the first beacon time to determine initial access and any persistence\", \"Escalate to Tier 2/IR and preserve volatile evidence (memory, network connections) before remediation\"], \"escalate\": true, \"reasoning\": \"The triage framework rates a suspicious file 'detected and quarantined by endpoint protection' as Medium, but here the quarantine failed: the process is still running and beaconing at a regular interval. That means the threat is uncontained and possibly communicating with C2, so severity is raised to High. Per the network anomaly guidance, the beacon still needs process attribution, a destination reputation check, and isolation once confirmed malicious. No MITRE technique is listed because the only techniques in the provided context (T1543, T1543.001, T1543.003) cover service or launch-daemon persistence, and the alert contains no evidence of that. Mapping one would be unsupported, and beaconing techniques are not in the supplied context. This departs from the rule requiring a technique for non-informational alerts, and the context gap should be reviewed.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 771,
-    "output_tokens": 347
+    "input_tokens": 1097,
+    "output_tokens": 930
   },
-  "latency_seconds": 8.568,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:36:43Z"
+  "latency_seconds": 10.138,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:24:24Z"
 }

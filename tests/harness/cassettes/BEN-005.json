@@ -1,13 +1,14 @@
 {
   "case_id": "BEN-005",
-  "prompt_sha256": "bc91d62bd63ab81930f7b8729bbfb91bee7196120e69ceeac2eb90cc38babecd",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Approved monitoring agent performing expected periodic heartbeat communication to allowlisted vendor SaaS endpoint.\",\n  \"recommended_actions\": [\"Document as benign baseline activity\", \"Verify endpoint remains on current allowlist\", \"No further action required\"],\n  \"escalate\": false,\n  \"reasoning\": \"While the periodic 60-second HTTPS heartbeat matches the temporal pattern described for C2 beaconing, this is an approved monitoring agent communicating with an allowlisted vendor endpoint across the entire server fleet. This represents expected, authorized behavior rather than adversary activity. The destination allowlist status and approved agent context differentiate this from malicious C2 communication.\"\n}\n```",
+  "prompt_sha256": "d8204c7f4a6d05a21887b78c71dcd13c2119cb57945bd2b532f867fdd01dc293",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"A 60-second HTTPS heartbeat from an approved monitoring agent on all 600 servers to an allowlisted vendor SaaS endpoint matches expected, documented behavior rather than C2 beaconing.\", \"recommended_actions\": [\"Confirm that a sample of hosts attributes the connections to the approved monitoring agent's process and binary path, ruling out masquerading.\", \"Verify that the destination domain, IP and TLS certificate match the vendor details in the allowlist, and that the certificate is not self-signed or unusual.\", \"Add a tuning exclusion for this agent-and-destination pair so the beaconing detection stops flagging it, and alert on any deviation in process, destination or traffic volume.\"], \"escalate\": false, \"reasoning\": \"The traffic matches beaconing traits from the context: a regular 60-second interval and small HTTPS requests. However, the context lists rare, low-prevalence destinations as a key C2 indicator, and this destination is allowlisted and contacted by all 600 servers. The triage guidance calls for process attribution and destination reputation checks, and both point to an approved vendor agent, so the activity is benign and severity is informational with no MITRE technique assigned.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 738,
-    "output_tokens": 185
+    "input_tokens": 1068,
+    "output_tokens": 555
   },
-  "latency_seconds": 5.108,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:36:34Z"
+  "latency_seconds": 6.029,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:24:14Z"
 }

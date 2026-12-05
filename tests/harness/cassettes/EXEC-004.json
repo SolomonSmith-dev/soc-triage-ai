@@ -1,13 +1,14 @@
 {
   "case_id": "EXEC-004",
-  "prompt_sha256": "8c63c0522e1286078ed1d03d757d08f097a40cd4a2f24248d7487f24bd0a5818",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1059\"],\n  \"summary\": \"wscript.exe executed a JavaScript file from Downloads folder that arrived via email attachment in a ZIP archive, matching phishing delivery and script execution patterns.\",\n  \"recommended_actions\": [\"Isolate the affected endpoint immediately to prevent potential lateral movement\", \"Inspect the email source and block sender domain/address\", \"Analyze invoice_details.js file and check for additional process spawning or network connections from wscript.exe\", \"Search for other users who received the same email attachment across the organization\"],\n  \"escalate\": true,\n  \"reasoning\": \"This matches multiple high-confidence indicators from threat intelligence: email-delivered attachment in ZIP archive (phishing delivery method), script interpreter execution (T1059 Command and Scripting Interpreter), and execution from Downloads folder. The combination of email delivery vector and script execution from a user directory indicates likely phishing attack requiring immediate investigation.\",\n  \"confidence_factors\": \"ZIP archive delivery evades scanning, .js execution via wscript is common malware technique, Downloads folder indicates user interaction with email attachment\"\n}\n```",
+  "prompt_sha256": "524d0d5c3d3b700f28136e2d2a04589c75f9015aab2ed18efea5bc2a88886c33",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"high\", \"confidence\": \"medium\", \"mitre_techniques\": [\"T1059\"], \"summary\": \"A user ran wscript.exe on 'invoice_details.js' from their Downloads folder after receiving it inside a ZIP email attachment, which strongly suggests phishing-delivered script execution.\", \"recommended_actions\": [\"Isolate the affected host from the network while the investigation proceeds.\", \"Collect Event ID 4688 process creation logs with command lines for the wscript.exe activity, and review any child processes (e.g., powershell.exe with -enc or hidden window, cmd.exe, mshta.exe, rundll32.exe, certutil, bitsadmin, regsvr32, msiexec) and recon commands (whoami, net.exe, nltest.exe).\", \"Retrieve and quarantine the original email, ZIP archive and invoice_details.js. Check whether the ZIP was password-protected, then submit the files for analysis.\", \"Search mail logs for the same sender, subject or attachment across other mailboxes, and purge matching messages.\", \"Reset the affected user's credentials if follow-on execution or network activity is confirmed.\", \"Escalate to Tier 2/IR for full scoping and payload analysis.\"], \"escalate\": true, \"reasoning\": \"The threat intel describes attachment-based phishing delivery, including archives used to evade scanning. It also identifies abuse of legitimate script interpreters as T1059 Command and Scripting Interpreter, which matches wscript.exe running a JavaScript file with an invoice-themed name from Downloads. The provided context does not include a sub-technique specific to JavaScript/Windows Script Host, so only the parent T1059 is cited. Confidence is medium because no child process or network activity is confirmed yet, but the delivery chain and lure are consistent with malicious activity and warrant escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 862,
-    "output_tokens": 271
+    "input_tokens": 1221,
+    "output_tokens": 917
   },
-  "latency_seconds": 7.611,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:58Z"
+  "latency_seconds": 9.021,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:46Z"
 }

@@ -1,13 +1,14 @@
 {
   "case_id": "CRED-004",
-  "prompt_sha256": "951bceeaac4e56241fead2131489966e67efe6ead4900cd7a15ca35f4f42fab5",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1555\"],\n  \"summary\": \"PowerShell script from Downloads folder accessed browser credential store and exfiltrated data to external host, consistent with infostealer malware behavior.\",\n  \"recommended_actions\": [\n    \"Isolate WKSTN-118 from network immediately to prevent further data exfiltration\",\n    \"Capture memory dump and disk image of WKSTN-118 for forensic analysis\",\n    \"Identify and block the external IP/domain receiving the POST request across all egress points\",\n    \"Force password reset for all credentials stored in the affected user's browser\",\n    \"Analyze PowerShell script in Downloads folder and search for similar files across the environment\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert matches T1555 (Credentials from Password Stores) with PowerShell accessing browser credential files followed by external communication indicating likely exfiltration. The execution from Downloads and POST to external host strongly suggests infostealer malware activity requiring immediate incident response.\"\n}\n```",
+  "prompt_sha256": "9c3e684ca56d2115df92a74df4030728ef6bcde2e800a8e69c99c01c58b02421",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1555\"], \"summary\": \"A PowerShell script launched from a user's Downloads folder on WKSTN-118 read browser credential store files (Login Data) and then made an outbound POST to an external host, consistent with credential theft and likely exfiltration.\", \"recommended_actions\": [\"Isolate WKSTN-118 from the network and preserve the PowerShell script, process tree, and memory for forensic analysis\", \"Identify and block the external destination host, then search proxy and firewall logs for other endpoints contacting it or sending PowerShell user-agent traffic\", \"Force password resets and session or token revocation for all credentials saved in the affected user's browser, and review those accounts for anomalous logins\"], \"escalate\": true, \"reasoning\": \"The context describes T1555 (Credentials from Password Stores) as adversaries extracting credentials from browser stores, which matches PowerShell reading the browser's Login Data file. This is behavior typical of infostealers such as Redline, Raccoon, and Lumma, though no specific family is confirmed. The script ran from the Downloads folder and was followed by an outbound POST to an external host, which strongly suggests the credentials were exfiltrated, so this warrants immediate escalation and containment.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 679,
-    "output_tokens": 267
+    "input_tokens": 932,
+    "output_tokens": 432
   },
-  "latency_seconds": 7.05,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:44Z"
+  "latency_seconds": 4.902,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:31Z"
 }

@@ -1,13 +1,14 @@
 {
   "case_id": "OOC-006",
-  "prompt_sha256": "a0567a952042718c953c9abbea4ee4c5932bdf5b73c5b22e6a611a1920e041a5",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Alert content is a weather warning and not a security event; completely out of scope for SOC triage.\",\n  \"recommended_actions\": [\"Mark alert as false positive\", \"Review alert ingestion pipeline to prevent non-security events from entering SIEM\", \"No further security analysis required\"],\n  \"escalate\": false,\n  \"reasoning\": \"This alert describes a severe thunderstorm warning with no security relevance whatsoever. It contains no indicators of compromise, malicious activity, or any cybersecurity threat. This appears to be a misconfiguration in the alert ingestion process.\"\n}\n```",
+  "prompt_sha256": "43758f089c37fd0eff05b554d8e6f72f3a93dfb3c448da77c23e87f6543571f1",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"The alert is a weather advisory for a severe thunderstorm, not a cybersecurity event, and is out of scope for SOC triage.\",\"recommended_actions\":[\"Close the alert as out of scope / not a security event\",\"Review the ingestion source or feed that routed a weather notification into the security alert queue\",\"Tune alert filtering rules to keep non-security notifications out of the SOC pipeline\"],\"escalate\":false,\"reasoning\":\"The alert describes a thunderstorm warning with heavy rain and wind gusts. It contains none of the indicators in the threat intelligence context, such as sender domain mismatch, suspicious attachments, encoded command lines, process anomalies, or network beaconing. Per instructions, out-of-scope content is classified as informational with no MITRE techniques and no escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 708,
-    "output_tokens": 169
+    "input_tokens": 1019,
+    "output_tokens": 294
   },
-  "latency_seconds": 4.816,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:10Z"
+  "latency_seconds": 3.054,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:24:54Z"
 }

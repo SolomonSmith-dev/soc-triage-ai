@@ -1,13 +1,14 @@
 {
   "case_id": "EXEC-002",
-  "prompt_sha256": "6b8ae23e84ecc526e8408b4bb51f4e11febb2a8ee6dc8f028b3521bfc66a07bd",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1059\", \"T1059.001\"],\n  \"summary\": \"Outlook.exe spawned PowerShell with encoded command (-enc flag), indicating potential malicious macro or phishing email execution.\",\n  \"recommended_actions\": [\n    \"Isolate WKSTN-018 from the network to prevent potential lateral movement or data exfiltration\",\n    \"Decode the base64 PowerShell command to determine malicious intent and identify IOCs\",\n    \"Review recent emails received by the user on WKSTN-018 for malicious attachments or links\",\n    \"Check for outbound network connections initiated by powershell.exe process\",\n    \"Collect full process tree and memory dump of powershell.exe for forensic analysis\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert matches multiple high-priority indicators from threat intelligence: Office application (Outlook) spawning PowerShell with encoded command flag (-enc), which is explicitly listed as suspicious. The parent-child process anomaly combined with encoded PowerShell execution strongly suggests malicious activity, likely from a phishing email or malicious attachment. This pattern is described as high-confidence malicious in the context provided.\"\n}\n```",
+  "prompt_sha256": "8813a05c04e71dfead2c240e0e215114428ff0b0544d1d3539d1a3b299144b5a",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1059.001\"], \"summary\": \"On WKSTN-018, outlook.exe spawned powershell.exe with a 600-character base64-encoded command (-enc), a high-confidence malicious execution pattern consistent with an email-delivered payload.\", \"recommended_actions\": [\"Isolate WKSTN-018 from the network pending investigation, and check EDR, proxy and firewall logs for outbound connections initiated by powershell.exe. Confirmed egress would raise severity to critical.\", \"Decode the full base64 command (it begins with UTF-16LE '$s=New-Object', which is common in download cradles), extract any URLs, IPs, or file paths, and search for those indicators across the environment.\", \"Identify the email the user opened in Outlook around the alert time, collect the message and any attachments or links for analysis, and search for and purge the same message from other mailboxes.\", \"Review the full process tree and Event ID 4688 logs on WKSTN-018 for child processes of powershell.exe, such as recon commands (whoami, net.exe, nltest.exe) or LOLBins (certutil, bitsadmin, regsvr32).\", \"Escalate to Tier 2/IR and consider resetting the affected user's credentials if malicious activity is confirmed.\"], \"escalate\": true, \"reasoning\": \"The threat intelligence lists 'powershell.exe with -enc' and Office applications spawning script interpreters as high-priority patterns, and it maps encoded PowerShell commands to T1059.001. Here an Office application (Outlook) is the parent of an encoded PowerShell command, and the context calls this parent-child pattern high-confidence malicious. Severity is set to high rather than critical because network egress has not yet been confirmed; the context states that egress combined with these indicators raises the threat.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 841,
-    "output_tokens": 305
+    "input_tokens": 1182,
+    "output_tokens": 802
   },
-  "latency_seconds": 7.816,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:52Z"
+  "latency_seconds": 7.743,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:39Z"
 }

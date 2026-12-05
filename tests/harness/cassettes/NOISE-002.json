@@ -1,13 +1,14 @@
 {
   "case_id": "NOISE-002",
-  "prompt_sha256": "a2bbff1120de5842c85df1bf169460f92fa04d90fa635a8442af00815f50142f",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"medium\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1110\"],\n  \"summary\": \"Multiple failed SSH authentication attempts detected against root account from external IP 203.0.113.9, indicating potential brute force activity.\",\n  \"recommended_actions\": [\"Block source IP 203.0.113.9 at firewall if not legitimate\", \"Review all authentication logs for this IP across other systems\", \"Verify no successful authentication occurred from this source\", \"Ensure SSH hardening is in place (disable root login, implement fail2ban)\"],\n  \"escalate\": false,\n  \"reasoning\": \"Three consecutive failed password attempts for root account from single external IP matches high-priority pattern for SSH brute force attacks identified in threat intelligence. No successful authentication observed in this log sample, suggesting attack was unsuccessful. This is a common reconnaissance/credential access attempt that warrants blocking but does not require immediate escalation unless successful login is detected.\",\n  \"confidence_note\": \"T1110 inferred as brute force technique though not explicitly listed in provided context\"\n}\n```",
+  "prompt_sha256": "66257b444b2a350592f206b69b8c7b802da0083ac5e205d815c88a7907364968",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"low\", \"confidence\": \"medium\", \"mitre_techniques\": [], \"summary\": \"Three failed SSH password attempts for root came from external IP 203.0.113.9 within about 2 seconds, matching an automated brute-force pattern, with no successful login in the provided logs.\", \"recommended_actions\": [\"Search /var/log/auth.log (or /var/log/secure) for any successful SSH login from 203.0.113.9 or for root after 03:14:11Z, and escalate immediately if failures are followed by a success.\", \"Block or rate-limit 203.0.113.9 at the perimeter or host firewall, and check whether it appears in Tor exit node or known-malicious IP lists.\", \"Disable direct root SSH login (PermitRootLogin no) or require key-based authentication with MFA, and verify that the /etc/cron.hourly contents are unmodified.\"], \"escalate\": false, \"reasoning\": \"The threat intelligence lists failed SSH from external IPs as a high-priority brute-force pattern, and these three rapid root failures on incrementing source ports fit it. No success is logged, so the attempt appears unsuccessful so far, and the other entries (eth0 link up, standard run-parts /etc/cron.hourly, ntpd sync) look like routine activity. No MITRE technique is listed because the provided context cont",
+  "stop_reason": "max_tokens",
   "usage": {
-    "input_tokens": 872,
-    "output_tokens": 253
+    "input_tokens": 1202,
+    "output_tokens": 1024
   },
-  "latency_seconds": 7.569,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:06Z"
+  "latency_seconds": 10.143,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:24:54Z"
 }

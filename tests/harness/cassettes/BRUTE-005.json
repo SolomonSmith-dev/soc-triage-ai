@@ -1,13 +1,14 @@
 {
   "case_id": "BRUTE-005",
-  "prompt_sha256": "a285a310dbbbaf2db49a3dc746ed51b3fc1dc9d36a3d8a1986212f7c76e8b859",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1110.004\", \"T1078\"],\n  \"summary\": \"Large-scale credential stuffing attack against customer login portal with 450 successful account compromises from known credential pairs across distributed infrastructure.\",\n  \"recommended_actions\": [\n    \"Immediately force password reset for all 450 compromised accounts that showed successful session creation\",\n    \"Implement rate limiting and CAPTCHA on login endpoints to mitigate ongoing attack\",\n    \"Block or challenge the 900 source IPs and correlate against threat intelligence feeds for known credential stuffing infrastructure\",\n    \"Review session activity for compromised accounts to identify any unauthorized access or data exfiltration\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This is a clear T1110.004 Credential Stuffing attack using known credential pairs from breach dumps, with 450 successful compromises (1.8% of 25,000 attempts). The distributed nature across 900 IPs and significant success rate indicates sophisticated infrastructure. Successful logins represent T1078 Valid Accounts usage following the credential stuffing, requiring immediate incident response.\",\n  \"confidence_justification\": \"Attack pattern precisely matches threat intelligence indicators for credential stuffing with confirmed success rate\"\n}\n```",
+  "prompt_sha256": "5bca4d8817327d035867bef4c05831589b1cb8874cf4a39422fe9ac8eb76c169",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1110.004\", \"T1078\"], \"summary\": \"A distributed credential stuffing attack against the customer login page made 25,000 attempts from 900 IPs in one hour, and a 1.8% success rate means roughly 450 customer accounts likely have attacker-controlled sessions.\", \"recommended_actions\": [\"Escalate to incident response and invalidate all sessions created during the attack window that came from the attacking IP set\", \"Force password resets and require MFA re-verification for the roughly 450 accounts with successful logins, and review those accounts for post-login activity such as profile, payment, or contact detail changes\", \"Apply rate limiting, CAPTCHA or bot mitigation, and IP and ASN reputation blocking on the customer login endpoint\", \"Extract the full list of 900 source IPs and the targeted usernames, then check the usernames against known breach dumps to confirm the stuffing source\", \"Monitor for continued attempts from rotating infrastructure and coordinate customer notification with the appropriate teams\"], \"escalate\": true, \"reasoning\": \"The threat intel defines T1110.004 Credential Stuffing as the use of known credential pairs from breach dumps, which matches the high-volume, distributed pattern of 25,000 attempts across 900 IPs. The context also lists 'successful login immediately following failures' as an indicator, and the 1.8% success rate (about 450 valid sessions) means attackers now hold legitimate credentials, consistent with T1078 Valid Accounts. Because account takeover has likely occurred at scale and T1078 activity is noted as the hardest to detect, this warrants critical severity and immediate escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 660,
-    "output_tokens": 307
+    "input_tokens": 912,
+    "output_tokens": 693
   },
-  "latency_seconds": 7.588,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:25Z"
+  "latency_seconds": 6.506,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:09Z"
 }

@@ -1,13 +1,14 @@
 {
   "case_id": "PHISH-006",
-  "prompt_sha256": "7171e702bdbf7d41305814a936c5fbea4829edfea21d9de877b54e4591501cd5",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"low\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1566.001\"],\n  \"summary\": \"Secure email gateway successfully blocked spearphishing email with double-extension executable attachment before delivery to recipient.\",\n  \"recommended_actions\": [\n    \"Block sender domain and infrastructure at email gateway and DNS\",\n    \"Hunt for similar messages with double-extension attachments across the tenant\",\n    \"Verify no other instances of this campaign bypassed gateway controls\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"This is a spearphishing attachment attempt (T1566.001) using a known evasion technique (double extension report.pdf.exe) to masquerade malicious executable as PDF. Per severity classification guidance, phish blocked at gateway with no user exposure warrants low severity. Gateway controls functioned as intended.\"\n}\n```",
+  "prompt_sha256": "1069e4781e9da23eba12d8e57b18ceedec326a5822281690f9b02f84496f7f41",
+  "model": "claude-opus-5-5",
+  "response_text": "{\n  \"severity\": \"low\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1566.001\"],\n  \"summary\": \"The email gateway quarantined a spearphishing message carrying a double-extension executable (report.pdf.exe) from a spoofed sender before delivery, with no user exposure.\",\n  \"recommended_actions\": [\n    \"Block the sender domain and associated infrastructure at the email gateway and DNS\",\n    \"Hunt for similar messages across the tenant (same sender, subject, or attachment name/hash)\",\n    \"Search for additional targeted recipients to confirm no other copies were delivered\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The double-extension attachment (report.pdf.exe) matches a listed attachment indicator and aligns with T1566.001 Spearphishing Attachment. Per the severity classification, a phish blocked at the gateway with no user exposure is Low. The message was never delivered or opened, so no account containment or escalation is needed, but tenant-wide hunting and infrastructure blocking are still prudent.\"\n}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 816,
-    "output_tokens": 210
+    "input_tokens": 1171,
+    "output_tokens": 481
   },
-  "latency_seconds": 5.476,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:43Z"
+  "latency_seconds": 4.736,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:26:35Z"
 }

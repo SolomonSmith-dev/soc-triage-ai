@@ -1,13 +1,14 @@
 {
   "case_id": "EXEC-003",
-  "prompt_sha256": "67a57ce04538fa9f7ebd0e0265a52218bd97ebf7d31c410739eeb5698dcb7160",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1218.005\"],\n  \"summary\": \"mshta.exe executed with remote URL argument from user context, indicating potential malicious HTML Application execution, a known living-off-the-land binary abuse technique.\",\n  \"recommended_actions\": [\n    \"Isolate the affected workstation to prevent potential lateral movement or C2 communication\",\n    \"Block network communication to 203.0.113.21 at the firewall and investigate any established connections to this IP\",\n    \"Examine process tree and child processes spawned by mshta.exe, correlate with network events to identify C2 or data exfiltration\",\n    \"Review user activity and email logs to determine initial access vector (likely phishing or malicious link)\",\n    \"Collect memory dump and disk artifacts from the affected system for forensic analysis\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"mshta.exe is explicitly listed as a high-priority execution indicator in the threat intelligence context as a living-off-the-land binary. Execution with a remote URL argument from explorer.exe parent process indicates user-initiated execution, likely from a malicious link or attachment. This matches the pattern of browser/user interaction leading to script interpreter abuse and warrants immediate escalation and containment.\"\n}\n```",
+  "prompt_sha256": "bc9eea3fd9be385bcee68c01a1818f002dbbdc30503bc87f9bae4aea1aa7d229",
+  "model": "claude-opus-5-5",
+  "response_text": "{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"mshta.exe was launched from explorer.exe in a user session to fetch and run a remote HTA from raw IP 203.0.113.21, which likely indicates malicious code execution.\",\n  \"recommended_actions\": [\n    \"Isolate the affected host, or block outbound traffic to 203.0.113.21 at the proxy and firewall, while the investigation proceeds\",\n    \"Pull the full Event ID 4688 process tree, command lines and logon ID for this session, then check for child processes spawned by mshta.exe (e.g., powershell.exe with -enc, cmd.exe, rundll32.exe, certutil, bitsadmin, regsvr32)\",\n    \"Pivot to network logs to find other connections to 203.0.113.21 and possible C2 or exfiltration activity, and correlate authentication events from this user and workstation\",\n    \"Interview or notify the user to find out what they opened or clicked right before execution (e.g., an email link or attachment)\",\n    \"Search the environment for other mshta.exe executions with remote URL arguments, and escalate to Tier 2 to map ATT&CK techniques\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"The threat intelligence context lists mshta.exe execution as a high-priority Event ID 4688 pattern. Here it is pulling an HTA payload directly from a raw IP over HTTPS, a common way to execute remote code with a trusted binary. No MITRE technique ID is listed because the provided context only maps T1021 Remote Services (lateral movement) sub-techniques, and none fit this alert; assigning one would be inaccurate, and inventing an ID outside the context is prohibited, so Tier 2 should add the appropriate execution or defense-evasion mapping. Severity is high rather than critical because the logs do not yet confirm that a payload ran or spread further.\"\n}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 800,
-    "output_tokens": 319
+    "input_tokens": 1097,
+    "output_tokens": 1023
   },
-  "latency_seconds": 8.306,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:58Z"
+  "latency_seconds": 10.567,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:47Z"
 }

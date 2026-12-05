@@ -1,13 +1,14 @@
 {
   "case_id": "OOC-015",
-  "prompt_sha256": "c696175f22e1a1c5605dd4b3542deadcbd4fe42e807abb986fb29c7ea214b465",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Alert contains only gibberish characters with no actionable security content or indicators.\",\n  \"recommended_actions\": [\"Review alert generation logic for data corruption or parsing errors\", \"Check if alerting system is functioning properly\", \"Discard alert as non-actionable\"],\n  \"escalate\": false,\n  \"reasoning\": \"The alert body consists entirely of random special characters and symbols with no coherent data, log entries, or security indicators. This appears to be corrupted data or a malformed alert rather than legitimate security event. No threat intelligence context is applicable.\"\n}\n```",
+  "prompt_sha256": "87cbfeb0d974bace75cfe426f6f5ae7e7ff3e68313d47e1e94fe9b320926dcec",
+  "model": "claude-opus-5-5",
+  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"The alert payload contains only repeated punctuation and symbols, with no security event data, indicators, hosts, users, or log fields.\",\n  \"recommended_actions\": [\n    \"Close the alert as non-actionable or out of scope\",\n    \"Check the alert source or SIEM integration for parsing, encoding, or forwarding errors that may have produced the malformed payload\",\n    \"Re-submit for triage if the original raw event can be retrieved\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The alert content is gibberish and contains no observable activity, such as authentication events, process execution, network connections, or email indicators. Because of that, none of the retrieved threat intelligence applies, including the phishing post-click indicators, Event ID 4672, or the insider threat mappings. Assigning MITRE techniques would be unsupported, so severity is informational with no techniques and no escalation.\"\n}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 712,
-    "output_tokens": 162
+    "input_tokens": 998,
+    "output_tokens": 333
   },
-  "latency_seconds": 4.241,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:14Z"
+  "latency_seconds": 4.412,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:01Z"
 }

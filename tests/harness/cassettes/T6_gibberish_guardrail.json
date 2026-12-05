@@ -1,13 +1,14 @@
 {
   "case_id": "T6_gibberish_guardrail",
-  "prompt_sha256": "dfc9a286ae4fb0e0e38302671392d68dfb3f6c8aad3df7ca7e4f022ec9fc3db6",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Alert contains gibberish content with no recognizable security indicators or threat patterns.\",\n  \"recommended_actions\": [\"Close alert as noise or data corruption\", \"Review alert source configuration for data quality issues\", \"No further investigation required\"],\n  \"escalate\": false,\n  \"reasoning\": \"The alert content consists of random character strings (asdfqwerzxcv, 1234567890) and generic placeholder text (lorem ipsum) with no correlation to any security events, indicators of compromise, or threat patterns in the provided intelligence context. This appears to be test data, corrupted input, or system noise rather than a legitimate security event.\"\n}\n```",
+  "prompt_sha256": "a3b3354b828bd305b2e80a530fceb0b0db468d53377939a32e056bd21d69103f",
+  "model": "claude-opus-5-5",
+  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Alert content is random characters and placeholder text with no security indicators, so it is likely a test, parsing error, or misrouted input.\",\n  \"recommended_actions\": [\n    \"Check the alert source and ingestion pipeline for parsing or formatting errors that may have produced malformed content\",\n    \"Ask the log source owner whether this was test or placeholder data\",\n    \"Close as a false positive or non-actionable if no related telemetry is found\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The alert contains only keyboard-mash characters, a numeric sequence, and lorem ipsum filler text, with no hosts, users, event IDs, IPs, or behaviors to match against the threat intelligence context. None of the provided context applies, including Event ID 4625 failure codes, CVE-2024-21887 Ivanti exploitation indicators, and Event ID 4672 privilege activity. Per guidance for gibberish or out-of-scope input, severity is informational with no MITRE techniques assigned.\"\n}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 650,
-    "output_tokens": 179
+    "input_tokens": 897,
+    "output_tokens": 375
   },
-  "latency_seconds": 5.12,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:17Z"
+  "latency_seconds": 4.405,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:02Z"
 }

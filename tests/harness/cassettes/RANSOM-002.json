@@ -1,13 +1,14 @@
 {
   "case_id": "RANSOM-002",
-  "prompt_sha256": "4510fb3a93aaf9480f658ae0e7804cbf149b394f393273ba7304249e986359f0",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1570\"],\n  \"summary\": \"Host FS-02 exhibited pre-encryption ransomware indicators including mass SMB share enumeration across 40 hosts and Volume Shadow Copy deletion by svc_backup account.\",\n  \"recommended_actions\": [\n    \"Immediately isolate host FS-02 from the network to prevent potential lateral movement and encryption\",\n    \"Disable svc_backup account credentials and investigate for credential compromise\",\n    \"Check all 40 enumerated hosts for suspicious activity, unauthorized file modifications, or additional shadow copy deletions\",\n    \"Verify backup integrity on Veeam, Commvault, or other backup systems before potential encryption event\",\n    \"Monitor for file extension changes and ransom note deployment across the environment\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This activity matches multiple pre-encryption ransomware indicators from the threat intelligence context: mass SMB share enumeration and Volume Shadow Copy deletion via vssadmin. According to the severity classification, pre-encryption indicators on multiple hosts (40 enumerated targets) warrant high severity. The use of a service account (svc_backup) for destructive shadow copy deletion suggests credential compromise and imminent ransomware deployment.\"\n}\n```",
+  "prompt_sha256": "29df43c16dc2dc1ebb2fb393aeecbce96a8e5a3f60f20d159fa8e4dc5bf0794b",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"FS-02 enumerated SMB shares across 40 hosts, then the svc_backup service account ran 'vssadmin delete shadows /all /quiet'; this matches ransomware pre-encryption staging with no encryption observed yet.\", \"recommended_actions\": [\"Isolate FS-02 from the network immediately to stop further staging or the start of encryption\", \"Disable svc_backup and reset its credentials, then review its recent authentications across all 40 enumerated hosts\", \"Check the 40 enumerated hosts and backup systems (Veeam, Commvault, Rubrik) for shadow copy deletion, disabled security tools, newly enabled RDP, and dropped binaries in C:\\\\Windows\\\\Temp or admin shares\", \"Verify offline or immutable backups are intact and protected from the compromised service account\", \"Escalate to Tier 2/IR and monitor for encryption-phase indicators (mass file modifications, ransomware extensions, ransom notes, file server CPU spikes)\"], \"escalate\": true, \"reasoning\": \"The threat intel lists mass SMB share enumeration, Volume Shadow Copy deletion via vssadmin, and backup service account anomalies as ransomware pre-encryption indicators, and all three appear here.",
+  "stop_reason": "max_tokens",
   "usage": {
-    "input_tokens": 846,
-    "output_tokens": 307
+    "input_tokens": 1237,
+    "output_tokens": 1024
   },
-  "latency_seconds": 7.249,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:50Z"
+  "latency_seconds": 9.528,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:26:44Z"
 }

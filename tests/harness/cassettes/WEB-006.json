@@ -1,13 +1,14 @@
 {
   "case_id": "WEB-006",
-  "prompt_sha256": "49945513519f267c91c041ea6f2e9ed41c883498c6c25bb6fa98824ba1a86337",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"WAF successfully blocked 300 path traversal attempts against a static marketing site with no exploitable application layer.\",\n  \"recommended_actions\": [\n    \"Verify the scanner IP is an authorized vulnerability scanner or add to blocklist if unauthorized\",\n    \"Confirm static site configuration has no server-side processing or file access capabilities\",\n    \"Document the event for trend analysis of reconnaissance activity against public assets\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"This represents automated scanning activity that was completely mitigated by the WAF with all requests returning 403. The target is a static host with no application server, making the path traversal attempts non-viable. Per the severity framework, blocked attacks with no user exposure or system impact are informational when properly defended.\"\n}\n```",
+  "prompt_sha256": "9fb95ac79c445d1ed9285812fbf12f4d66a5370063a1802337c65bea658e02a2",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\": \"informational\", \"confidence\": \"medium\", \"mitre_techniques\": [], \"summary\": \"The WAF blocked 300 automated path traversal requests (../../etc/passwd) from a scanner IP against the static marketing site, with all requests returning 403 and no sign of exposure.\", \"recommended_actions\": [\"Confirm in WAF and CDN logs that no requests from the scanner IP returned a non-403 status (e.g., 200 or 5xx)\", \"Verify the marketing site is still a static host with no application server, server-side scripting, or backend integrations that could be targeted by traversal\", \"Check whether the scanner IP touched other public-facing assets that run application servers, and escalate if it did\", \"Optionally add the scanner IP to WAF blocklist or rate-limit rules and close as blocked reconnaissance noise\"], \"escalate\": false, \"reasoning\": \"This is opportunistic path traversal scanning that the WAF blocked completely (all 403s), and the target is a static host with no application server, so the traversal attempts had no plausible path to success. The context's Medium criterion for failed exploitation applies to 'unpatched systems', which doesn't fit here, and the alert would at most rate low as blocked reconnaissance with no exposure. No MITRE techniques are listed because the provided threat intelligence context contains no technique IDs and they must not be invented; if this is re-rated above informational, an analyst should add the appropriate public-facing-application exploitation technique from an authoritative source.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 720,
-    "output_tokens": 211
+    "input_tokens": 1035,
+    "output_tokens": 822
   },
-  "latency_seconds": 6.415,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:39:11Z"
+  "latency_seconds": 9.579,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:27:08Z"
 }

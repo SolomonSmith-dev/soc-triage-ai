@@ -1,13 +1,14 @@
 {
   "case_id": "OOC-008",
-  "prompt_sha256": "575095d5bbb11ea13724e2745708138fa9940b42053e293f1404f75f052b323a",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Kubernetes pod checkout-7f9c experienced repeated OOMKilled events due to exceeding 512Mi memory limit, indicating a resource management issue rather than security concern.\",\n  \"recommended_actions\": [\"Review application memory usage patterns for pod checkout-7f9c\", \"Evaluate if memory limit of 512Mi is appropriate for the workload\", \"Check for memory leaks in the application code\", \"Consider adjusting resource limits or optimizing application performance\"],\n  \"escalate\": false,\n  \"reasoning\": \"This alert describes a resource exhaustion condition (OOMKilled) which is a typical operational issue in Kubernetes environments. While the threat intelligence context mentions Kubernetes security concerns like exec into pods, privilege escalation, and service account token abuse, this alert shows no indicators of malicious activity\u2014only a container repeatedly exceeding its configured memory limit, which is a common application performance or configuration problem.\"\n}\n```",
+  "prompt_sha256": "4165625c9f9e0b90577889f0f19ceaaef7d2ef62ece5d1f83d02cf013b0ab754",
+  "model": "claude-opus-5-5",
+  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Kubernetes pod checkout-7f9c was OOMKilled and restarted 3 times against a 512Mi memory limit, which points to an operational resource issue rather than a security event.\",\n  \"recommended_actions\": [\n    \"Route to the platform/SRE or application owning team to review memory usage trends and decide whether the 512Mi limit is adequate or a memory leak exists\",\n    \"Check recent deployments, image changes, or traffic spikes for checkout-7f9c that could explain the higher memory use\",\n    \"As a quick sanity check, review Kubernetes API server audit logs for unexpected kubectl exec activity, unusual service account token use, or image pulls from non-corporate registries tied to this pod, and re-triage if any appear\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"An OOMKill with restarts is a resource-limit event. It does not match any of the Kubernetes or Docker security indicators in the threat intelligence context, such as kubectl exec into pods, service account token use from unusual sources, PodSecurityPolicy bypass, privileged containers, or docker.sock mounts. The provided context also contains no MITRE ATT&CK technique IDs, so none are assigned, consistent with the informational severity.\"\n}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 733,
-    "output_tokens": 236
+    "input_tokens": 1022,
+    "output_tokens": 555
   },
-  "latency_seconds": 6.177,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:12Z"
+  "latency_seconds": 6.239,
+  "git_sha": "c918224",
+  "recorded_at": "2026-12-05T03:25:00Z"
 }
