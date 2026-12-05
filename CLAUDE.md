@@ -86,3 +86,17 @@ No claim about reliability without numbers.
 ## ICM / Graphify
 
 When `graphify-out/graph.json` exists, answer codebase questions with `graphify query "<q>"` (also `path` / `explain`) before grep or explore agents. Rebuild with `graphify update` after large structural changes. Dual Develop: Hermes-first product build; Cursor for git/PR/evals/parallel. No secrets in commits or docs. Ops spine: `~/Projects/personal-tech-ops`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for SolomonSmith-dev/soc-triage-ai (`gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five roles: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` + `docs/adr/`, created lazily. The accepted scope ADR also lives at `docs/decisions/0001-ship-v2-core.md`. See `docs/agents/domain.md`.
