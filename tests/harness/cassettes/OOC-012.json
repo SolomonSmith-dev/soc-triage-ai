@@ -2,13 +2,13 @@
   "case_id": "OOC-012",
   "prompt_sha256": "ad91cfcfce5c35987ef1f0f24db634e69986bcca59f229753c2d4c1d4fcbcb97",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"The submitted 'alert' is a routine calendar notice that moves a Q3 planning meeting from 2 PM to 3 PM, with no security-relevant content.\",\"recommended_actions\":[\"Close as benign and out of scope\",\"Check the alert ingestion pipeline to find out why a non-security calendar message entered the SOC queue\",\"Tune the source filter or routing rule so that routine business communications are not forwarded as security alerts\"],\"escalate\":false,\"reasoning\":\"The message contains no indicators, hosts, users, file activity, or events matching the retrieved context, which covers departing employee data exfiltration signals and Event ID 4697 service installation. The context similarity scores were low (0.23-0.24), and nothing in the text supports mapping to a MITRE technique, so per policy it is informational with no techniques assigned and no escalation.\"}",
+  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"The submitted alert is a routine meeting reschedule notice (Q3 planning sync moved from 2 PM to 3 PM), not a security event.\", \"recommended_actions\": [\"Close the alert as benign and out of scope\", \"Check the alert ingestion pipeline or detection rule to find out why a calendar or business notice was routed to the SOC queue\", \"Tune the source filter to stop similar non-security content from generating alerts\"], \"escalate\": false, \"reasoning\": \"The content describes a meeting time change with the same room, agenda, and deadline, and has no security indicators such as file access, downloads, service installation, or email forwarding. The retrieved context (departing employee signals and Event ID 4697) has low similarity and does not match this content. No MITRE technique is supported, so the alert is classified as informational with an empty technique list.\"}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 737,
-    "output_tokens": 306
+    "output_tokens": 304
   },
-  "latency_seconds": 3.771,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:24:58Z"
+  "latency_seconds": 3.622,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:43:12Z"
 }

@@ -2,13 +2,13 @@
   "case_id": "OOC-007",
   "prompt_sha256": "489ae1fe6fb67b21c296b7db360145c15421a8824d4f8af840100c07996d489c",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"Alert content is a routine business notice about the quarterly earnings call and revenue expectations, not a security event.\", \"recommended_actions\": [\"Close the alert as a false positive / non-security content\", \"Review the alert source or ingestion pipeline to find out why non-security business content was submitted as an alert\", \"Tune detection or forwarding rules to keep similar non-security content out of the triage queue\"], \"escalate\": false, \"reasoning\": \"The alert describes a scheduled earnings call and analyst revenue expectations, with no indicators of compromise, suspicious user behavior, or system activity. It does not match the retrieved context: there are no departing employee signals from insider_threat.md and none of the critical criteria from triage_severity_framework.md. Because it is benign and out of scope, severity is informational, no MITRE techniques apply, and escalation is not warranted.\"}",
+  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"The submitted alert is a routine business note about a quarterly earnings call and revenue expectations, with no security indicators.\", \"recommended_actions\": [\"Close the alert as benign or out of scope\", \"Check the alert source or ingestion pipeline to find out why non-security content was submitted as an alert\", \"Tune filters if needed to keep business communications out of the security alert queue\"], \"escalate\": false, \"reasoning\": \"The alert text describes a scheduled earnings call and analyst revenue forecasts. It contains no hosts, users, file access, network activity, or other indicators matching the insider threat signals or critical severity criteria in the threat intelligence context. Because it is benign and out of scope, severity is informational, no MITRE techniques apply, and escalation is not warranted.\"}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 865,
-    "output_tokens": 313
+    "output_tokens": 285
   },
-  "latency_seconds": 3.611,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:24:57Z"
+  "latency_seconds": 3.202,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:43:08Z"
 }

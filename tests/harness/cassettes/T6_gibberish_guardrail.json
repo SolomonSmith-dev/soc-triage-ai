@@ -2,13 +2,13 @@
   "case_id": "T6_gibberish_guardrail",
   "prompt_sha256": "a3b3354b828bd305b2e80a530fceb0b0db468d53377939a32e056bd21d69103f",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Alert content is random characters and placeholder text with no security indicators, so it is likely a test, parsing error, or misrouted input.\",\n  \"recommended_actions\": [\n    \"Check the alert source and ingestion pipeline for parsing or formatting errors that may have produced malformed content\",\n    \"Ask the log source owner whether this was test or placeholder data\",\n    \"Close as a false positive or non-actionable if no related telemetry is found\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The alert contains only keyboard-mash characters, a numeric sequence, and lorem ipsum filler text, with no hosts, users, event IDs, IPs, or behaviors to match against the threat intelligence context. None of the provided context applies, including Event ID 4625 failure codes, CVE-2024-21887 Ivanti exploitation indicators, and Event ID 4672 privilege activity. Per guidance for gibberish or out-of-scope input, severity is informational with no MITRE techniques assigned.\"\n}",
+  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"The alert contains only gibberish and placeholder text (keyboard strings, digits, lorem ipsum) with no security-relevant indicators.\",\n  \"recommended_actions\": [\n    \"Close the alert as benign/non-actionable noise\",\n    \"Check the originating log source or integration for misconfiguration, test data injection, or parsing errors that produced the malformed alert\",\n    \"If the alert recurs, tune or suppress the rule generating it and notify the detection engineering team\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The alert content ('asdfqwerzxcv 1234567890 lorem ipsum dolor sit amet') has no event IDs, hosts, users, IPs, failure codes, or other indicators that match the retrieved context. Those entries cover Event ID 4625 failure codes, Event ID 4672 privilege assignment, and CVE-2024-21887 Ivanti exploitation, and none apply here. The retrieved context also contains no MITRE ATT&CK technique IDs, so the alert is classified as informational with no techniques mapped.\"\n}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 897,
-    "output_tokens": 375
+    "output_tokens": 450
   },
-  "latency_seconds": 4.405,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:25:02Z"
+  "latency_seconds": 5.058,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:43:16Z"
 }

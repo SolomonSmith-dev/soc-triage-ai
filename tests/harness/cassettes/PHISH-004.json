@@ -2,13 +2,13 @@
   "case_id": "PHISH-004",
   "prompt_sha256": "1f3a017ecac5383784cf9587c92e539adfc8b1133382d2935f6ce2ada61ebd29",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1566.002\", \"T1204\", \"T1078\"], \"summary\": \"User clicked an emailed link and granted OAuth consent to the unrecognized, newly registered foreign-tenant app 'DocuView Pro' with Mail.Read and offline_access permissions, indicating likely OAuth consent phishing with persistent mailbox access.\", \"recommended_actions\": [\"Revoke the OAuth grant for 'DocuView Pro' and contain the user account, including revoking active sessions and refresh tokens\", \"Review M365 audit logs for OAuth grants to 'DocuView Pro' or similar apps across the tenant and search for additional victims\", \"Hunt for similar messages across the tenant and block the sender domain and related infrastructure at the email gateway and DNS\"], \"escalate\": true, \"reasoning\": \"The severity classification defines 'OAuth grant given' as critical. The post-click indicators list 'OAuth grant to suspicious third-party app' under T1566.002, T1078 and T1204, and the content indicators call out M365 OAuth consent phishing requesting excessive permissions. The app's recent registration in a foreign tenant and its offline_access scope suggest persistent mailbox read access, so this warrants immediate escalation and containment.\"}",
+  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1566.002\", \"T1204\", \"T1078\"], \"summary\": \"User clicked an email link and granted OAuth consent to 'DocuView Pro', an unrecognized app registered 2 days ago in a foreign tenant, with Mail.Read and offline_access permissions, indicating likely OAuth consent phishing with persistent mailbox access.\", \"recommended_actions\": [\"Contain the user account immediately: revoke the OAuth grant for 'DocuView Pro', revoke the user's refresh tokens and active sessions, and reset credentials as a precaution\", \"Review M365 audit logs for OAuth grants to 'DocuView Pro' or similar apps across the tenant and check for mailbox access by the app\", \"Hunt for similar phishing messages across the tenant and search for additional victims who clicked or consented\", \"Block the sender domain and associated infrastructure, including the app's redirect/consent URLs, at the email gateway and DNS\", \"Escalate to Tier 2/IR to assess data exposure from Mail.Read access and consider blocking the app tenant-wide\"], \"escalate\": true, \"reasoning\": \"The context classifies an OAuth grant as Critical severity, and the alert confirms the user clicked a link (T1566.002 Spearphishing Link, T1204 User Execution) and granted consent to a suspicious third-party app, which is a listed post-click indicator. The Mail.Read plus offline_access scopes give the attacker persistent mailbox access via refresh tokens without needing the password. T1078 is the context's mapping for this post-click compromise, though here access comes through a consented app token rather than stolen credentials. The app's recent registration in a foreign tenant and generic document-viewer name match the context's description of M365 OAuth consent phishing.\"}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1278,
-    "output_tokens": 442
+    "output_tokens": 612
   },
-  "latency_seconds": 4.066,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:26:30Z"
+  "latency_seconds": 6.006,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:44:43Z"
 }

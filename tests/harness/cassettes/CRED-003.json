@@ -2,13 +2,13 @@
   "case_id": "CRED-003",
   "prompt_sha256": "6c503fc7d4410cb6aeb6e5bb005fb2a7ef9df5b07fc1a88c565c9e4fc92349dd",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1003.002\"],\"summary\":\"Service account svc_deploy used reg.exe to save the HKLM\\\\SAM and HKLM\\\\SYSTEM hives to C:\\\\Temp on SRV-APP-04 and then zipped them, which is consistent with SAM credential dumping and staging for exfiltration.\",\"recommended_actions\":[\"Isolate SRV-APP-04 from the network and preserve the saved hive files, zip archive, and relevant Event ID 4688 process creation logs for forensic analysis\",\"Disable or reset credentials for svc_deploy, rotate local account passwords on SRV-APP-04 (and any hosts sharing the same local admin credentials), and review where svc_deploy has been used recently\",\"Hunt for related activity such as Event ID 4697 service installations, LOLBin usage, outbound transfer of the zip file, and lateral movement from SRV-APP-04 or svc_deploy\",\"Confirm with the system/application owner whether any authorized backup or deployment process legitimately exports registry hives, and document the result\"],\"escalate\":true,\"reasoning\":\"The threat intelligence context explicitly lists SAM hive extraction via 'reg save' as T1003.002 Security Account Manager credential dumping, and saving both SAM and SYSTEM together allows offline extraction of local password hashes. Zipping the files afterward suggests staging for exfiltration. Activity by a service account (svc_deploy) is atypical for this behavior and may indicate a compromised account, so escalation is warranted.\"}",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1003.002\"],\"summary\":\"reg.exe was used under the svc_deploy account to save the HKLM\\\\SAM and HKLM\\\\SYSTEM hives to C:\\\\Temp on SRV-APP-04, and the files were then zipped, which indicates SAM credential dumping with likely staging for exfiltration.\",\"recommended_actions\":[\"Escalate to Tier 2/IR immediately and isolate SRV-APP-04 from the network while preserving volatile evidence\",\"Disable or reset credentials for svc_deploy and rotate local account passwords (including local Administrator) on SRV-APP-04 and any hosts sharing those credentials\",\"Collect and preserve the saved hive files and zip archive in C:\\\\Temp, then review Event ID 4688 process creation logs for the parent process and command line of reg.exe and the archiving tool\",\"Check for exfiltration or movement of the zip archive (network connections, file shares) and review Event ID 4697 service installations for signs of lateral movement\",\"Hunt for svc_deploy activity across other hosts to identify additional compromised systems\"],\"escalate\":true,\"reasoning\":\"The threat intelligence context maps SAM hive extraction via 'reg save' directly to T1003.002 Security Account Manager under OS Credential Dumping. Saving both SAM and SYSTEM together allows offline extraction of local account password hashes, and the follow-on zipping suggests staging for exfiltration. Use of a service account (svc_deploy) to perform this action is highly anomalous and indicates possible account compromise, which warrants critical severity and immediate escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1173,
-    "output_tokens": 528
+    "output_tokens": 555
   },
-  "latency_seconds": 6.503,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:25:31Z"
+  "latency_seconds": 7.054,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:43:43Z"
 }

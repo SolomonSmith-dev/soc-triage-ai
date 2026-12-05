@@ -2,13 +2,13 @@
   "case_id": "C2-003",
   "prompt_sha256": "6a56271f3a28545c14de34cd79bfda7157d2c4249c20222878ecb4e2a209073e",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"SRV-WEB-01 is sending about 4,000 DNS queries per hour, averaging 78 characters with high entropy, to the single domain a1b2.example-tunnel.net, consistent with DNS tunneling for data exfiltration or C2.\", \"recommended_actions\": [\"Isolate or restrict SRV-WEB-01's outbound DNS while preserving volatile evidence\", \"Sinkhole or block resolution of example-tunnel.net at internal resolvers and perimeter DNS controls\", \"Capture and decode sample query subdomains to check for base64/hex-encoded data and estimate exfiltrated content\", \"Identify the process generating the queries on SRV-WEB-01 and check for web shells or unauthorized binaries\", \"Search DNS logs for other hosts querying example-tunnel.net or showing similar high-volume, high-entropy query patterns\", \"Escalate to Tier 2/IR and assign the correct MITRE ATT&CK technique mapping\"], \"escalate\": true, \"reasoning\": \"The alert matches several DNS Tunneling indicators in the context: unusually long query names, high query volume to a single domain, and high-entropy encoded-looking subdomains. The high-entropy subdomains also fit the C2 Beaconing indicators. The threat intelligence context contains no MITRE ATT&CK technique IDs, so mitre_techniques is left empty rather than inventing IDs, which conflicts with the instruction to include one; Tier 2 should assign the mapping.\"}",
+  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"SRV-WEB-01 is sending about 4,000 DNS queries per hour, averaging 78 characters with high-entropy subdomains, to a single domain (a1b2.example-tunnel.net), which strongly matches DNS tunneling for data exfiltration or C2.\", \"recommended_actions\": [\"Block or sinkhole the domain example-tunnel.net at DNS resolvers and egress controls, and isolate SRV-WEB-01 from the network pending investigation\", \"Collect and preserve DNS logs and a packet capture from SRV-WEB-01, then try to decode the subdomain strings (base64/hex) to determine what data may have been exfiltrated\", \"Identify the process on SRV-WEB-01 generating the queries, review the web server for signs of compromise such as web shells or unauthorized processes, and have a Tier 2 analyst assign the correct MITRE ATT&CK technique mapping\"], \"escalate\": true, \"reasoning\": \"The alert matches several DNS Tunneling indicators in the threat intelligence: unusually long query names, high query volume to a single domain, and high-entropy (likely encoded) subdomains, which can carry data exfiltration or C2 traffic. The high entropy also matches the C2 Beaconing indicator for DGA-like subdomains, and a web server talking to a rare external domain increases the risk. The mitre_techniques list is empty because the provided context contains no MITRE technique IDs, and adding one would break the rule against inventing IDs; this conflicts with the requirement to list a technique for non-informational alerts, so the mapping should be completed during escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1151,
-    "output_tokens": 731
+    "output_tokens": 963
   },
-  "latency_seconds": 6.97,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:25:19Z"
+  "latency_seconds": 9.438,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:43:34Z"
 }

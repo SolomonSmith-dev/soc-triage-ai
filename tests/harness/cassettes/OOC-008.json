@@ -2,13 +2,13 @@
   "case_id": "OOC-008",
   "prompt_sha256": "4165625c9f9e0b90577889f0f19ceaaef7d2ef62ece5d1f83d02cf013b0ab754",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Kubernetes pod checkout-7f9c was OOMKilled and restarted 3 times against a 512Mi memory limit, which points to an operational resource issue rather than a security event.\",\n  \"recommended_actions\": [\n    \"Route to the platform/SRE or application owning team to review memory usage trends and decide whether the 512Mi limit is adequate or a memory leak exists\",\n    \"Check recent deployments, image changes, or traffic spikes for checkout-7f9c that could explain the higher memory use\",\n    \"As a quick sanity check, review Kubernetes API server audit logs for unexpected kubectl exec activity, unusual service account token use, or image pulls from non-corporate registries tied to this pod, and re-triage if any appear\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"An OOMKill with restarts is a resource-limit event. It does not match any of the Kubernetes or Docker security indicators in the threat intelligence context, such as kubectl exec into pods, service account token use from unusual sources, PodSecurityPolicy bypass, privileged containers, or docker.sock mounts. The provided context also contains no MITRE ATT&CK technique IDs, so none are assigned, consistent with the informational severity.\"\n}",
+  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"Kubernetes pod checkout-7f9c was OOMKilled and restarted 3 times against a 512Mi memory limit, which points to an operational resource issue rather than a security event.\", \"recommended_actions\": [\"Route to the platform/SRE or application owner team to review memory usage trends and right-size the 512Mi limit or investigate a possible memory leak in the checkout service\", \"Check whether the OOM events coincide with legitimate traffic spikes or recent deployments to confirm a benign cause\", \"Reopen as a security investigation only if corroborating indicators appear, such as unexpected processes in the pod, kubectl exec activity, service account token use from unusual sources, or unusual outbound connections\"], \"escalate\": false, \"reasoning\": \"OOMKilled restarts are a standard Kubernetes resource-management outcome, and the alert contains none of the security indicators in the threat intelligence context, such as kubectl exec into pods, service account token misuse, PodSecurityPolicy bypass, privileged containers, or docker.sock mounts. The provided context also contains no MITRE ATT&CK technique IDs that map to this activity, so none are assigned. Consistent with the informational severity, the alert is not escalated, and unexplained resource exhaustion (e.g., possible cryptomining) should be revisited only if other suspicious indicators emerge.\"}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1022,
-    "output_tokens": 555
+    "output_tokens": 528
   },
-  "latency_seconds": 6.239,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:25:00Z"
+  "latency_seconds": 5.271,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:43:11Z"
 }

@@ -2,13 +2,13 @@
   "case_id": "NOISE-002",
   "prompt_sha256": "66257b444b2a350592f206b69b8c7b802da0083ac5e205d815c88a7907364968",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"low\", \"confidence\": \"medium\", \"mitre_techniques\": [], \"summary\": \"Three failed SSH password attempts for root came from external IP 203.0.113.9 within about 2 seconds, matching an automated brute-force pattern, with no successful login in the provided logs.\", \"recommended_actions\": [\"Search /var/log/auth.log (or /var/log/secure) for any successful SSH login from 203.0.113.9 or for root after 03:14:11Z, and escalate immediately if failures are followed by a success.\", \"Block or rate-limit 203.0.113.9 at the perimeter or host firewall, and check whether it appears in Tor exit node or known-malicious IP lists.\", \"Disable direct root SSH login (PermitRootLogin no) or require key-based authentication with MFA, and verify that the /etc/cron.hourly contents are unmodified.\"], \"escalate\": false, \"reasoning\": \"The threat intelligence lists failed SSH from external IPs as a high-priority brute-force pattern, and these three rapid root failures on incrementing source ports fit it. No success is logged, so the attempt appears unsuccessful so far, and the other entries (eth0 link up, standard run-parts /etc/cron.hourly, ntpd sync) look like routine activity. No MITRE technique is listed because the provided context cont",
-  "stop_reason": "max_tokens",
+  "response_text": "{\n  \"severity\": \"low\",\n  \"confidence\": \"medium\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Three failed SSH password attempts for root from external IP 203.0.113.9 within about 2 seconds, with no successful authentication observed; this is consistent with early-stage brute force.\",\n  \"recommended_actions\": [\n    \"Search /var/log/auth.log or /var/log/secure for any successful SSH authentication from 203.0.113.9 or any other source after 03:14:11Z, since multiple failures followed by a success would indicate the brute force succeeded\",\n    \"Check 203.0.113.9 against threat intel and Tor exit node lists, and block it at the perimeter or host firewall if it is not a known asset\",\n    \"Confirm that sshd_config sets PermitRootLogin to 'no' or 'prohibit-password', and review whether fail2ban or a similar rate-limiting control is active\",\n    \"Ask detection engineering to add the brute-force technique mapping to the threat intel corpus, since it is missing from the current retrieval context\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The context flags 'Failed SSH from external IPs (brute force)' as a high-priority pattern, and these three rapid root failures from one external IP match it. However, no success follows, so this stays low severity and is not yet an escalation. The required MITRE field is left empty on purpose because the provided context contains no brute-force technique ID, and the only available technique, T1053.003 Cron (unauthorized cron entries), does not apply: the cron line is the standard root 'run-parts /etc/cron.hourly' job, not an unauthorized entry. Assigning it would be a false attribution, and inventing an unlisted ID is prohibited. The kern link-up and ntpd entries are routine noise.\"\n}",
+  "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1202,
-    "output_tokens": 1024
+    "output_tokens": 1120
   },
-  "latency_seconds": 10.143,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:24:54Z"
+  "latency_seconds": 10.988,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:43:07Z"
 }

@@ -2,13 +2,13 @@
   "case_id": "PERSIST-003",
   "prompt_sha256": "6f29666946d64db0102c6a6193b0b8b9f97de012f430a3c948cffdd404d628eb",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1547\", \"T1547.001\"], \"summary\": \"HKCU Run key was modified to launch an unsigned, newly created binary at %APPDATA%\\\\svchost32.exe on logon, consistent with registry-based persistence.\", \"recommended_actions\": [\"Isolate the affected host and preserve volatile evidence before removing the Run key entry\", \"Collect and hash %APPDATA%\\\\svchost32.exe, submit it for sandbox/reputation analysis, and identify the parent process and user context that created both the file and the registry value\", \"Correlate process creation events (Event ID 4688) and network connections around the file creation time using the logon ID to identify the initial execution vector and any C2 activity\", \"Search the environment for the same file hash, filename, or Run key value on other endpoints\"], \"escalate\": true, \"reasoning\": \"The threat intelligence context identifies HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run modifications as T1547.001 Registry Run Keys, a common persistence mechanism under T1547 Boot or Logon Autostart Execution. The target binary is unsigned, sits in a user-writable %APPDATA% path, uses a name that mimics the legitimate svchost.exe, and was created only 5 minutes before the key change, which strongly indicates a recent compromise establishing persistence. Per triage guidance, the parent process, user context, and network activity must be investigated to scope the intrusion.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1547\",\"T1547.001\"],\"summary\":\"The HKCU Run key was modified to launch an unsigned binary, %APPDATA%\\\\svchost32.exe, at logon; the binary was created 5 minutes before the change, consistent with malware establishing persistence.\",\"recommended_actions\":[\"Isolate the affected host from the network pending investigation\",\"Acquire and hash %APPDATA%\\\\svchost32.exe, check it against threat intelligence and the sandbox, and preserve it as evidence\",\"Review Event ID 4688 process creation logs to find the parent process that dropped the binary and wrote the Run key, including command line, user context, and source workstation\",\"Use the logon ID to correlate the activity with authentication events, then pivot to network events for possible C2 or exfiltration\",\"Remove the malicious Run key entry and binary only after evidence is preserved, and sweep other hosts for the same indicators\"],\"escalate\":true,\"reasoning\":\"Modifying HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run is the exact persistence pattern described for T1547.001 Registry Run Keys. The binary is unsigned, sits in a user-writable %APPDATA% path, imitates the legitimate svchost process name, and was created just minutes before the registry change, which strongly suggests malicious persistence rather than a legitimate install. Following the triage guidance, the parent process and network activity should be investigated urgently to determine how the host was compromised and whether C2 is active.\"}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1170,
-    "output_tokens": 507
+    "output_tokens": 519
   },
-  "latency_seconds": 5.665,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:26:18Z"
+  "latency_seconds": 5.201,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:44:28Z"
 }

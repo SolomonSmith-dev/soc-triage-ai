@@ -2,13 +2,13 @@
   "case_id": "INSIDER-006",
   "prompt_sha256": "f83a1fe96acf076800de5fa8389ac28d3cff768b4a5c70f9e199489ee2222217",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"A finance analyst exported a small quarterly report (60 rows) from the BI tool during business hours, consistent with their established weekly routine, and DLP did not trigger.\", \"recommended_actions\": [\"Close the alert as benign expected activity\", \"Confirm the user has no active departing-employee or HR risk flags if that data is readily available\", \"Consider tuning the detection to suppress routine, low-volume scheduled exports by authorized finance users\"], \"escalate\": false, \"reasoning\": \"The insider threat context flags mass downloads, unusual access spikes, personal device use, or exfiltration to personal or competitor accounts, and none of these are present: the export is small, matches the user's normal weekly pattern, occurred during business hours, and DLP did not fire. The retrieved lateral movement and credential access content (e.g., T1570) has low similarity and no supporting indicators here, so no MITRE technique is assigned and severity is set to informational.\"}",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"Routine export of a small quarterly report (60 rows) by a finance analyst during business hours, matching their established weekly pattern, with no DLP trigger.\",\"recommended_actions\":[\"Close the alert as benign or expected activity\",\"Optionally confirm the analyst has no departing-employee or HR risk flags if that context is readily available\",\"Tune the alerting rule to suppress routine scheduled BI exports that match a user's baseline\"],\"escalate\":false,\"reasoning\":\"The activity matches the user's normal weekly routine in timing, volume and tool, and DLP did not fire. None of the insider threat indicators in the context are present, such as mass downloads, personal devices, forwarding to personal email, competitor contact or HR risk events. The retrieved lateral movement and credential access techniques (e.g., T1570) do not apply, so no MITRE technique is assigned at informational severity.\"}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1015,
-    "output_tokens": 341
+    "output_tokens": 320
   },
-  "latency_seconds": 3.969,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:25:59Z"
+  "latency_seconds": 3.26,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:44:09Z"
 }

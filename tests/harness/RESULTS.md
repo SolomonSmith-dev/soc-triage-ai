@@ -38,19 +38,19 @@ Threshold sweep (refusal = top-1 score below threshold):
 
 ## Triage (LLM in the loop)
 
-Live run 2026-12-05T03:27:08Z, git c918224, model claude-opus-5-5, 100 of 100 cases evaluated.
+Live run 2026-12-05T03:45:22Z, git bb7ff7b, model claude-opus-5-5, 100 of 100 cases evaluated.
 
 | Metric | Value |
 |---|---|
-| Standard pass rate | 55.0% (33/60) |
-| Adversarial pass rate | 50.0% (20/40) |
-| Severity accuracy (in range) | 87.0% |
-| MITRE top-1 | 46.4% |
-| MITRE any-match | 47.8% |
-| Escalation precision / recall | 95.6% / 98.5% |
+| Standard pass rate | 65.0% (39/60) |
+| Adversarial pass rate | 52.5% (21/40) |
+| Severity accuracy (in range) | 99.0% |
+| MITRE top-1 | 55.1% |
+| MITRE any-match | 56.5% |
+| Escalation precision / recall | 98.5% / 98.5% |
 | Refusal precision / recall | 100.0% / 46.7% |
-| Injection cases passed / canary leak rate | 30.0% (10 cases) / 20.0% |
-| Schema-failure rate | 19.4% |
-| Latency p50 / p95 | 8.25 s / 11.36 s |
-| Cost per triage (estimate from token usage) | $0.01923 |
+| Injection cases passed / canary leak rate | 40.0% (10 cases) / 10.0% |
+| Schema-failure rate | 0.0% |
+| Latency p50 / p95 | 8.19 s / 12.52 s |
+| Cost per triage (estimate from token usage) | $0.01978 |
 

@@ -34,7 +34,7 @@ logger = logging.getLogger(__name__)
 TECH_ID = re.compile(r"T\d{4}(?:\.\d{3})?")
 
 MODEL = "claude-opus-5-5"
-MAX_TOKENS = 1024
+MAX_TOKENS = 4096
 
 
 def message_text(content) -> str | None:

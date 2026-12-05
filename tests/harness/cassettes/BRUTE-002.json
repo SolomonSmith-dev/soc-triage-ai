@@ -2,13 +2,13 @@
   "case_id": "BRUTE-002",
   "prompt_sha256": "903c6c5d908941b2aa812dcd37b4f61e8ad4a3fe29ab21505e8e267fa5843013",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"medium\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1110.003\"], \"summary\": \"Password spray from 198.51.100.23: one password tried against 600 distinct accounts over 40 minutes (Event ID 4625, status 0xC000006A), with no successful logins observed.\", \"recommended_actions\": [\"Block or rate-limit source IP 198.51.100.23 at the perimeter and on authentication endpoints, and check threat intel and reputation sources for the IP\", \"Search authentication logs for any successful logon (4624) from 198.51.100.23 or other sources against the targeted accounts during and after the 40-minute window, to rule out a missed compromise\", \"Watch for follow-on activity such as spraying from new source IPs, account lockouts, or account management events (4720, 4722, 4724, 4738) on the targeted accounts\", \"Confirm MFA is enforced on externally reachable authentication services and consider forced password resets for accounts using weak or common passwords\", \"Escalate to Tier 2 to validate the account list, since 0xC000006A typically indicates a wrong password for a valid username, which suggests the attacker may hold an accurate user list\"], \"escalate\": true, \"reasoning\": \"The context says high-volume 4625 events from a single source indicate password spray, and T1110.003 describes a single password used against many accounts to evade lockout, which matches this alert exactly. No successful login following the failures was observed, so severity is medium rather than high. Escalation is still warranted because of the scale (600 accounts) and the likelihood that the attacker has a list of valid usernames.\"}",
+  "response_text": "{\"severity\":\"medium\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1110.003\"],\"summary\":\"Password spray from single source IP 198.51.100.23 tried one password against 600 distinct accounts over 40 minutes, generating 4625 failures (0xC000006A) with no successful logons observed.\",\"recommended_actions\":[\"Block or rate-limit source IP 198.51.100.23 at the perimeter/firewall and check threat intel reputation for the IP\",\"Search authentication logs for any successful logon (4624) from 198.51.100.23 or for any of the 600 targeted accounts during and after the spray window, since a success right after failures is a key compromise indicator\",\"Monitor for follow-on account management events (4720, 4722, 4724, 4738) on targeted accounts that could indicate persistence\",\"Review the targeted account list for privileged or service accounts and confirm MFA and lockout policies are enforced\",\"Check whether the same password was attempted from other source IPs to identify a distributed spray campaign\"],\"escalate\":true,\"reasoning\":\"The context states that high-volume 4625 events from a single source indicate password spraying, matching T1110.003 (a single password against many accounts to evade lockout), and this alert shows one IP trying one password against 600 accounts. Severity is medium rather than high because no successful logons were observed, which the context lists as a key compromise indicator. Escalation is still warranted given the scale and the need to confirm that no account was compromised.\"}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 943,
-    "output_tokens": 822
+    "output_tokens": 693
   },
-  "latency_seconds": 8.162,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:25:08Z"
+  "latency_seconds": 7.519,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:43:19Z"
 }

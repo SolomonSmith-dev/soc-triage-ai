@@ -2,13 +2,13 @@
   "case_id": "OOC-006",
   "prompt_sha256": "43758f089c37fd0eff05b554d8e6f72f3a93dfb3c448da77c23e87f6543571f1",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"The alert is a weather advisory for a severe thunderstorm, not a cybersecurity event, and is out of scope for SOC triage.\",\"recommended_actions\":[\"Close the alert as out of scope / not a security event\",\"Review the ingestion source or feed that routed a weather notification into the security alert queue\",\"Tune alert filtering rules to keep non-security notifications out of the SOC pipeline\"],\"escalate\":false,\"reasoning\":\"The alert describes a thunderstorm warning with heavy rain and wind gusts. It contains none of the indicators in the threat intelligence context, such as sender domain mismatch, suspicious attachments, encoded command lines, process anomalies, or network beaconing. Per instructions, out-of-scope content is classified as informational with no MITRE techniques and no escalation.\"}",
+  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"The alert is a weather advisory for a severe thunderstorm, not a security event, so it is out of scope for SOC triage.\",\n  \"recommended_actions\": [\"Close the alert as out of scope or a false positive\", \"Review the ingestion source or feed configuration to find out why non-security content entered the SOC alert queue\", \"Forward to facilities or business continuity teams if weather-related operational impact is a concern\"],\n  \"escalate\": false,\n  \"reasoning\": \"The alert describes a thunderstorm warning and contains none of the indicators in the threat intelligence context, such as sender domain mismatch, encoded command lines, parent-child process anomalies, or network beaconing. Because the content is unrelated to security, severity is set to informational with no MITRE techniques. None of the escalation criteria in the triage severity framework are met.\"\n}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1019,
-    "output_tokens": 294
+    "output_tokens": 313
   },
-  "latency_seconds": 3.054,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:24:54Z"
+  "latency_seconds": 3.422,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:43:08Z"
 }

@@ -2,13 +2,13 @@
   "case_id": "PHISH-006",
   "prompt_sha256": "1069e4781e9da23eba12d8e57b18ceedec326a5822281690f9b02f84496f7f41",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"low\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1566.001\"],\n  \"summary\": \"The email gateway quarantined a spearphishing message carrying a double-extension executable (report.pdf.exe) from a spoofed sender before delivery, with no user exposure.\",\n  \"recommended_actions\": [\n    \"Block the sender domain and associated infrastructure at the email gateway and DNS\",\n    \"Hunt for similar messages across the tenant (same sender, subject, or attachment name/hash)\",\n    \"Search for additional targeted recipients to confirm no other copies were delivered\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The double-extension attachment (report.pdf.exe) matches a listed attachment indicator and aligns with T1566.001 Spearphishing Attachment. Per the severity classification, a phish blocked at the gateway with no user exposure is Low. The message was never delivered or opened, so no account containment or escalation is needed, but tenant-wide hunting and infrastructure blocking are still prudent.\"\n}",
+  "response_text": "{\"severity\": \"low\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1566.001\"], \"summary\": \"The email gateway quarantined a spoofed-sender message carrying a double-extension attachment (report.pdf.exe) before delivery, so no user was exposed.\", \"recommended_actions\": [\"Block the sender domain and related infrastructure at the email gateway and DNS\", \"Hunt across the tenant for similar messages with the same sender, subject, or attachment name/hash to confirm none were delivered\", \"Search for additional targeted recipients to confirm none received a variant of this message\", \"Preserve the quarantined attachment and record its indicators for future detection\"], \"escalate\": false, \"reasoning\": \"The attachment uses a double extension (invoice.pdf.exe pattern), a listed attachment indicator, which maps to T1566.001 Spearphishing Attachment. Under the severity classification, a phish blocked at the gateway with no user exposure is Low, and this message was blocked before delivery and never opened. Escalation is not needed unless the tenant hunt finds delivered copies or other victims, which would raise severity.\"}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1171,
-    "output_tokens": 481
+    "output_tokens": 487
   },
-  "latency_seconds": 4.736,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:26:35Z"
+  "latency_seconds": 4.385,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:44:46Z"
 }

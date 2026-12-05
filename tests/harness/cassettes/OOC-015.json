@@ -2,13 +2,13 @@
   "case_id": "OOC-015",
   "prompt_sha256": "87cbfeb0d974bace75cfe426f6f5ae7e7ff3e68313d47e1e94fe9b320926dcec",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"The alert payload contains only repeated punctuation and symbols, with no security event data, indicators, hosts, users, or log fields.\",\n  \"recommended_actions\": [\n    \"Close the alert as non-actionable or out of scope\",\n    \"Check the alert source or SIEM integration for parsing, encoding, or forwarding errors that may have produced the malformed payload\",\n    \"Re-submit for triage if the original raw event can be retrieved\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The alert content is gibberish and contains no observable activity, such as authentication events, process execution, network connections, or email indicators. Because of that, none of the retrieved threat intelligence applies, including the phishing post-click indicators, Event ID 4672, or the insider threat mappings. Assigning MITRE techniques would be unsupported, so severity is informational with no techniques and no escalation.\"\n}",
+  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"The alert payload is only punctuation and symbols with no security-relevant content, indicators, or event data.\",\n  \"recommended_actions\": [\n    \"Close the alert as informational or non-actionable\",\n    \"Check the alert-generating source or parser for malformed output or ingestion errors\",\n    \"Open a ticket with the detection engineering team if malformed alerts recur\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The alert contains no hostnames, users, IPs, event IDs, processes, or other observables that could map to the phishing, Windows logging, execution, or insider threat context. The retrieved context had low similarity scores (0.25-0.27) and does not match this input, so assigning MITRE techniques would be unsupported. Under the triage rules for gibberish or out-of-scope content, the alert is rated informational and not escalated.\"\n}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 998,
-    "output_tokens": 333
+    "output_tokens": 320
   },
-  "latency_seconds": 4.412,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:25:01Z"
+  "latency_seconds": 4.054,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:43:12Z"
 }

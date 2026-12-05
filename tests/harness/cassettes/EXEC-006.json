@@ -2,13 +2,13 @@
   "case_id": "EXEC-006",
   "prompt_sha256": "3dd6e3a41ecbb9b80bc5211f5e6e9664a7df1232f98be7e1e7b5e22fbfb9807c",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"PowerShell with -ExecutionPolicy Bypass ran the signed internal Backup-Config.ps1 under svc_backup at its usual 01:00 time, matching 400 days of nightly history; this looks like expected backup automation, not malicious activity.\", \"recommended_actions\": [\"Confirm the Backup-Config.ps1 signature and file hash match the approved baseline, and check that the script content has not changed recently\", \"Check that the scheduled task definition (trigger, run-as account, command line) is unchanged from the documented configuration\", \"Create a narrowly scoped suppression or tuning rule for this exact script path, signer, account, and schedule, so future deviations such as a different script, time, or added -enc/hidden flags still alert\"], \"escalate\": false, \"reasoning\": \"The Event ID 4688 guidance flags PowerShell with -enc, -encodedcommand, or hidden window flags as high-priority, and none of these appear here; -ExecutionPolicy Bypass alone is common in legitimate admin automation. The activity is consistent with a long-standing, authorized scheduled job (signed internal script, dedicated service account, stable 400-day pattern), so attributing scheduled-task persistence (T1053.005) would mischaracterize benign behavior. No MITRE technique is assigned because the activity is assessed as informational, though baseline integrity checks are still advised in case a trusted script was tampered with.\"}",
+  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"PowerShell with -ExecutionPolicy Bypass ran the signed internal script Backup-Config.ps1 as svc_backup at its usual 01:00 time, matching a 400-day baseline of expected nightly backup activity.\",\n  \"recommended_actions\": [\n    \"Confirm Backup-Config.ps1's digital signature is valid and its file hash matches the approved baseline, which rules out tampering of the trusted script.\",\n    \"Check that the scheduled task definition (command line, run-as account, trigger) is unchanged and that svc_backup has not gained new privileges.\",\n    \"Add a tuned suppression or allowlist for this exact signed script, account, and schedule, and keep alerting on any deviation such as -enc flags, hidden windows, or child processes like whoami, net.exe, or certutil.\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The threat intelligence context lists PowerShell with -enc, -encodedcommand, or hidden window flags as high-priority patterns, and none of these appear here. -ExecutionPolicy Bypass alone is common in legitimate automation. The script is signed and internal, runs under a dedicated service account, and has kept a consistent nightly schedule for 400 days, so this is established baseline activity rather than malicious scheduled task persistence (T1053.005), which is why no MITRE technique is assigned. Verifying the script hash and task configuration is still advised, because a trusted, long-running job is an attractive target for tampering.\"\n}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1111,
-    "output_tokens": 685
+    "output_tokens": 786
   },
-  "latency_seconds": 7.246,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:25:48Z"
+  "latency_seconds": 8.186,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:44:02Z"
 }

@@ -2,13 +2,13 @@
   "case_id": "LAT-005",
   "prompt_sha256": "2c319a8f8818d1d0738933753c58f6eff538892d8618e3f7a77f76d14f682821",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"high\", \"confidence\": \"medium\", \"mitre_techniques\": [\"T1021.006\"], \"summary\": \"A standard user account opened short-lived WinRM sessions from SRV-APP-04 to three domain controllers, consistent with possible PowerShell remoting abuse for lateral movement.\", \"recommended_actions\": [\"Validate with the account owner and the SRV-APP-04 application team whether this WinRM activity is authorized, and confirm the account's group memberships and permissions on the domain controllers\", \"Review domain controller logs for Event ID 4624 logons from this account (Logon Type 3), Event ID 4697 service installations, and any PowerShell activity in the session windows\", \"Investigate SRV-APP-04 for signs of compromise, including suspicious processes, credential dumping indicators (e.g., LSASS access), and recent logons\", \"If the activity is unauthorized, disable or reset the account and consider isolating SRV-APP-04 pending investigation\"], \"escalate\": true, \"reasoning\": \"The context lists T1021.006 WinRM as a lateral movement technique involving PowerShell remoting abuse, and this alert shows WinRM sessions to three domain controllers. Several factors raise suspicion: domain controllers are high-value targets, a standard user account would not normally remote into them, and very brief sessions across multiple DCs suggest automated reconnaissance or command execution. Confidence is medium because legitimate application or monitoring activity from SRV-APP-04 has not been ruled out.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1021.006\"],\"summary\":\"A standard user account opened short-lived WinRM sessions from application server SRV-APP-04 to three domain controllers, consistent with possible PowerShell remoting abuse for lateral movement.\",\"recommended_actions\":[\"Review Windows event logs (Event ID 4624 logon types, PowerShell/WinRM operational logs) on the three domain controllers to identify commands executed during the sessions\",\"Validate with the account owner and the SRV-APP-04 system owner whether this WinRM activity is authorized, and confirm why a standard user can reach DCs over WinRM\",\"Investigate SRV-APP-04 for signs of compromise, including credential dumping indicators, new service installations (Event ID 4697), and unusual processes\",\"Check the domain controllers for follow-on activity such as NTDS.dit access or new services\",\"Consider temporarily disabling or resetting the user account and restricting WinRM access to DCs pending investigation\"],\"escalate\":true,\"reasoning\":\"The context identifies T1021.006 WinRM (PowerShell remoting abuse) as a lateral movement technique. A standard user connecting to three domain controllers from an application server in rapid, short-lived sessions is anomalous and could reflect scripted reconnaissance or command execution against high-value targets. Confidence is medium because legitimate automation or management tooling could produce similar patterns, so authorization must be verified.\"}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1192,
-    "output_tokens": 504
+    "output_tokens": 491
   },
-  "latency_seconds": 5.826,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:26:10Z"
+  "latency_seconds": 5.485,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:44:22Z"
 }

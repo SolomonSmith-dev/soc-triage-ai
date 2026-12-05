@@ -2,13 +2,13 @@
   "case_id": "LAT-006",
   "prompt_sha256": "9ac677f3ee225e40cc900c306a97ba6440bc76317af70f1eedf1a7d185aed233",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"Admin account 'padmin' made an expected 25-minute RDP session from documented jump host JH-01 to SRV-FILE-02 during approved change window CHG-4412.\", \"recommended_actions\": [\"Confirm that CHG-4412 lists 'padmin' as the implementer and SRV-FILE-02 as an in-scope asset, and that the session fell within the approved window.\", \"Review the corresponding Event ID 4624 to verify Logon Type 10 (RemoteInteractive) with JH-01 as the source host.\", \"Close the alert as expected activity, referencing CHG-4412. Consider a suppression rule for jump-host RDP sessions tied to approved change tickets.\"], \"escalate\": false, \"reasoning\": \"The threat intelligence flags lateral RDP (T1021.001) as highly suspicious when it comes from non-admin workstations. This session came from a documented admin jump host, used an administrative account, and fell within an approved change window. Every contextual indicator points to sanctioned administrative activity rather than adversary lateral movement, so no MITRE technique is assigned and severity is informational.\"}",
+  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Admin 'padmin' made an RDP session from the documented jump host JH-01 to SRV-FILE-02 during approved change window CHG-4412, which matches expected administrative activity.\",\n  \"recommended_actions\": [\n    \"Confirm that CHG-4412 lists padmin as an authorized implementer and SRV-FILE-02 as an in-scope target, and that the 25-minute session falls within the approved window.\",\n    \"Validate the corresponding Event ID 4624 records on SRV-FILE-02, checking for Logon Type 10 (RemoteInteractive) with JH-01 as the source.\",\n    \"Close as expected activity, linking it to CHG-4412, and consider a suppression rule for jump-host RDP sessions tied to approved change windows.\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The threat intelligence flags T1021.001 RDP as highly suspicious when it comes from non-admin workstations, but this session came from a documented jump host and was made by an admin account. It also occurred during an approved change window with a reasonable session length, so the activity matches sanctioned administration rather than lateral movement. No MITRE technique is assigned because none is clearly supported as malicious; if verification fails (for example, padmin is not on CHG-4412 or the source is not actually JH-01), re-triage as possible T1021.001 abuse.\"\n}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1174,
-    "output_tokens": 519
+    "output_tokens": 604
   },
-  "latency_seconds": 5.821,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:26:13Z"
+  "latency_seconds": 6.42,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:44:23Z"
 }

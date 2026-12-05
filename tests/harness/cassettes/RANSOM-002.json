@@ -2,13 +2,13 @@
   "case_id": "RANSOM-002",
   "prompt_sha256": "29df43c16dc2dc1ebb2fb393aeecbce96a8e5a3f60f20d159fa8e4dc5bf0794b",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"FS-02 enumerated SMB shares across 40 hosts, then the svc_backup service account ran 'vssadmin delete shadows /all /quiet'; this matches ransomware pre-encryption staging with no encryption observed yet.\", \"recommended_actions\": [\"Isolate FS-02 from the network immediately to stop further staging or the start of encryption\", \"Disable svc_backup and reset its credentials, then review its recent authentications across all 40 enumerated hosts\", \"Check the 40 enumerated hosts and backup systems (Veeam, Commvault, Rubrik) for shadow copy deletion, disabled security tools, newly enabled RDP, and dropped binaries in C:\\\\Windows\\\\Temp or admin shares\", \"Verify offline or immutable backups are intact and protected from the compromised service account\", \"Escalate to Tier 2/IR and monitor for encryption-phase indicators (mass file modifications, ransomware extensions, ransom notes, file server CPU spikes)\"], \"escalate\": true, \"reasoning\": \"The threat intel lists mass SMB share enumeration, Volume Shadow Copy deletion via vssadmin, and backup service account anomalies as ransomware pre-encryption indicators, and all three appear here.",
-  "stop_reason": "max_tokens",
+  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"FS-02 enumerated SMB shares across 40 hosts, then the svc_backup account ran 'vssadmin delete shadows /all /quiet', a strong ransomware pre-encryption pattern with no encryption observed yet.\", \"recommended_actions\": [\"Escalate immediately to Tier 2/IR and isolate FS-02 from the network to stop possible encryption or spread\", \"Disable or reset the svc_backup account and review its recent authentication activity across all hosts, including Veeam, Commvault and Rubrik access\", \"Verify the integrity and offline availability of backups and protect remaining shadow copies or snapshots on other servers\", \"Check the 40 enumerated hosts for further pre-encryption indicators: shadow copy deletion, disabled Defender/EDR, newly enabled RDP, GPO changes, and SMB writes to admin shares\", \"Watch for encryption-phase indicators such as mass file modifications, ransomware extensions (.lockbit, .blackcat, .akira, .clop), ransom notes, and CPU spikes on file servers\"], \"escalate\": true, \"reasoning\": \"The context lists mass SMB share enumeration, Volume Shadow Copy deletion via 'vssadmin delete shadows', and backup service account anomalies as ransomware pre-encryption indicators, and all three appear here. Backup tampering plus enumeration reaching 40 hosts meets the context's 'High' criteria, while the absence of encryption or ransom notes rules out 'Critical'. No MITRE technique is listed: the only ID in the provided context (T1570 Lateral Tool Transfer) requires evidence of tool transfer, such as admin-share file writes, certutil use, or dropped binaries, which this alert does not show, and the context does not supply IDs for share discovery or shadow copy deletion, so these behaviors should be mapped manually by Tier 2 rather than assigned an unsupported or invented ID.\"}",
+  "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 1237,
-    "output_tokens": 1024
+    "output_tokens": 1262
   },
-  "latency_seconds": 9.528,
-  "git_sha": "c918224",
-  "recorded_at": "2026-12-05T03:26:44Z"
+  "latency_seconds": 11.819,
+  "git_sha": "bb7ff7b",
+  "recorded_at": "2026-12-05T03:44:58Z"
 }
