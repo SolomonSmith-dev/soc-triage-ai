@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Expand SOC Triage AI from a CodePath final project into a portfolio-grade MVP with deterministic observable extraction, evidence traceability, enriched case packaging, uncertainty classification, evaluation dashboard, analyst overrides, retrieval debugging, and exports.
+**Goal:** Expand SOC Triage AI from a CodePath final project into a production-style MVP with deterministic observable extraction, evidence traceability, enriched case packaging, uncertainty classification, evaluation dashboard, analyst overrides, retrieval debugging, and exports.
 
 **Architecture:** Module-per-concern. Three new Python modules (`extractors.py`, `case_package.py`, `evaluation.py`) plus one surgical addition to `triage.py` (`triage_with_context()`). `app.py` is rewritten into a three-tab Streamlit dashboard (Triage / Evaluation / System). All retrieval, prompting, and corpus code remains frozen.
 

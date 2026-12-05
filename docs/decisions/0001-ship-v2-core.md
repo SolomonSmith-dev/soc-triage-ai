@@ -4,7 +4,7 @@ Status: accepted, 2026-10-05
 
 ## Context
 
-`v2-platform` is 21 commits ahead of `main`. The API, contracts, and engine move are working and green in CI. The web UI is partial. Celery, OpenTelemetry, Terraform, pgvector and intel-sync were planned and never started. The project is a portfolio piece; credibility depends on measured claims, not on surface area.
+`v2-platform` is 21 commits ahead of `main`. The API, contracts, and engine move are working and green in CI. The web UI is partial. Celery, OpenTelemetry, Terraform, pgvector and intel-sync were planned and never started. Credibility depends on measured claims, not on surface area.
 
 ## Decision
 

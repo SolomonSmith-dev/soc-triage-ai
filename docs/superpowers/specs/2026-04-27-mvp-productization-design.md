@@ -6,9 +6,9 @@
 
 ## Summary
 
-Expand SOC Triage AI from a CodePath final project into a portfolio-grade MVP that looks and behaves like an internal SOC analyst tool. Adds deterministic observable extraction, evidence traceability, enriched case packaging, uncertainty classification, evaluation dashboard, analyst overrides, retrieval debugging, and export capabilities.
+Expand SOC Triage AI from a CodePath final project into a production-style MVP that looks and behaves like an internal SOC analyst tool. Adds deterministic observable extraction, evidence traceability, enriched case packaging, uncertainty classification, evaluation dashboard, analyst overrides, retrieval debugging, and export capabilities.
 
-**Deployment target:** Portfolio/demo piece. Runs locally. In-memory session state, no persistence beyond file exports.
+**Deployment target:** Demo piece. Runs locally. In-memory session state, no persistence beyond file exports.
 
 ## Architecture: Module-per-concern
 
@@ -361,7 +361,7 @@ Overrides are appended to the list, included in exports, shown as badges. They n
 
 ### Analyst Override Logging (P2-6)
 
-In-memory per session. Overrides stored in `st.session_state.analyst_overrides`. Included in case package exports. Resets on page reload. No server-side persistence needed for a portfolio demo.
+In-memory per session. Overrides stored in `st.session_state.analyst_overrides`. Included in case package exports. Resets on page reload. No server-side persistence needed for a demo.
 
 ### Retrieval Debugger Tab (P2-7)
 

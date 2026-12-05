@@ -17,6 +17,6 @@ RAG-grounded SOC analyst assistant: alerts → retrieval → structured triage w
 
 | Resource | Location | Contains |
 |----------|----------|----------|
-| CLAUDE | `CLAUDE.md` | Portfolio + pipeline contract |
+| CLAUDE | `CLAUDE.md` | Project + pipeline contract |
 | Deploy | deploy/ · docker-compose.yml | Runtime |
 | Graph | `graphify-out/` | God node: extract_observables |

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ship a portfolio-grade SOC Triage Copilot with a polished GitHub repo and a live demo (submit alert → triage → analyst override → audit trail).
+**Goal:** Ship a release-quality SOC Triage Copilot with a polished GitHub repo and a live demo (submit alert → triage → analyst override → audit trail).
 
 **Architecture:** Four bug fixes unblock the demo, five Phase 2 tasks complete the analyst loop, two deploy tasks put it live on Railway + Vercel, one seed task pre-populates demo data, and a polish pass writes the README and model card.
 

@@ -2,13 +2,13 @@
 
 **Date:** 2026-05-21
 **Branch:** v2-platform
-**Goal:** Ship a portfolio-grade project with a polished GitHub repo and a publicly accessible live demo that demonstrates the full analyst loop.
+**Goal:** Ship a release-quality project with a polished GitHub repo and a publicly accessible live demo that demonstrates the full analyst loop.
 
 ---
 
 ## Target State
 
-A hiring manager opening the repo gets:
+A new reader opening the repo gets:
 - Green CI badge, MIT license badge, architecture diagram, demo link -- all in the README header
 - A live demo they can click without signing up (guest submit path) or with demo credentials (full analyst loop)
 - A model card that documents real capabilities and real limits
@@ -51,7 +51,7 @@ These four bugs must be fixed before anything else. They will silently break the
 
 **Web side:**
 - `apps/web/src/app/api/auth/[...nextauth]/route.ts` -- CredentialsProvider that calls `POST /auth/login` on the FastAPI backend (new endpoint, commit 3 scope). FastAPI verifies the argon2id hash and returns `{ id, email, role }`. NextAuth creates a signed JWT session from this response.
-- `apps/web/src/app/login/page.tsx` -- Login form: email + password fields. On success, redirects to `/dashboard`. Shows demo credentials on the page for portfolio visitors.
+- `apps/web/src/app/login/page.tsx` -- Login form: email + password fields. On success, redirects to `/dashboard`. Shows demo credentials on the page for demo visitors.
 - Protect `/dashboard` and `/cases/*` routes via NextAuth middleware.
 
 **Scoping note:** No OAuth providers, no magic links, no email verification. Credentials-only for the demo.
@@ -242,4 +242,4 @@ Audit for vars added in Phase 2: `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `INGEST_API_
 - Redis / async job queue
 - Storybook, Swagger-UI customization
 - Multi-tenancy (tenant_id column exists but is not used in the demo)
-- Rate limiting (add in a hardening pass post-portfolio)
+- Rate limiting (add in a hardening pass after this release)

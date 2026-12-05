@@ -168,7 +168,7 @@ Replaying the recorded cassettes through these changes in CI showed no case that
 
 ## Productization Addendum (v1.1)
 
-After the harness reached 7/7, the system was extended into a portfolio-grade MVP without modifying the core LLM pipeline. The following layers were added around it; the prompt, retriever, corpus, and harness remain unchanged.
+After the harness reached 7/7, the system was extended into a fuller MVP without modifying the core LLM pipeline. The following layers were added around it; the prompt, retriever, corpus, and harness remain unchanged.
 
 **Deterministic observable extraction.** Before the LLM call, raw alert text passes through a regex-only extractor (`extractors.py`) that pulls 12 observable types: IPv4, email, URL, domain, MD5/SHA1/SHA256 hashes, registry path, process, filename, hostname, and username. No NLP, no API calls, no model dependency. Process names are filtered out of domain candidates and usernames are stripped of trailing punctuation, both validated by regression tests. This layer exists for analyst feedback (visible immediately, before the ~8s LLM call returns) and as a structured input for downstream tooling. Failure mode is well-defined: regex misses are silent, never hallucinated.
 

@@ -67,7 +67,7 @@ git push origin v2.0-platform
 ## Post-merge
 
 - [ ] Update README's lead paragraph from "Streamlit-based" → "Full-stack platform"
-- [ ] Update resume bullets (those are in the v2 plan under "Resume bullets")
+- [ ] Update the published project summary
 - [ ] Replace the architecture diagram with the new one (Next.js + FastAPI + Postgres)
 - [ ] Push a fresh Loom: 5-min walkthrough of the v2 dashboard
 - [ ] Check the GitHub repo's "About" section reflects the new tech list
@@ -92,4 +92,4 @@ Each phase commit is a meaningful checkpoint with its own verification:
 - Phase 4: live intel ingestion
 - Phase 5: prod plumbing
 
-Squashing destroys this audit trail. Future you (and any portfolio reviewer reading `git log`) benefits from seeing the migration as a sequence of disciplined steps, not one mega-commit.
+Squashing destroys this audit trail. Future you (and any reviewer reading `git log`) benefits from seeing the migration as a sequence of disciplined steps, not one mega-commit.

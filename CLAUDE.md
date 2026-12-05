@@ -8,9 +8,9 @@ Operating contract for any Claude session opened inside `~/Projects/soc-triage-a
 
 `soc-triage-ai` is a RAG-grounded SOC analyst assistant. Ingests raw security alerts, retrieves threat intelligence, returns a structured triage report with severity, MITRE ATT&CK mapping, recommended actions, and an escalation decision.
 
-This is portfolio work targeting **AI/ML engineering and security roles**. Code quality, model card discipline, and evaluation rigor matter more than feature count. Every decision should make the GitHub repo look more credible to a hiring manager who skims for thirty seconds.
+This is a project in **AI/ML engineering and security**. Code quality, model card discipline, and evaluation rigor matter more than feature count. Every decision should make the GitHub repo look more credible to a reader who skims for thirty seconds.
 
-Current phase: portfolio-complete, pending two manual steps (live harness record, HF Space deploy). Shipped scope: `services/triage-worker` engine, `packages/contracts`, `apps/api`, `apps/dev-console`, `apps/demo` (public demo mode), and the 100-case harness in `tests/harness/`. Deferred by ADR 0001 (`docs/decisions/`): Next.js, Celery, OpenTelemetry, Terraform, pgvector, intel-sync.
+Current phase: shipped scope complete, pending two manual steps (live harness record, HF Space deploy). Shipped scope: `services/triage-worker` engine, `packages/contracts`, `apps/api`, `apps/dev-console`, `apps/demo` (public demo mode), and the 100-case harness in `tests/harness/`. Deferred by ADR 0001 (`docs/decisions/`): Next.js, Celery, OpenTelemetry, Terraform, pgvector, intel-sync.
 
 ## Required reads
 
