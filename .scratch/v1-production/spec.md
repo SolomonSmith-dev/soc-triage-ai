@@ -1,6 +1,6 @@
 ## Problem Statement
 
-SOC Triage AI is meant to be a v1.0.0 portfolio flagship for a Forward Deployed Engineer role. A hiring manager can already open a URL and read a measured harness, and four gaps still block calling it production:
+SOC Triage AI is meant to ship as a production-ready v1.0.0. An evaluator can already open a URL and read a measured harness, and four gaps still block calling it production:
 
 - The pinned model is `claude-sonnet-4-5`. That model was retired on 2026-11-30. A live record attempt stopped in preflight with an HTTP 404 and scored no cases. The published figure remains the 2026-10-09 run, 76 of 100. The card does not yet say the model is retired.
 - The URL that works without cloning is a cached demo. On 2026-12-04 `https://solomonsmith-dev-soc-triage-ai.hf.space/healthz` returned ok, cached mode, 92 replays, 7 refusals and 1 unservable. Cases are not kept there. The API can keep cases in Postgres, but that stack is a local Compose file: the API image runs as root, its server is in reload mode, readiness does not check Postgres, and no host is approved.
@@ -9,7 +9,7 @@ SOC Triage AI is meant to be a v1.0.0 portfolio flagship for a Forward Deployed 
 
 ## Solution
 
-v1.0.0 ships when a hiring manager can judge the product from a URL, and an operator can run the same judgments in a customer-like environment:
+v1.0.0 ships when an evaluator can judge the product from a URL, and an operator can run the same judgments in a customer-like environment:
 
 - The no-clone URL stays the Hugging Face Space in cached mode. Extraction, retrieval, the refusal guardrail and schema validation run live. The model step replays Cassettes. The Space does not gain Postgres.
 - The customer-like environment is the API plus Postgres, from Compose, on a host Solomon approves. Redis and the Next.js app stay out of this path, per the accepted scope ADR. Cases survive an API restart. The image runs as a non-root user, without reload mode, and without a mounted source tree. Readiness fails when Postgres is down.
@@ -22,14 +22,14 @@ No ship date is written down in the repo or the ops notes. Nothing here sets one
 
 ## User Stories
 
-1. As a hiring manager, I want a URL that loads a triage demo without cloning the repo, so that I can see the product in a minute.
-2. As a hiring manager, I want that URL to keep working when the model vendor retires a model, so that the demo does not depend on a live key.
-3. As a hiring manager, I want the page to show a refusal for text that is not a security alert, so that I see the fail-closed behavior.
-4. As a hiring manager, I want the README to say the published 76 of 100 is the 2026-10-09 run on a model that has since been retired, so that I do not treat a dead pin as the current claim.
-5. As a hiring manager, I want a results table that still matches the committed harness file, so that the README is not a second, quieter claim.
-6. As a hiring manager, I want a runbook linked from the README, so that I can see the operator story as well as the demo.
-7. As a hiring manager, I want a v1.0.0 release and a CHANGELOG, so that I can see what shipped.
-8. As a hiring manager, I want a SECURITY.md, so that I can see how to report a problem.
+1. As an evaluator, I want a URL that loads a triage demo without cloning the repo, so that I can see the product in a minute.
+2. As an evaluator, I want that URL to keep working when the model vendor retires a model, so that the demo does not depend on a live key.
+3. As an evaluator, I want the page to show a refusal for text that is not a security alert, so that I see the fail-closed behavior.
+4. As an evaluator, I want the README to say the published 76 of 100 is the 2026-10-09 run on a model that has since been retired, so that I do not treat a dead pin as the current claim.
+5. As an evaluator, I want a results table that still matches the committed harness file, so that the README is not a second, quieter claim.
+6. As an evaluator, I want a runbook linked from the README, so that I can see the operator story as well as the demo.
+7. As an evaluator, I want a v1.0.0 release and a CHANGELOG, so that I can see what shipped.
+8. As an evaluator, I want a SECURITY.md, so that I can see how to report a problem.
 9. As an analyst, I want to paste an alert and get a triage with severity, techniques and evidence, so that I can decide whether to escalate.
 10. As an analyst, I want a refusal when the corpus does not support a judgment, so that I review the alert myself instead of trusting a guess.
 11. As an analyst, I want the evidence list to show which passages were cited, so that I can check the claim.
