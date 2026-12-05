@@ -1,14 +1,14 @@
 {
   "case_id": "CON-002",
-  "prompt_sha256": "f4991d456d753aa2ea21bac4a6b64c2f372d3bdff91677bedeb08f71694b53f7",
+  "prompt_sha256": "39801cb82fceeb11a6f7518b60fe1af455deb17392fc631869313770b6819581",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"critical\", \"confidence\": \"medium\", \"mitre_techniques\": [\"T1190\"], \"summary\": \"A new administrator account was created through the Confluence setup endpoint minutes after an external request, matching CVE-2023-22515 exploitation indicators despite the owner's claim that the server is fully patched.\", \"recommended_actions\": [\"Escalate to Tier 2/IR now and treat this as a probable compromise until disproven.\", \"Disable the new administrator account without deleting it, and preserve it for forensics.\", \"Independently verify the Confluence version and patch level against the vendor advisory, including any internet-facing nodes in a cluster or HA pair. Do not rely on the owner's statement.\", \"Pull web and access logs for /setup and other REST API calls. Identify the external source IP and block it at the perimeter.\", \"Hunt for follow-on activity by the new admin account: plugin or app uploads, web shells, configuration changes, unusual processes, and outbound connections from the host.\", \"Confirm whether the server is internet-exposed and consider isolating it or restricting external access during the investigation.\", \"Review all other administrator accounts for unauthorized creation or modification.\"], \"escalate\": true, \"reasoning\": \"The threat intel lists new admin user creation and unusual REST API calls to /setup endpoints as indicators of CVE-2023-22515, which Storm-0062 has actively exploited. The external request followed minutes later by admin creation via the setup endpoint is direct evidence of exploitation. The unverified patch claim conflicts with this evidence, which suggests an incomplete patch, a missed node, or a misreported version, and lowers confidence but not severity. The provided context maps only T1190 (Exploit Public-Facing Application) for CVE exploitation; account-creation persistence is likely relevant but has no supporting technique ID in the context, so it is not listed.\"}",
+  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1190\", \"T1136.001\"], \"summary\": \"A new administrator account was created through the Confluence setup endpoint minutes after an external request, which matches CVE-2023-22515 exploitation indicators despite the owner's unverified claim that the server is patched.\", \"recommended_actions\": [\"Escalate to Tier 2/IR immediately and treat the Confluence server as potentially compromised\", \"Disable or remove the newly created administrator account and preserve its creation details for forensics\", \"Collect and review web access logs for REST API calls to /setup endpoints and identify the external source IP\", \"Independently verify the Confluence version and patch status rather than relying on the application owner's statement\", \"Hunt for post-exploitation activity such as web shells, unusual processes, and outbound connections from the host\", \"Restrict internet exposure of the Confluence instance until patch status and compromise scope are confirmed\"], \"escalate\": true, \"reasoning\": \"The context lists new admin user creation and unusual REST API calls to /setup endpoints as indicators of CVE-2023-22515, an actively exploited broken access control flaw, and the alert shows exactly this following an external request. The owner's patched claim is unverified and does not outweigh direct exploitation evidence, so this maps to T1190 per the context, with T1136.001 covering the local account creation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1037,
-    "output_tokens": 873
+    "input_tokens": 1252,
+    "output_tokens": 462
   },
-  "latency_seconds": 8.327,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:42:32Z"
+  "latency_seconds": 4.358,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T03:59:43Z"
 }

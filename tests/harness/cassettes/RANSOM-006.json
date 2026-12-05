@@ -1,14 +1,14 @@
 {
   "case_id": "RANSOM-006",
-  "prompt_sha256": "089b2a2d6ee48da61c264ca2a0811288cccbaf8665a4ecab640444f70f83f867",
+  "prompt_sha256": "5c2de23027eb3c0f93248227e0eb51b30381149c512cf51cb6c1a1524d6e9869",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"DB-03 uploaded 40 GB to a file-sharing service via rclone outside business hours and then stopped its backup agent services, consistent with data exfiltration followed by ransomware preparation.\", \"recommended_actions\": [\"Isolate DB-03 from the network immediately while preserving volatile memory and disk for forensics\", \"Block the destination file-sharing service and rclone traffic at the egress proxy and firewall, and identify the account, credentials, and rclone config used for the upload\", \"Check other hosts, especially file servers, for backup agent service stops, rclone execution, mass file modifications, ransomware extensions (.lockbit, .blackcat, .akira, .clop), or ransom notes\", \"Verify that offline and immutable backups are intact and protected from compromised credentials\", \"Escalate to Tier 2/IR, and have a senior analyst assign MITRE ATT&CK technique IDs because the provided threat intelligence contains none\", \"Assess the sensitivity of the data on DB-03 to support breach notification and legal review\"], \"escalate\": true, \"reasoning\": \"A large outbound transfer during off-hours to a file-sharing service from a database server matches the exfiltration patterns in network_anomalies.md, and the later backup agent service stops are a common pre-encryption step that aligns with the ransomware indicators in ransomware_indicators.md. This sequence suggests a double-extortion attack in progress and justifies critical severity and immediate escalation. The mitre_techniques list is empty because the threat intelligence context contains no ATT&CK technique IDs, and the instruction not to invent IDs takes priority over the minimum-technique requirement, so manual mapping is needed.\"}",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1567.002\",\"T1490\",\"T1489\",\"T1048\"],\"summary\":\"DB-03 sent 40 GB to a file-sharing service with rclone over 3 hours outside business hours, then stopped its backup agent services, a pattern consistent with pre-ransomware data theft followed by recovery inhibition.\",\"recommended_actions\":[\"Isolate DB-03 from the network now while preserving volatile memory and disk evidence\",\"Block the destination file-sharing service and the rclone traffic at the egress proxy and firewall, and review egress logs for other hosts contacting the same destination\",\"Find the account that ran rclone and stopped the backup services, then disable or reset those credentials and review their recent authentication activity\",\"Recover the rclone configuration on DB-03 (remote names, credentials, file paths) to work out what data was taken and where it went\",\"Check that backups are intact and offline or immutable, and hunt across the environment for backup-agent stops, shadow copy deletion, or mass file changes that would signal an imminent encryption phase\",\"Engage incident response and assess legal and regulatory data-breach notification obligations for the database contents\"],\"escalate\":true,\"reasoning\":\"The context lists large off-hours outbound transfers and the use of legitimate file transfer services to evade DLP as data exfiltration patterns, and the 40 GB rclone upload from a database server matches both. Stopping backup agents afterward is a common recovery-inhibition step before ransomware encryption (as in the context's ransomware indicators), so this is likely active data theft with ransomware staging and needs immediate escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1221,
-    "output_tokens": 856
+    "input_tokens": 1436,
+    "output_tokens": 542
   },
-  "latency_seconds": 8.824,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:45:06Z"
+  "latency_seconds": 6.25,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:41Z"
 }

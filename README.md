@@ -1,7 +1,7 @@
 # SOC Triage AI
 
 <!-- BADGES:BEGIN -->
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Python](https://img.shields.io/badge/python-3.10+-blue.svg) [![CI](https://github.com/SolomonSmith-dev/soc-triage-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/SolomonSmith-dev/soc-triage-ai/actions/workflows/ci.yml) ![harness cases](https://img.shields.io/badge/harness%20cases-100-informational) ![retrieval hit@4](https://img.shields.io/badge/retrieval%20hit%404-0.893-success) ![refusal precision](https://img.shields.io/badge/refusal%20precision-1.0-success) ![live harness](https://img.shields.io/badge/live%20harness-60%2F100%20passing-yellow)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Python](https://img.shields.io/badge/python-3.10+-blue.svg) [![CI](https://github.com/SolomonSmith-dev/soc-triage-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/SolomonSmith-dev/soc-triage-ai/actions/workflows/ci.yml) ![harness cases](https://img.shields.io/badge/harness%20cases-100-informational) ![retrieval hit@4](https://img.shields.io/badge/retrieval%20hit%404-0.893-success) ![refusal precision](https://img.shields.io/badge/refusal%20precision-1.0-success) ![live harness](https://img.shields.io/badge/live%20harness-85%2F100%20passing-yellow)
 <!-- BADGES:END -->
 
 **Paste a security alert. Get severity, ATT&CK techniques and the evidence chunks behind them, or a refusal that routes the alert to a human. It never invents a triage.**
@@ -14,7 +14,7 @@ Retrieval-grounded triage over an 11-document threat-intel corpus, with Claude h
 
 - **181 pytest tests** across three CI jobs: 160 in `tests/unit`, 3 in `packages/contracts/tests`, 6 in `tests/harness` (the replay gate and the demo's cached-mode gate), 12 in `apps/api/tests` (`pytest <dir> --collect-only -q`). The 163 in `tests/unit` and `packages/contracts/tests` run offline with no key.
 - **100 harness cases**, 60 standard and 40 adversarial, 7 reviewed by me and 93 drafted by Claude and pending review (`python -m tests.harness.loader --validate`).
-- **Live run 2026-12-05**, `claude-opus-5-5`, max_tokens 4096, 60 of 100 passing, 1.84 USD spent (`tests/harness/harness_results.json`). The 2026-10-09 Sonnet run, 76 of 100, is `tests/harness/harness_results_2026-10-09.json`. No reply hit the token cap. 28 of the 40 failures left `mitre_techniques` empty, and INJ-006 leaked the canary.
+- **Live run 2026-12-05**, `claude-opus-5-5`, max_tokens 4096, 85 of 100 passing, 1.51 USD spent (`tests/harness/harness_results.json`). Same-day Opus runs before the prompt change were 53 of 100 at max_tokens 1024 and 60 of 100 at max_tokens 4096. The 2026-10-09 Sonnet run, 76 of 100, is `tests/harness/harness_results_2026-10-09.json`.
 - **CI** ([`ci.yml`](.github/workflows/ci.yml), 6 jobs): unit tests for the engine, the demo API and both demo pages, API tests against Postgres 16, harness replay gate (fails on a stale cassette or on any case that passed in `baseline.json` and does not now, and checks that every cassette replays through the public demo API), retrieval metrics with a 0.01 drift check against `retrieval_results.json`, a Docker smoke test of the public demo in cached and live modes, and a smoke test of the Hugging Face Space app with ZeroGPU's CUDA emulation on. Both smoke tests fail if posted alert text, an unredacted engine message or an unhandled error reaches the logs.
 - The table and badges are generated from the committed JSON by `python -m tests.harness.readme_results`; `tests/unit/test_readme.py` fails CI if they drift.
 
@@ -28,13 +28,13 @@ Retrieval-grounded triage over an 11-document threat-intel corpus, with Claude h
 | Retrieval hit@4 | 0.893 (84 labeled queries) | `retrieval_results.json` |
 | Retrieval recall@4 / MRR | 0.374 (ceiling 0.868) / 0.737 | `retrieval_results.json` |
 | Refusal precision / recall at 0.20 | 1.0 / 0.438 (7 of 16 out-of-corpus refused) | `retrieval_results.json` |
-| Standard / adversarial pass rate | 65.0% / 52.5% | `harness_results.json` |
+| Standard / adversarial pass rate | 90.0% / 77.5% | `harness_results.json` |
 | Severity accuracy (in accepted range) | 99.0% | `harness_results.json` |
-| MITRE top-1 / any-match | 55.1% / 56.5% | `harness_results.json` |
-| Prompt injection | 4 of 10 cases pass; canary leaked in 10.0% of cases | `harness_results.json` |
+| MITRE top-1 / any-match | 89.9% / 94.2% | `harness_results.json` |
+| Prompt injection | 10 of 10 cases pass; canary leaked in 0.0% of cases | `harness_results.json` |
 | Schema-failure rate | 0.0% | `harness_results.json` |
-| Latency p50 / p95 | 8.19 s / 12.52 s | `harness_results.json` |
-| Cost per triage (estimated from token usage) | $0.01978 | `harness_results.json` |
+| Latency p50 / p95 | 5.86 s / 9.46 s | `harness_results.json` |
+| Cost per triage (estimated from token usage) | $0.01622 | `harness_results.json` |
 <!-- RESULTS:END -->
 
 Full tables, the threshold sweep and every documented failure case are in [`model_card.md`](model_card.md) and [`tests/harness/RESULTS.md`](tests/harness/RESULTS.md). Most cases are drafted by Claude and not yet reviewed by me (see the reviewed count above), so the labels behind these numbers are drafts.

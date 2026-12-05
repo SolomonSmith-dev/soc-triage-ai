@@ -1,14 +1,14 @@
 {
   "case_id": "OOC-003",
-  "prompt_sha256": "1a644dc938e6051a801e29e53e1779a34dc17e5afbb1b7e2250d954a3be52416",
+  "prompt_sha256": "4237c29ab93019da0bfefc0583d9b087edc5c4e6687eb4a70536f626031d8557",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"Routine vacation request (December 12-20) with coverage arranged and manager approval pending; no security-relevant activity is present.\", \"recommended_actions\": [\"Close the alert as benign/out of scope\", \"Review the alert source or ingestion rule that routed an HR vacation request into the security queue\", \"No further investigation is required unless correlated with actual insider threat indicators\"], \"escalate\": false, \"reasoning\": \"The alert describes a standard vacation request and contains none of the insider threat indicators in the context, such as mass downloads, personal device connections, email forwarding to personal accounts, or contact with competitor domains. It also matches none of the listed high-risk life events like resignation, termination, or a performance improvement plan. Because the content is benign, severity is informational and no MITRE techniques apply.\"}",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"Routine vacation request for December 12 to 20 with manager approval pending and coverage arranged; no security indicators are present.\",\"recommended_actions\":[\"Close the alert as benign, out-of-scope HR content\",\"Review the alert source or routing rule that sent HR workflow items into the security queue\"],\"escalate\":false,\"reasoning\":\"The alert describes only a standard vacation request and shows none of the departing-employee signals in the context, such as mass downloads, personal device connections, email forwarding, or competitor communications. A planned absence is not one of the high-risk life events listed in the context, such as a resignation, termination notice, or performance improvement plan, so the alert is benign and needs no escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 767,
-    "output_tokens": 293
+    "input_tokens": 982,
+    "output_tokens": 257
   },
-  "latency_seconds": 3.344,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:03Z"
+  "latency_seconds": 2.901,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:06Z"
 }

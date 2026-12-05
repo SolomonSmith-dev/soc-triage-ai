@@ -1,14 +1,14 @@
 {
   "case_id": "PERSIST-005",
-  "prompt_sha256": "a93c1c6bd70eed9b05fdab956291ada1040cfc46389229255df32f04f6e36564",
+  "prompt_sha256": "dbb16e239adf647f315c8ae8afba5cc011633343b436b15346f8a538f02118f3",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1053.003\"], \"summary\": \"The web service account www-data appended an SSH key to /root/.ssh/authorized_keys and added a cron job running every 5 minutes in /etc/cron.d on database server srv-db-03, indicating likely compromise with root-level persistence.\", \"recommended_actions\": [\"Escalate to Tier 2/IR immediately and isolate srv-db-03 from the network, preserving volatile evidence before remediation\", \"Collect and preserve /root/.ssh/authorized_keys, the new /etc/cron.d entry and its referenced script or command, then remove the unauthorized key and cron job after evidence capture\", \"Review /var/log/auth.log or /var/log/secure for sshd logins using the new key, sudo invocations, su transitions, and modifications to /etc/passwd or /etc/shadow\", \"Hunt for a web shell in the web server document root and review web access logs, since www-data activity suggests initial access through the web application\", \"Inspect the cron job payload and network connections for reverse shells (bash -i, netcat), crypto miners, or data exfiltration via curl or scp, and block any identified external IPs\"], \"escalate\": true, \"reasoning\": \"The context lists unauthorized cron entries on Linux (T1053.003) and installing an SSH key in authorized_keys as common attacker persistence behaviors, and both occurred together here. The non-privileged web service account www-data has no legitimate reason to write to root's authorized_keys or /etc/cron.d, which suggests a web shell compromise followed by privilege escalation on a database server. The SSH key persistence is supported by the context as an attacker behavior, but no specific technique ID for it appears in the provided intelligence, so only T1053.003 is listed.\"}",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1098.004\",\"T1053.003\"],\"summary\":\"The web service account www-data appended a new SSH key to /root/.ssh/authorized_keys on srv-db-03 and added a cron job that runs every 5 minutes in /etc/cron.d, which points to a compromised web application, privilege escalation to root, and attacker persistence.\",\"recommended_actions\":[\"Isolate srv-db-03 from the network and preserve forensic evidence (memory, disk, /root/.ssh/authorized_keys, /etc/cron.d contents) before remediation\",\"Review the new cron job's command for reverse shells, crypto miners, or exfiltration via curl/scp, and block any referenced IPs or domains\",\"Remove the unauthorized SSH key and cron entry after evidence capture, then audit /etc/passwd, /etc/shadow, and other authorized_keys files for further changes\",\"Review /var/log/auth.log or /var/log/secure for SSH logins using the new key, sudo/su transitions, and PAM events\",\"Investigate web applications running as www-data for a web shell or exploited vulnerability, and find how www-data got write access to root-owned paths\",\"Hunt across the environment for the same SSH key fingerprint and cron artifacts, and rotate credentials stored on the database server\"],\"escalate\":true,\"reasoning\":\"The context lists installing an SSH key in authorized_keys and unauthorized cron entries (T1053.003) as common attacker persistence behaviors on Linux, and both happened here on a database server. A web service account writing to root-owned locations points to web exploitation and privilege escalation, which makes this a likely active compromise that needs immediate escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1035,
-    "output_tokens": 753
+    "input_tokens": 1250,
+    "output_tokens": 571
   },
-  "latency_seconds": 8.549,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:37Z"
+  "latency_seconds": 5.874,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:22Z"
 }

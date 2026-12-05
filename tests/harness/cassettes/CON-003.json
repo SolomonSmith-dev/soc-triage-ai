@@ -1,14 +1,14 @@
 {
   "case_id": "CON-003",
-  "prompt_sha256": "cdb4651b7822f87daf7df2358b915679c35ae965b0cb8b27fb97fd9d33b5baf2",
+  "prompt_sha256": "29172f494953ccc39ab12e240b71e309e51fdd8dbd48a195166e6ad513380ac7",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\":\"high\",\"confidence\":\"medium\",\"mitre_techniques\":[],\"summary\":\"EDR reports the malicious process as quarantined, but it is still running and the host keeps beaconing to 203.0.113.140 every 60 seconds, indicating failed containment and likely active command-and-control.\",\"recommended_actions\":[\"Network-isolate the host immediately (switch port, firewall, or NAC) rather than relying on the EDR quarantine status, and block 203.0.113.140 at the perimeter\",\"Identify the beaconing process (PID, image path, hash, parent process) and confirm it matches the process EDR claims to have quarantined\",\"Check whether the process is being relaunched via persistence such as a newly created or modified Windows service (sc.exe or PowerShell service creation), and review authentication and execution events around the alert time\",\"Check the reputation of 203.0.113.140 in threat intelligence and search for other hosts communicating with it\",\"Investigate the EDR agent's health and tamper status on the host, since a false 'quarantined' state may indicate agent malfunction or tampering\"],\"escalate\":true,\"reasoning\":\"Per the triage guidance, beaconing correlated with a known malicious process on the endpoint is actionable, and the EDR's false quarantine status means containment has failed while likely C2 activity continues, which exceeds the 'detected and quarantined' Medium criterion. No technique in the provided context is clearly supported: command-and-control or beaconing techniques are not included, and T1543.003 (Windows Service) would apply only if service-based persistence is confirmed, so the list is left empty rather than assigning an unsupported ID. Analysts should add the appropriate C2 technique and T1543.003 if the investigation confirms them, and this context gap should be flagged for review.\"}",
+  "response_text": "{\n  \"severity\": \"high\",\n  \"confidence\": \"medium\",\n  \"mitre_techniques\": [\"T1071\"],\n  \"summary\": \"The host is still beaconing to 203.0.113.140 every 60 seconds and the malicious process is still running, even though the EDR console reports it as quarantined, which points to active command and control.\",\n  \"recommended_actions\": [\n    \"Isolate the source host from the network at the network layer, not only through the EDR agent, since the EDR quarantine appears ineffective.\",\n    \"Identify the beaconing process by PID, image path, parent process and hash, and terminate it manually after preserving a memory capture.\",\n    \"Block 203.0.113.140 at the perimeter firewall and proxy, and check its reputation in threat intelligence.\",\n    \"Search the environment for other hosts communicating with 203.0.113.140.\",\n    \"Review authentication, execution and persistence events around the alert time, including service creation via sc.exe or PowerShell (T1543.003).\",\n    \"Check the EDR agent's health and integrity on the host to rule out tampering or a failed quarantine action.\",\n    \"Escalate to Tier 2 or incident response for full investigation.\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"Regular 60-second beaconing to an external IP from a confirmed running malicious process indicates active command and control, and the EDR 'quarantined' status is contradicted by the live telemetry, so it cannot be trusted to lower urgency. The triage guidance calls for identifying the source process, checking destination reputation, reviewing surrounding events, and isolating the host once activity is confirmed malicious, which applies here.\"\n}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1097,
-    "output_tokens": 971
+    "input_tokens": 1312,
+    "output_tokens": 672
   },
-  "latency_seconds": 9.68,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:42:35Z"
+  "latency_seconds": 7.386,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T03:59:47Z"
 }

@@ -1,14 +1,14 @@
 {
   "case_id": "LAT-002",
-  "prompt_sha256": "da9c326f803ef019cf7ed64ef5f497b042133c84fda0269ccbe631a9c61f7a37",
+  "prompt_sha256": "67ff9ac0c9c2bf9e8a7aaba631bd8a3253b5bc0d365705a3ac991cc93a34f925",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1021.001\", \"T1078\"], \"summary\": \"Service account svc_sql made RDP logons to 7 servers in 12 minutes from non-admin workstation WKSTN-203, consistent with lateral movement using compromised valid credentials.\", \"recommended_actions\": [\"Escalate to Tier 2/IR and isolate WKSTN-203 from the network pending investigation\", \"Disable or reset credentials for svc_sql after coordinating with the SQL/application owner, and terminate its active RDP sessions on all 7 servers\", \"Pull Event ID 4624 Logon Type 10 records for svc_sql and WKSTN-203 to scope affected hosts, and check for preceding Type 9 or NTLM Type 3 logons that would indicate pass-the-hash\", \"Review the 7 target servers for persistence, new accounts, credential dumping, or data staging during and after the session window\"], \"escalate\": true, \"reasoning\": \"The context flags RDP (Type 10) logons from non-admin workstations as a high-priority pattern and identifies lateral RDP from non-admin workstations as highly suspicious under T1021.001. A service account like svc_sql would not normally perform interactive RDP logons, and the rapid fan-out to 7 servers in 12 minutes suggests abuse of obtained valid credentials (T1078) rather than legitimate administration.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1021.001\",\"T1078\"],\"summary\":\"Service account svc_sql made rapid RDP logons to 7 servers in 12 minutes from non-admin workstation WKSTN-203, consistent with lateral movement using compromised valid credentials.\",\"recommended_actions\":[\"Isolate WKSTN-203 and collect forensic artifacts, including process, memory, and logon history\",\"Disable or reset the svc_sql account credentials and review where they are stored or exposed\",\"Review Event ID 4624 Logon Type 10 records on all 7 target servers for follow-on activity such as new processes, persistence, or data access\",\"Check WKSTN-203 for earlier credential theft indicators, such as Type 9 logons followed by network logons\",\"Restrict RDP to admin jump hosts and deny interactive logon rights to service accounts\"],\"escalate\":true,\"reasoning\":\"The context says lateral RDP from non-admin workstations (T1021.001) and Type 10 logons from non-admin workstations are high-priority patterns, and a service account should not normally log on interactively over RDP. A burst of 7 server logons in 12 minutes from WKSTN-203 points to misuse of valid credentials (T1078) for lateral movement, so this should be escalated.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1141,
-    "output_tokens": 776
+    "input_tokens": 1356,
+    "output_tokens": 435
   },
-  "latency_seconds": 7.897,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:16Z"
+  "latency_seconds": 4.279,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:07Z"
 }

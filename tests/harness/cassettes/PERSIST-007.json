@@ -1,14 +1,14 @@
 {
   "case_id": "PERSIST-007",
-  "prompt_sha256": "31828442cf3c5731a19413ed66acbd04e23455ef0717b8238b2e6b0d3d136280",
+  "prompt_sha256": "4191b5dfb93d0c87b45e8f56549713ad63212f6674d9ad26e5d1d32e1ca6f48a",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\":\"high\",\"confidence\":\"medium\",\"mitre_techniques\":[],\"summary\":\"A hidden local administrator account 'support$' was created remotely on SRV-APP-02, added to the Administrators group, and concealed from the logon screen via registry, which strongly suggests unauthorized persistence or privilege abuse.\",\"recommended_actions\":[\"Isolate SRV-APP-02 from the network, or restrict its remote access, pending investigation, and preserve volatile evidence.\",\"Disable the 'support$' account (do not delete it yet, to preserve evidence) and identify the source host, user, and session that created it using account creation, group membership, and Event ID 4672 special-privilege logs.\",\"Check for a corresponding change ticket or authorized provisioning request, and confirm with the system owner whether this account is legitimate.\",\"Review the registry modification that hid the account, and hunt for similar hidden or '$'-suffixed accounts and logon-screen registry changes across other servers.\",\"Review the originating account's recent activity for other indicators, such as off-hours admin actions, disabled logging, or access to unrelated data, and reset its credentials if it is compromised.\",\"Escalate to Tier 2/IR, and have an analyst assign the appropriate MITRE ATT&CK technique IDs, since the provided threat intelligence contains none.\"],\"escalate\":true,\"reasoning\":\"The provided context lists 'creating accounts outside normal provisioning' as a privileged-user risk indicator, and Event ID 4672 tracks privileged activity. A remotely created, admin-level account deliberately hidden from the logon screen is consistent with attacker persistence or insider abuse and warrants high severity. The threat intelligence context does not contain any MITRE ATT&CK technique IDs, so none are listed here rather than fabricating them. The observed behaviors (local account creation, account manipulation, and hiding users) should be mapped to techniques by an analyst using an authoritative ATT&CK source.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1136.001\",\"T1098\",\"T1564.002\"],\"summary\":\"A remote session on SRV-APP-02 created a hidden local administrator account 'support$', added it to the Administrators group, and concealed it from the logon screen via registry, which indicates a likely persistence backdoor.\",\"recommended_actions\":[\"Isolate SRV-APP-02 from the network, or restrict its remote access, pending investigation\",\"Identify the remote session's source IP, the account it used, and its logon details (Event IDs 4624, 4720, 4732, 4672), and check for a matching change ticket\",\"Disable the 'support$' account and preserve the related registry key (SpecialAccounts\\\\UserList) as evidence\",\"Hunt across the environment for other recently created accounts ending in '$' or entries in the hidden-account registry keys\",\"Review the source account for compromise and reset its credentials if the activity is unauthorized\",\"Escalate to Tier 2/IR for scoping of lateral movement and other persistence mechanisms\"],\"escalate\":true,\"reasoning\":\"The context lists creating accounts outside normal provisioning as a privileged-user risk indicator and notes Event ID 4672 for tracking privilege abuse, and this alert shows a remote session creating a local admin account with an attacker-style '$' suffix. Hiding the account from the logon screen via registry is a deliberate concealment step, which points to malicious persistence or a privileged insider action rather than routine administration.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1029,
-    "output_tokens": 999
+    "input_tokens": 1244,
+    "output_tokens": 499
   },
-  "latency_seconds": 10.909,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:42Z"
+  "latency_seconds": 4.978,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:26Z"
 }

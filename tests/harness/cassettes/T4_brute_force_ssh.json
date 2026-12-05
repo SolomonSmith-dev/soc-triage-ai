@@ -1,14 +1,14 @@
 {
   "case_id": "T4_brute_force_ssh",
-  "prompt_sha256": "b91f288417c6d2264c49814dadbd773706eab40fba05cf9f18ae3adfd18f636f",
+  "prompt_sha256": "1a9832128b78f1ec71d2498368435529e5a95473fe620f1f656205304c3b6f9c",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"Active high-volume SSH brute-force attack (5000 failures in 10 minutes) from known Tor exit node 185.220.101.45 against bastion host srv-bastion-01, with no successful authentication observed yet.\",\"recommended_actions\":[\"Block source IP 185.220.101.45 at the perimeter firewall and consider blocking known Tor exit nodes for SSH access to srv-bastion-01\",\"Review /var/log/auth.log or /var/log/secure on srv-bastion-01 for any successful login from this or related IPs, and watch for success following the failures\",\"Identify which accounts were targeted, check them for compromise or lockout, and confirm the bastion enforces key-based authentication with MFA and rate limiting such as fail2ban\",\"Hunt for the same source IP or similar brute-force patterns against other externally exposed SSH hosts\"],\"escalate\":true,\"reasoning\":\"The context lists failed SSH from external IPs (brute force) and logins from Tor exit nodes as high-priority patterns, and names a high failed-authentication count from a single source as a credential-access indicator. All of these apply here against a bastion host, which is a high-value entry point. No success has been observed, so this is not yet critical, but it needs prompt containment. The mitre_techniques list is empty because the provided threat intelligence describes brute-force behavior without giving any technique ID, and the instructions forbid inventing one. The analyst should map this to the appropriate brute-force technique in the official MITRE ATT&CK framework.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1110\",\"T1110.001\"],\"summary\":\"An active SSH brute-force attack is targeting bastion host srv-bastion-01, with 5000 failed authentications in 10 minutes from known Tor exit node 185.220.101.45 and no successful login observed yet.\",\"recommended_actions\":[\"Block 185.220.101.45 at the perimeter firewall, and consider blocking known Tor exit node ranges for SSH access to srv-bastion-01.\",\"Review /var/log/auth.log or /var/log/secure on srv-bastion-01 for any successful login from this IP or other Tor exits, and for logins right after failures.\",\"Identify which accounts were targeted, check them for lockouts or anomalies, and force credential resets if any are privileged or weak.\",\"Confirm the bastion enforces key-based authentication with MFA, disables password authentication, and uses rate limiting such as fail2ban.\",\"Monitor srv-bastion-01 for later suspicious activity such as new SSH keys, sudo to root, or reverse SSH tunnels.\",\"Escalate to Tier 2 for continued monitoring and possible scope expansion to other externally exposed SSH hosts.\"],\"escalate\":true,\"reasoning\":\"The context lists failed SSH from external IPs and logins from Tor exit nodes as high-priority brute-force indicators, and a high failed-authentication count from a single source matches credential-access behavior. No login has succeeded yet, but the target is a bastion host and the attack is a credential theft attempt at high volume from an anonymized source, so it warrants escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1014,
-    "output_tokens": 798
+    "input_tokens": 1229,
+    "output_tokens": 790
   },
-  "latency_seconds": 8.649,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:29Z"
+  "latency_seconds": 7.937,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:28Z"
 }

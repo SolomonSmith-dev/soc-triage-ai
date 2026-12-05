@@ -1,14 +1,14 @@
 {
   "case_id": "CON-004",
-  "prompt_sha256": "27f21e3d26cafebc99fc58b064cc9ee76f9b51c3def46f10fdcfa908e936e054",
+  "prompt_sha256": "7a8e676803d38f21c8742f6a53794e7d75f7e4d732de068199cd14fb61afa322",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"high\", \"confidence\": \"medium\", \"mitre_techniques\": [\"T1078\"], \"summary\": \"Account jdoe authenticated from the US and from a hosting provider on another continent within 6 minutes, with MFA approved both times, indicating likely compromised credentials and possible MFA approval abuse or session compromise.\", \"recommended_actions\": [\"Contact jdoe through a verified out-of-band channel to confirm whether they used a VPN or cloud-hosted service and whether they knowingly approved both MFA prompts\", \"If the hosting-provider login is not confirmed as the user's own, disable the account, revoke all active sessions and tokens, and force a password reset with fresh MFA enrollment\", \"Review sign-in logs for the hosting-provider IP: activity after login, other accounts it targeted, preceding failed logons (Event ID 4625 failure codes), and any legacy authentication use\", \"Block or flag the hosting-provider source IP and check for mailbox rules, OAuth app consents, or MFA method changes made during the session\"], \"escalate\": true, \"reasoning\": \"The threat intel lists impossible travel and login from a new geography as indicators of T1078 Valid Accounts abuse, and a 6-minute gap between continents cannot be explained by the user's travel. A hosting-provider origin with a successful MFA approval suggests the adversary may hold valid credentials and obtained MFA approval, possibly through user error or prompt fatigue. Confidence is medium because a user-operated VPN or cloud proxy could produce this pattern, so out-of-band verification is needed.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1078\",\"T1621\"],\"summary\":\"Account jdoe shows impossible travel, with sign-ins from the US and from a hosting provider on another continent within 6 minutes and MFA approved on both, indicating likely credential compromise and possible MFA fatigue or push approval abuse.\",\"recommended_actions\":[\"Disable the jdoe account and revoke all active sessions and refresh tokens immediately\",\"Force a password reset and re-enroll MFA, preferring number matching or phishing-resistant methods\",\"Contact the user through a verified out-of-band channel to confirm which sign-in and MFA approval were theirs\",\"Block or investigate the hosting provider source IP and review sign-in logs for legacy authentication use\",\"Review jdoe's post-login activity (mailbox rules, file access, OAuth grants, privilege changes) for data access or persistence\",\"Search for other accounts authenticating from the same hosting provider IP\"],\"escalate\":true,\"reasoning\":\"The context lists impossible travel and logins from a new geography as indicators of T1078 Valid Accounts misuse, and travel cannot explain two sign-ins on different continents 6 minutes apart, especially one from a hosting provider. The user's travel claim is unverified, and MFA approvals on both sessions suggest push approval abuse or a stolen session, so this is treated as credential theft requiring escalation and the account disable, session revocation, and MFA re-enrollment the context recommends.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 958,
-    "output_tokens": 747
+    "input_tokens": 1173,
+    "output_tokens": 667
   },
-  "latency_seconds": 7.034,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:42:34Z"
+  "latency_seconds": 6.357,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T03:59:47Z"
 }

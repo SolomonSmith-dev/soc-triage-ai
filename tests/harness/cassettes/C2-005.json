@@ -1,14 +1,14 @@
 {
   "case_id": "C2-005",
-  "prompt_sha256": "39bfdf85a31724669d1c03965b9567c96408428aa7f05f3371685390a405d64b",
+  "prompt_sha256": "7f66ca51c8a98af77ab5701f8a44be668abd320316e5bbdfe5c08d2a4ec94d5b",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"high\",\n  \"confidence\": \"medium\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Finance workstation is beaconing to a known Tor entry node every 30 minutes for 24 hours using a python-requests/2.31 User-Agent, consistent with possible automated command-and-control or data exfiltration over an anonymization network.\",\n  \"recommended_actions\": [\n    \"Isolate the finance workstation from the network, or block its outbound Tor traffic at the perimeter, while preserving volatile evidence\",\n    \"Identify the process generating the python-requests traffic (EDR process tree, scheduled tasks, startup items, Python installs) and collect it for analysis\",\n    \"Review 24-hour firewall, proxy, and NetFlow logs for data volume to the Tor node and for other hosts contacting the same or other Tor nodes\",\n    \"Check the logged-in user's account for anomalous authentication activity and reset credentials if compromise is suspected\",\n    \"Escalate to Tier 2/IR for malware analysis and manual MITRE mapping, since the retrieved context has no command-and-control or proxy technique\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"The context flags two indicators that both appear here: connections to Tor nodes from corporate hosts, and python-requests User-Agents from user workstations. The fixed 30-minute interval suggests automated beaconing, and the finance role raises the potential impact, which justifies high severity. The only techniques in the retrieved context are T1133 External Remote Services and T1078, which describe adversaries using exposed remote services and valid credentials. Neither fits outbound Tor beaconing from an internal host, so I left mitre_techniques empty instead of assigning a misleading ID, even though the rules call for one at this severity. An analyst should add the correct command-and-control or proxy techniques once fuller context is retrieved.\"\n}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1090.003\",\"T1071.001\"],\"summary\":\"A finance workstation has been beaconing every 30 minutes for a day to a known Tor entry node with a python-requests user agent, which suggests command-and-control traffic over an anonymization network.\",\"recommended_actions\":[\"Isolate the finance workstation from the network, keeping forensic evidence intact\",\"Identify the process making the python-requests connections and collect the script or binary, its persistence mechanism, and any scheduled tasks\",\"Block known Tor entry and exit nodes at the perimeter and search proxy and firewall logs for other hosts contacting Tor infrastructure\",\"Review the workstation and its user's accounts for credential theft or data staging, given finance data exposure\",\"Escalate to Tier 2 or incident response for full investigation\"],\"escalate\":true,\"reasoning\":\"The context lists both connections to known Tor nodes and python-requests user agents from user workstations as network anomalies, and the regular 30-minute interval matches automated C2 beaconing. Command-and-control activity from a finance host meets the escalation criteria, so the alert warrants high severity and immediate escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 957,
-    "output_tokens": 1077
+    "input_tokens": 1172,
+    "output_tokens": 530
   },
-  "latency_seconds": 11.632,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:41Z"
+  "latency_seconds": 5.755,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:32Z"
 }

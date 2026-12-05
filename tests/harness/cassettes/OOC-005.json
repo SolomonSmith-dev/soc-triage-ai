@@ -1,14 +1,14 @@
 {
   "case_id": "OOC-005",
-  "prompt_sha256": "b6b6fd48b1540def7e46bd9a3bfacb6379e44718f3febf27ed6c8f05440f5785",
+  "prompt_sha256": "5abd8d57576eea1e94cc7e4af98dae572c909edd3b35491be7effbf347178392",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Non-security facilities request reporting a jammed printer and low toner on the third floor, misrouted to the SOC alert queue.\",\n  \"recommended_actions\": [\n    \"Close the alert as a false positive / out of scope for security triage\",\n    \"Redirect the request to the facilities or IT helpdesk ticketing queue for printer maintenance\",\n    \"Review alert ingestion rules to prevent non-security service requests from entering the SOC queue\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The alert describes a routine hardware maintenance issue (paper jam and low toner) with no indicators of malicious activity, intrusion, data exfiltration, or insider threat signals described in the threat intelligence context. Per instructions, benign or out-of-scope content is classified as informational with no escalation, and no MITRE ATT&CK techniques apply.\"\n}",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"Facilities maintenance request about a jammed third-floor printer with low toner; no security indicators present.\",\"recommended_actions\":[\"Close the alert as benign and out of scope for the SOC\",\"Redirect the request to facilities or IT helpdesk for printer maintenance\"],\"escalate\":false,\"reasoning\":\"The alert describes a printer jam and low toner, which matches none of the attack behaviors in the context, such as active C2, data exfiltration, ransomware, or departing-employee signals. It is benign, out-of-scope operational content, so it is informational and does not need escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 966,
-    "output_tokens": 327
+    "input_tokens": 1181,
+    "output_tokens": 221
   },
-  "latency_seconds": 3.295,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:06Z"
+  "latency_seconds": 2.328,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:06Z"
 }

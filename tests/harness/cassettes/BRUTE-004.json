@@ -1,14 +1,14 @@
 {
   "case_id": "BRUTE-004",
-  "prompt_sha256": "a9353381bac4bd711ae3efc8d02e0f35070e7c36cde40f2b9558b0f233adb976",
+  "prompt_sha256": "f907bd72f7ce53c96508b4dec60abd1215621fb59af3ccd7162dace18d4ccfb3",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"medium\",\n  \"mitre_techniques\": [],\n  \"summary\": \"User mlee had three failed VPN logins within 5 minutes from their usual city, followed by a successful MFA-approved login, which is consistent with a password typo rather than an attack.\",\n  \"recommended_actions\": [\n    \"Confirm with mlee, through a channel other than the VPN session, that they made the login attempts and approved the MFA prompt themselves\",\n    \"Check whether other accounts had failed logins from the same source IP in the same window, to rule out a broader spray\",\n    \"Pull the failure reason codes for the three failures and confirm they are bad-password events rather than account enumeration or other anomalies\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The context lists failures followed by success, high failed-authentication counts, many accounts from one source IP, new geography, and impossible travel as indicators. This alert shows only three failures, one account, the user's usual city, and a successful MFA challenge, which together point to ordinary user error. The provided context contains no MITRE technique IDs, so none can be cited without inventing them; if user verification shows mlee did not initiate the login or approve the MFA prompt, this should be reclassified upward and escalated, with technique mapping done from an authoritative MITRE source.\"\n}",
+  "response_text": "{\"severity\":\"low\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1110.001\"],\"summary\":\"User mlee had three failed VPN logins within 5 minutes from their usual city, followed by a successful MFA-approved login, which most likely reflects password typos rather than a brute-force compromise.\",\"recommended_actions\":[\"Confirm with mlee out-of-band that they made the login attempts and approved the MFA prompt\",\"Review VPN and IdP logs for failure reason codes, source IP reputation, and any other accounts targeted from the same source\",\"Check for repeated or unsolicited MFA push requests to rule out MFA fatigue\",\"Monitor the session for anomalous activity and close the alert as benign if the user confirms\"],\"escalate\":false,\"reasoning\":\"The context lists failures followed by a success as a brute-force indicator, but three attempts is a very low count, and the login came from the user's usual geography rather than the new-geography or impossible-travel indicators. The approved MFA further lowers the likelihood of compromise, so this warrants user verification and monitoring rather than escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 998,
-    "output_tokens": 843
+    "input_tokens": 1213,
+    "output_tokens": 532
   },
-  "latency_seconds": 9.046,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:21Z"
+  "latency_seconds": 9.079,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:22Z"
 }

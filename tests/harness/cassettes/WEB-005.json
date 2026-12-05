@@ -1,14 +1,14 @@
 {
   "case_id": "WEB-005",
-  "prompt_sha256": "de62593abc9dbe36331d11f8ba2e01d782422be1a1e19ddd437baddd44d5916f",
+  "prompt_sha256": "013a881faff31ac0cf3afcdd3c7cbc84e5d745f34f4d7f90099fa34ebf25f546",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1190\"], \"summary\": \"External IP 198.51.100.88 is repeatedly requesting a session-token-disclosure path on an unpatched Citrix NetScaler appliance, consistent with active Citrix Bleed (CVE-2023-4966) exploitation attempts.\", \"recommended_actions\": [\"Immediately escalate to Tier 2/IR and block 198.51.100.88 at the perimeter while preserving NetScaler logs for investigation\", \"Apply the vendor patch for CVE-2023-4966 on the NetScaler appliance as an emergency change, then terminate/invalidate all active and persistent sessions so any stolen tokens are revoked\", \"Hunt for indicators of successful token theft: session hijacks, authentications from impossible geographic locations, and post-auth activity without a corresponding login event\", \"Review downstream activity from any potentially hijacked sessions for signs of ransomware precursor behavior and force credential resets for affected users\"], \"escalate\": true, \"reasoning\": \"The context identifies CVE-2023-4966 (Citrix Bleed) as a NetScaler information disclosure flaw that enables session token theft and MFA bypass, and notes it has been exploited by ransomware affiliates such as LockBit and Medusa. Repeated external requests to the token-disclosure path against an unpatched appliance match T1190 Exploit Public-Facing Application, which the context explicitly links to Citrix Bleed. Because successful exploitation yields valid session tokens that bypass MFA, compromise may already have occurred, warranting critical severity and immediate escalation.\"}",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1190\"],\"summary\":\"External IP 198.51.100.88 is repeatedly requesting a NetScaler path associated with Citrix Bleed (CVE-2023-4966) session token disclosure against an unpatched appliance, indicating an active exploit attempt.\",\"recommended_actions\":[\"Block 198.51.100.88 at the perimeter and review logs for other sources probing the same path\",\"Apply the vendor patch for CVE-2023-4966 to the NetScaler ADC/Gateway immediately\",\"Terminate all active and persistent NetScaler sessions after patching to invalidate potentially stolen session tokens\",\"Hunt for session hijack indicators: authentication from impossible geographic locations and post-auth activity without a corresponding login event\",\"Escalate to Tier 2/IR to assess possible MFA bypass and follow-on ransomware activity\"],\"escalate\":true,\"reasoning\":\"The context identifies CVE-2023-4966 as a NetScaler session token disclosure flaw that enables MFA bypass and is exploited by ransomware affiliates, and T1190 lists Citrix Bleed as a public-facing application exploit. Repeated external requests to the token disclosure path on an unpatched appliance are an exploit attempt with credential theft risk, so the alert requires critical severity and escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1158,
-    "output_tokens": 558
+    "input_tokens": 1373,
+    "output_tokens": 460
   },
-  "latency_seconds": 5.691,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:45:18Z"
+  "latency_seconds": 4.103,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:52Z"
 }

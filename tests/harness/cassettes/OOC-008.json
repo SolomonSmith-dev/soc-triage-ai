@@ -1,14 +1,14 @@
 {
   "case_id": "OOC-008",
-  "prompt_sha256": "4165625c9f9e0b90577889f0f19ceaaef7d2ef62ece5d1f83d02cf013b0ab754",
+  "prompt_sha256": "4d44e6a90767c2b800d2c704a38c3882cea54c200fb5057b3d22261c2768f8ff",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"Kubernetes pod checkout-7f9c was OOMKilled and restarted 3 times against a 512Mi memory limit, which points to an operational resource issue rather than a security event.\", \"recommended_actions\": [\"Route to the platform/SRE or application owner team to review memory usage trends and right-size the 512Mi limit or investigate a possible memory leak in the checkout service\", \"Check whether the OOM events coincide with legitimate traffic spikes or recent deployments to confirm a benign cause\", \"Reopen as a security investigation only if corroborating indicators appear, such as unexpected processes in the pod, kubectl exec activity, service account token use from unusual sources, or unusual outbound connections\"], \"escalate\": false, \"reasoning\": \"OOMKilled restarts are a standard Kubernetes resource-management outcome, and the alert contains none of the security indicators in the threat intelligence context, such as kubectl exec into pods, service account token misuse, PodSecurityPolicy bypass, privileged containers, or docker.sock mounts. The provided context also contains no MITRE ATT&CK technique IDs that map to this activity, so none are assigned. Consistent with the informational severity, the alert is not escalated, and unexplained resource exhaustion (e.g., possible cryptomining) should be revisited only if other suspicious indicators emerge.\"}",
+  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"Kubernetes pod checkout-7f9c was OOMKilled and restarted 3 times against a 512Mi memory limit, which points to an operational resource issue rather than a security event.\", \"recommended_actions\": [\"Route to the application or platform team to review memory usage and the 512Mi limit for checkout-7f9c\", \"Check the pod's recent deployment changes and memory metrics for a leak or under-provisioning\", \"If memory spikes coincide with unusual processes, kubectl exec activity, or service account token use, reopen as a security alert\"], \"escalate\": false, \"reasoning\": \"The threat context flags Kubernetes indicators such as kubectl exec into pods, unusual service account token use, and PodSecurityPolicy bypass, and none of these appear in this alert. Repeated OOMKilled restarts against a memory limit are a resource and reliability problem, not an attack indicator, so this is benign for SOC purposes.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1022,
-    "output_tokens": 528
+    "input_tokens": 1237,
+    "output_tokens": 341
   },
-  "latency_seconds": 5.271,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:11Z"
+  "latency_seconds": 3.78,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:10Z"
 }

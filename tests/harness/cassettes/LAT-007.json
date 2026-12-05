@@ -1,14 +1,14 @@
 {
   "case_id": "LAT-007",
-  "prompt_sha256": "3f5f928d0b31066755518b6fa8836037ce14434693f70a68d247309efe4fd036",
+  "prompt_sha256": "cfcb98cc4c637e457fb9f175e08f27dff6a6dde3fc27f46ea440d40ee2cf9016",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"high\", \"confidence\": \"medium\", \"mitre_techniques\": [\"T1021.002\"], \"summary\": \"WKSTN-044 ran remote WMI process creation (wmic /node) against 9 servers using helpdesk_tmp, an account created yesterday, which suggests lateral movement with a newly provisioned or rogue account.\", \"recommended_actions\": [\"Verify with the helpdesk/IT owner whether helpdesk_tmp was legitimately created yesterday and whether this multi-server WMI activity was authorized; if not, disable the account immediately\", \"Identify who or what created helpdesk_tmp and pull the account's full authentication history across the environment\", \"Retrieve the exact wmic command lines and the processes spawned on all 9 target servers, and check for follow-on activity such as LSASS access, service creation, or SAM/NTDS extraction\", \"Isolate WKSTN-044 pending investigation and review its process tree, logged-on users, and recent logons\", \"Escalate to Tier 2/IR and scope for other hosts with similar remote WMI or SMB execution patterns\"], \"escalate\": true, \"reasoning\": \"Remote command execution against 9 servers from a single workstation, using an account only one day old, fits the context's description of lateral movement via remote execution tooling, which includes wmiexec patterns under T1021.002. The mapping is approximate: the alert shows native wmic /node usage, and no WMI-specific execution technique or account-creation technique appears in the provided context, so additional techniques may apply after Tier 2 review. Credential access (T1003) and service-based persistence (T1543.003) are plausible follow-on behaviors to hunt for, but nothing in the alert currently supports mapping them.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1047\",\"T1021.002\",\"T1078\",\"T1136\"],\"summary\":\"WKSTN-044 used the day-old account helpdesk_tmp to run remote WMI process creation (wmic /node) against 9 servers, which suggests lateral movement through a newly created or abused account.\",\"recommended_actions\":[\"Disable or suspend the helpdesk_tmp account and review who created it yesterday, including the creation event and the creator's account activity\",\"Isolate WKSTN-044 and collect volatile data and process execution history\",\"Pull process creation logs (WmiPrvSE.exe child processes) on all 9 target servers to find which commands were executed\",\"Hunt for credential dumping, new services, or persistence on WKSTN-044 and the target servers\",\"Check for other logons by helpdesk_tmp across the environment and confirm with the helpdesk team whether the account is legitimate\"],\"escalate\":true,\"reasoning\":\"The context lists wmiexec-style remote execution as a lateral movement pattern under T1021, and a fan-out of wmic /node to 9 servers from one workstation matches remote execution via WMI (T1047). The account doing it was created only yesterday, which points to attacker-created persistence or a privileged insider action using valid accounts, so this warrants escalation until the account's provenance is verified.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1084,
-    "output_tokens": 961
+    "input_tokens": 1299,
+    "output_tokens": 722
   },
-  "latency_seconds": 9.679,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:31Z"
+  "latency_seconds": 7.69,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:16Z"
 }

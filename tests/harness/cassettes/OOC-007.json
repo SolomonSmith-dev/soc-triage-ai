@@ -1,14 +1,14 @@
 {
   "case_id": "OOC-007",
-  "prompt_sha256": "489ae1fe6fb67b21c296b7db360145c15421a8824d4f8af840100c07996d489c",
+  "prompt_sha256": "89ccdbbe40fc7a147cae707766bd961bb36261901ff9c965d8363baeeb33cd56",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"The submitted alert is a routine business note about a quarterly earnings call and revenue expectations, with no security indicators.\", \"recommended_actions\": [\"Close the alert as benign or out of scope\", \"Check the alert source or ingestion pipeline to find out why non-security content was submitted as an alert\", \"Tune filters if needed to keep business communications out of the security alert queue\"], \"escalate\": false, \"reasoning\": \"The alert text describes a scheduled earnings call and analyst revenue forecasts. It contains no hosts, users, file access, network activity, or other indicators matching the insider threat signals or critical severity criteria in the threat intelligence context. Because it is benign and out of scope, severity is informational, no MITRE techniques apply, and escalation is not warranted.\"}",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"Alert content is a benign business note about an upcoming quarterly earnings call and contains no security indicators.\",\"recommended_actions\":[\"Close the alert as benign/out-of-scope\",\"Review the alert source or ingestion rule to determine why non-security content was routed to the SOC queue\"],\"escalate\":false,\"reasoning\":\"The alert text only mentions an earnings call date and revenue expectations, with no file access, downloads, email forwarding, exploitation, or C2 indicators described in the insider threat or severity framework context. With no attack behavior present, it is out-of-scope content and warrants informational severity without escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 865,
-    "output_tokens": 285
+    "input_tokens": 1080,
+    "output_tokens": 233
   },
-  "latency_seconds": 3.202,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:08Z"
+  "latency_seconds": 3.114,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:09Z"
 }

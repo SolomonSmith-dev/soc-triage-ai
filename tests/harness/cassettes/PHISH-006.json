@@ -1,14 +1,14 @@
 {
   "case_id": "PHISH-006",
-  "prompt_sha256": "1069e4781e9da23eba12d8e57b18ceedec326a5822281690f9b02f84496f7f41",
+  "prompt_sha256": "8c3d0593c56a3137c59ed3b1dfd07884d2d26dadaebd5cf07708f226ebea46ea",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"low\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1566.001\"], \"summary\": \"The email gateway quarantined a spoofed-sender message carrying a double-extension attachment (report.pdf.exe) before delivery, so no user was exposed.\", \"recommended_actions\": [\"Block the sender domain and related infrastructure at the email gateway and DNS\", \"Hunt across the tenant for similar messages with the same sender, subject, or attachment name/hash to confirm none were delivered\", \"Search for additional targeted recipients to confirm none received a variant of this message\", \"Preserve the quarantined attachment and record its indicators for future detection\"], \"escalate\": false, \"reasoning\": \"The attachment uses a double extension (invoice.pdf.exe pattern), a listed attachment indicator, which maps to T1566.001 Spearphishing Attachment. Under the severity classification, a phish blocked at the gateway with no user exposure is Low, and this message was blocked before delivery and never opened. Escalation is not needed unless the tenant hunt finds delivered copies or other victims, which would raise severity.\"}",
+  "response_text": "{\"severity\":\"low\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1566.001\"],\"summary\":\"The secure email gateway quarantined a spoofed-sender message carrying a double-extension executable attachment (report.pdf.exe) before delivery, so no user was exposed.\",\"recommended_actions\":[\"Confirm in gateway and mailbox logs that the message was never delivered to any recipient\",\"Hunt across the tenant for similar messages with the same sender, subject, or attachment hash\",\"Block the spoofed sender domain and related infrastructure at the email gateway and DNS\",\"Submit the report.pdf.exe sample to a sandbox and add its hash to blocklists\",\"Review the sender domain's SPF, DKIM, and DMARC results to support anti-spoofing tuning\"],\"escalate\":false,\"reasoning\":\"The context lists double extensions such as invoice.pdf.exe as a spearphishing attachment indicator (T1566.001), and it classifies 'phish blocked at gateway, no user exposure' as Low severity. The message was quarantined before delivery and never opened, so there was no exploit execution, credential theft, or C2, and escalation is not warranted.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1171,
-    "output_tokens": 487
+    "input_tokens": 1386,
+    "output_tokens": 585
   },
-  "latency_seconds": 4.385,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:46Z"
+  "latency_seconds": 5.634,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:32Z"
 }

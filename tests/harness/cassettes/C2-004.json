@@ -1,14 +1,14 @@
 {
   "case_id": "C2-004",
-  "prompt_sha256": "2eee8698e534acdf2626f3d784a8903100302eb358e110c6b5a72dfc0996a3db",
+  "prompt_sha256": "6fb44ab7887240c51a1452c0bbb1437749f01c74bc515389c257953603693ec6",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"User workstation 10.20.4.31 ran a high-rate horizontal scan of 4,000 internal hosts on TCP/445 in 6 minutes with a 97% connection failure ratio, consistent with lateral movement reconnaissance from a likely compromised host.\",\n  \"recommended_actions\": [\n    \"Isolate 10.20.4.31 from the network via EDR or switch port quarantine to stop further scanning and possible propagation\",\n    \"Escalate to Tier 2/IR and collect volatile data and process telemetry from the workstation to identify the process generating the TCP/445 traffic\",\n    \"Review logs for any successful TCP/445 connections from 10.20.4.31 (the 3% that did not fail) and investigate those destination hosts for follow-on compromise\",\n    \"Identify the logged-in user and review recent authentication activity for signs of credential misuse\",\n    \"Have a senior analyst assign the appropriate MITRE ATT&CK technique ID, since the provided threat intelligence context contains none\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"The context defines a horizontal scan as many hosts on a single port, used to look for a vulnerable service. It lists a high failed connection ratio and an above-baseline connection rate as indicators, and it states that internal scanning from a compromised host indicates lateral movement reconnaissance. All of these match this alert: 4,000 hosts on TCP/445 in 6 minutes, a 97% failure rate, and a source that is a user workstation, which should not be scanning. The mitre_techniques list is empty, which conflicts with the policy for non-informational alerts, but the provided context contains no MITRE technique IDs and I am instructed not to invent them, so technique mapping must be completed by an analyst with access to an authoritative ATT&CK reference.\"\n}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1046\"],\"summary\":\"User workstation 10.20.4.31 made a horizontal scan of about 4,000 internal hosts on TCP/445 (SMB) in 6 minutes with a 97 percent connection failure rate, which suggests a compromised host performing lateral-movement reconnaissance or worm-like propagation.\",\"recommended_actions\":[\"Isolate 10.20.4.31 from the network through EDR or a switch-port or NAC quarantine to stop further scanning or propagation.\",\"Identify the process making the TCP/445 connections on 10.20.4.31 through EDR telemetry, and collect volatile data and a triage image.\",\"Find the hosts that accepted SMB connections from 10.20.4.31 and review them for follow-on exploitation, new services, or file writes.\",\"Review authentication logs for the user account on 10.20.4.31 for anomalous logons or credential use across the subnet.\",\"Check for related behavior across the environment, such as other hosts scanning TCP/445, and block lateral SMB from workstations where possible.\",\"Escalate to Tier 2/IR for scoping of a possible worm or ransomware precursor.\"],\"escalate\":true,\"reasoning\":\"The context defines a horizontal scan as many hosts on a single port looking for a vulnerable service, and says internal scanning from a compromised host indicates lateral movement reconnaissance; this alert matches with 4,000 hosts on TCP/445 from a workstation. The connection rate far above baseline and the 97 percent failure ratio match the listed scanning indicators, and SMB sweeps from a user workstation fit worm or ransomware propagation, so prompt escalation and containment are warranted.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 944,
-    "output_tokens": 904
+    "input_tokens": 1159,
+    "output_tokens": 785
   },
-  "latency_seconds": 9.074,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:36Z"
+  "latency_seconds": 7.713,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:33Z"
 }

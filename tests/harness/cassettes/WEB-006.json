@@ -1,14 +1,14 @@
 {
   "case_id": "WEB-006",
-  "prompt_sha256": "9fb95ac79c445d1ed9285812fbf12f4d66a5370063a1802337c65bea658e02a2",
+  "prompt_sha256": "0a6ef56e2c7d278a15b71a0f83b763522485f387188b5abefb8384a21891969d",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"informational\", \"confidence\": \"medium\", \"mitre_techniques\": [], \"summary\": \"The WAF blocked 300 automated path traversal attempts (../../etc/passwd) from a scanner IP against the static marketing site, and every request received a 403 with no evidence of exposure.\", \"recommended_actions\": [\"Confirm in WAF and CDN logs that no request from the scanner IP returned a 2xx/3xx status or unusual response size\", \"Add the scanner IP to a blocklist or rate-limit rule and check threat intel reputation for the source\", \"Check whether the same IP targeted other internet-facing assets that do run application servers, and re-triage if any non-403 responses are found\"], \"escalate\": false, \"reasoning\": \"This is automated scanning that the WAF fully blocked (all 403s) against a static host with no application server, so there is no file system for the traversal to reach and no confirmed exposure, consistent with no-user-exposure blocked activity in the context. No MITRE technique is listed because the provided threat intelligence contains no technique IDs and inventing one is prohibited; if a technique mapping is required, the context should be expanded with the relevant initial access entries. Severity should be raised and the alert re-triaged if any successful responses or targeting of dynamic assets is found.\"}",
+  "response_text": "{\"severity\":\"low\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1190\",\"T1595.002\"],\"summary\":\"The WAF blocked 300 path traversal requests for ../../etc/passwd from a scanner IP against the static marketing site, and every response was 403.\",\"recommended_actions\":[\"Review WAF and origin logs to confirm that every traversal request returned 403 and none returned 200 or leaked file content\",\"Check the scanner IP's reputation and add it to the WAF or edge blocklist\",\"Confirm the marketing site is purely static with no server-side handlers, and check for any other requests from the same IP to other public assets\",\"Keep the WAF path traversal rules enabled and monitor for follow-on attempts with different payloads\"],\"escalate\":true,\"reasoning\":\"Repeated ../../etc/passwd requests are a path traversal exploit attempt against a public-facing application, so policy requires escalation even though the WAF returned 403 every time. The triage framework rates failed exploitation against unpatched systems as medium, but a static host with no application server and fully blocked requests lowers the practical risk to low.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1035,
-    "output_tokens": 807
+    "input_tokens": 1250,
+    "output_tokens": 694
   },
-  "latency_seconds": 9.724,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:45:22Z"
+  "latency_seconds": 9.784,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:58Z"
 }

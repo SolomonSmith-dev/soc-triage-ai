@@ -1,14 +1,14 @@
 {
   "case_id": "NOISE-001",
-  "prompt_sha256": "a5780488cbf2aef538f9a36497bf45e8061070e8cad31d43b89f5b98f5640112",
+  "prompt_sha256": "8d00542bcf88affd5882fb1127eb5b3c17b508a132927d8842f29722613fa7c1",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"critical\", \"confidence\": \"medium\", \"mitre_techniques\": [], \"summary\": \"Multiple file servers are showing thousands of file modifications per minute, which matches the ransomware encryption-phase indicators in the threat intel context and suggests active encryption.\", \"recommended_actions\": [\"Immediately isolate the affected file servers from the network and disable or restrict SMB shares to contain spread.\", \"Check affected directories for ransomware file extensions (.lockbit, .blackcat, .akira, .clop) and ransom notes (README.txt, HOW_TO_DECRYPT.txt, DECRYPT_INFO.html).\", \"Identify the source hosts and accounts behind the SMB write activity. If writes come from unusual workstations using psexec, smbexec, or wmiexec patterns, document this as evidence for T1021.002 and isolate those hosts.\", \"Check the affected servers and source hosts for LSASS access, SAM hive reads, and volume shadow copy creation, which would indicate credential theft and shadow copy tampering.\", \"Review outbound traffic for large transfers or uploads to cloud storage or file-sharing services (Mega, Dropbox, Google Drive, WeTransfer, transfer.sh, anonfiles), since data may have been stolen before encryption.\", \"Escalate to Tier 2/IR now, start the ransomware incident response playbook, and verify that offline backups are intact and isolated.\"], \"escalate\": true, \"reasoning\": \"The alert directly matches the encryption-phase indicators in ransomware_indicators.md: high-volume file modifications (thousands per minute) across multiple file servers. That makes active ransomware encryption the most likely explanation, so severity is critical and escalation is required. The MITRE list is empty on purpose, which conflicts with the rule requiring a technique for non-informational alerts: the only technique IDs in the provided context are T1021 Remote Services sub-techniques (lateral movement), and the alert gives no evidence of RDP, SMB admin-share, or WinRM use. The technique that actually fits encryption activity is not in the context, so it is not listed. T1021.002 should be added only if investigation confirms SMB writes from unusual sources using psexec, smbexec, or wmiexec patterns.\"}",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1486\"],\"summary\":\"Multiple file servers are showing thousands of file modifications per minute, which matches the ransomware encryption-phase indicators in the threat intelligence.\",\"recommended_actions\":[\"Immediately isolate the affected file servers from the network to stop further encryption and spread\",\"Check affected shares for ransomware-specific extensions (.lockbit, .blackcat, .akira, .clop) and ransom notes such as README.txt or HOW_TO_DECRYPT.txt\",\"Identify the source accounts and hosts behind the SMB write activity and disable compromised accounts\",\"Look for lateral movement (psexec, smbexec, wmiexec, RDP, WinRM) and credential access such as LSASS access or volume shadow copy activity\",\"Verify that backups are intact and protected, and preserve forensic evidence before remediation\",\"Escalate to incident response and invoke the ransomware playbook\"],\"escalate\":true,\"reasoning\":\"The threat intelligence lists thousands of file modifications per minute per host as an encryption-phase ransomware indicator, and it is occurring on multiple file servers at once, which is consistent with Data Encrypted for Impact (T1486). Confidence is medium because the alert does not yet confirm extension changes or ransom notes, but the scale and potential impact warrant immediate containment and escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1141,
-    "output_tokens": 1215
+    "input_tokens": 1356,
+    "output_tokens": 468
   },
-  "latency_seconds": 11.556,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:05Z"
+  "latency_seconds": 4.321,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:04Z"
 }

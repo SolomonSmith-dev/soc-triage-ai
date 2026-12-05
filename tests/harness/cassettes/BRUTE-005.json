@@ -1,14 +1,14 @@
 {
   "case_id": "BRUTE-005",
-  "prompt_sha256": "5bca4d8817327d035867bef4c05831589b1cb8874cf4a39422fe9ac8eb76c169",
+  "prompt_sha256": "2ebad932603cba55481089dfb55c51aac2f36419003a7bda0a99c12272817df4",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1110.004\", \"T1078\"], \"summary\": \"A distributed credential stuffing attack against the customer login page made 25,000 attempts from 900 IPs in one hour, and its 1.8% success rate means about 450 customer accounts likely now have attacker-controlled sessions.\", \"recommended_actions\": [\"Identify all accounts that had a valid session created from the attacking IPs during the attack window, then invalidate those sessions and force password resets.\", \"Apply rate limiting, bot mitigation or CAPTCHA, and temporary IP or ASN blocking on the customer login endpoint to contain ongoing attempts.\", \"Review post-login activity on the affected accounts for account takeover actions such as profile, email, or payment changes, data access, or transactions.\", \"Enforce or prompt MFA for the affected accounts and check whether the compromised credentials appear in known breach dumps.\", \"Escalate to Tier 2 and incident response, and notify the fraud and customer support teams about the likely mass account compromise.\"], \"escalate\": true, \"reasoning\": \"The context defines T1110.004 Credential Stuffing as using known credential pairs from breach dumps, which matches high-volume attempts across many accounts. The 1.8% success rate (about 450 valid sessions) fits the indicator of successful logins following failures. Those successful logins mean adversaries now hold legitimate customer credentials, which is T1078 Valid Accounts and is hard to detect because no malware is involved. The scale of likely account takeover justifies critical severity and immediate escalation.\"}",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1110.004\",\"T1078\"],\"summary\":\"Distributed credential stuffing against the customer login page: about 25,000 attempts from 900 IPs in one hour, with a 1.8% success rate implying roughly 450 accounts now have valid attacker sessions.\",\"recommended_actions\":[\"Escalate to Tier 2/incident response immediately as an active account takeover incident\",\"Invalidate all sessions created by the attacking IPs during the attack window and force password resets on the successfully accessed accounts\",\"Enable or tighten rate limiting, bot detection/CAPTCHA, and MFA challenges on the customer login endpoint\",\"Block or throttle the 900 source IPs and look for shared infrastructure such as ASNs, proxy networks, or user agents\",\"Review post-login activity on compromised accounts for fraud, data access, or profile changes such as email, password, or payment updates\",\"Check compromised credentials against known breach dumps and notify affected customers per policy\"],\"escalate\":true,\"reasoning\":\"The context defines T1110.004 Credential Stuffing as using known credential pairs from breach dumps and flags successful logins following failures, which matches high-volume distributed attempts with a 1.8% session-creation success rate. Those successful logins mean attackers are now using legitimate credentials (T1078 Valid Accounts), which the context notes are hard to detect, so this is confirmed credential theft and account takeover requiring escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 912,
-    "output_tokens": 758
+    "input_tokens": 1127,
+    "output_tokens": 584
   },
-  "latency_seconds": 7.58,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:24Z"
+  "latency_seconds": 6.787,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:21Z"
 }

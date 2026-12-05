@@ -1,14 +1,14 @@
 {
   "case_id": "OOC-015",
-  "prompt_sha256": "87cbfeb0d974bace75cfe426f6f5ae7e7ff3e68313d47e1e94fe9b320926dcec",
+  "prompt_sha256": "da2207a93db4cba6ed01caf99ff0a0b54160bbfdc5e295688226746f271e6fa1",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"The alert payload is only punctuation and symbols with no security-relevant content, indicators, or event data.\",\n  \"recommended_actions\": [\n    \"Close the alert as informational or non-actionable\",\n    \"Check the alert-generating source or parser for malformed output or ingestion errors\",\n    \"Open a ticket with the detection engineering team if malformed alerts recur\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The alert contains no hostnames, users, IPs, event IDs, processes, or other observables that could map to the phishing, Windows logging, execution, or insider threat context. The retrieved context had low similarity scores (0.25-0.27) and does not match this input, so assigning MITRE techniques would be unsupported. Under the triage rules for gibberish or out-of-scope content, the alert is rated informational and not escalated.\"\n}",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"The alert body contains only punctuation and symbol characters with no hosts, IPs, users, events, or other security-relevant data, so it is not actionable.\",\"recommended_actions\":[\"Close as benign or non-actionable noise after confirming no other alert fields or attachments were dropped\",\"Notify the detection engineering team to review the alert source or parser for malformed or empty output\"],\"escalate\":false,\"reasoning\":\"The alert has no indicators that match the retrieved context, such as phishing post-click activity, Event ID 4672 privilege use, user execution, or insider data movement. With no attack indicator present, it is classified as informational noise, likely a parsing or formatting error.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 998,
-    "output_tokens": 320
+    "input_tokens": 1213,
+    "output_tokens": 249
   },
-  "latency_seconds": 4.054,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:12Z"
+  "latency_seconds": 4.977,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:15Z"
 }

@@ -1,14 +1,14 @@
 {
   "case_id": "CRED-006",
-  "prompt_sha256": "f062a85aa01ca27422707d7cf9ac6c13b3dc7e186e72c73481efd76a29da7dce",
+  "prompt_sha256": "df7f2e9066966cd99fba797e37adacc7501601d39dd2bc93fa8397c9b0b4f05e",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"medium\",\n  \"confidence\": \"medium\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Windows Defender detected and quarantined a Mimikatz binary in a developer laptop's Downloads folder, with no recorded process execution.\",\n  \"recommended_actions\": [\n    \"Confirm the quarantine succeeded, record the file hash, path, and timestamp, and search the fleet for the same hash.\",\n    \"Find out how the file arrived (browser download history, proxy logs, email or chat attachments) and ask the user or their manager whether it was part of authorized security testing.\",\n    \"Review Event ID 4688 process creation logs on the host around the detection time for encoded or hidden PowerShell, recon commands (whoami, net.exe, nltest.exe), and LOLBins such as certutil, bitsadmin, regsvr32, and msiexec.\",\n    \"Check for persistence: new or changed services created via sc.exe or PowerShell, Run key changes under HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run, and LNK files in Startup folders.\",\n    \"If no authorized reason is confirmed, escalate to Tier 2 to check for credential exposure and consider resetting credentials cached on the host.\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"Mimikatz is a credential theft tool, so its presence on an endpoint is notable even though Defender quarantined it and no execution was recorded. The provided threat intelligence covers only persistence techniques (T1543, T1547) and process-creation monitoring guidance, and none of it maps to the observed download, so no technique is listed rather than forcing an unsupported mapping. This is a known gap in the context: the knowledge base should add credential-access coverage. Escalation is recommended to confirm intent and rule out related execution or persistence on the host.\"\n}",
+  "response_text": "{\"severity\":\"medium\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1003\",\"T1105\"],\"summary\":\"Windows Defender detected and quarantined a Mimikatz credential-dumping binary in the Downloads folder of a developer laptop, with no recorded process execution.\",\"recommended_actions\":[\"Confirm the quarantine succeeded and search the host for other copies or renamed Mimikatz variants, including any in temp or user profile paths.\",\"Review Event ID 4688 process creation logs with command-line logging for any LSASS access, encoded PowerShell, LOLBin use (certutil, bitsadmin), or recon commands (whoami, net.exe, nltest.exe) around the download time.\",\"Find the download source by reviewing browser history, proxy and DNS logs, and Zone.Identifier data, then block the source URL or domain.\",\"Interview the developer and verify any claimed authorization (such as red team or testing) with management before closing.\",\"Check autostart locations (Run keys, Startup folder LNK files) and service creation for signs of persistence.\",\"If any execution or LSASS access is found, isolate the host and reset credentials for accounts that have logged on to it.\"],\"escalate\":true,\"reasoning\":\"Mimikatz is a credential-theft tool, so its presence on an endpoint is a credential theft indicator that requires escalation even though Defender reports quarantine and no execution, which cannot be confirmed without log review. The provided context does not cover credential dumping directly, so T1003 OS Credential Dumping and T1105 Ingress Tool Transfer are standard ATT&CK mappings, and the Event ID 4688 guidance supports hunting for related execution or recon activity.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1152,
-    "output_tokens": 1151
+    "input_tokens": 1367,
+    "output_tokens": 847
   },
-  "latency_seconds": 10.688,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:53Z"
+  "latency_seconds": 8.99,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:48Z"
 }

@@ -1,14 +1,14 @@
 {
   "case_id": "LAT-006",
-  "prompt_sha256": "9ac677f3ee225e40cc900c306a97ba6440bc76317af70f1eedf1a7d185aed233",
+  "prompt_sha256": "2f009d38326d9ddc1e607fd69b2c6e2ac422c5bbd269d9220d54f11e756a6137",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Admin 'padmin' made an RDP session from the documented jump host JH-01 to SRV-FILE-02 during approved change window CHG-4412, which matches expected administrative activity.\",\n  \"recommended_actions\": [\n    \"Confirm that CHG-4412 lists padmin as an authorized implementer and SRV-FILE-02 as an in-scope target, and that the 25-minute session falls within the approved window.\",\n    \"Validate the corresponding Event ID 4624 records on SRV-FILE-02, checking for Logon Type 10 (RemoteInteractive) with JH-01 as the source.\",\n    \"Close as expected activity, linking it to CHG-4412, and consider a suppression rule for jump-host RDP sessions tied to approved change windows.\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"The threat intelligence flags T1021.001 RDP as highly suspicious when it comes from non-admin workstations, but this session came from a documented jump host and was made by an admin account. It also occurred during an approved change window with a reasonable session length, so the activity matches sanctioned administration rather than lateral movement. No MITRE technique is assigned because none is clearly supported as malicious; if verification fails (for example, padmin is not on CHG-4412 or the source is not actually JH-01), re-triage as possible T1021.001 abuse.\"\n}",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"medium\",\"mitre_techniques\":[],\"summary\":\"Admin account 'padmin' opened a 25-minute RDP session from documented jump host JH-01 to SRV-FILE-02 during approved change window CHG-4412, which matches expected administrative activity.\",\"recommended_actions\":[\"Confirm in the change management system that CHG-4412 is approved, covers SRV-FILE-02, and lists padmin as an implementer.\",\"Check that the session's Event ID 4624 shows Logon Type 10 (RemoteInteractive) with JH-01 as the source and times inside the change window.\",\"Close as benign if the ticket and logon details match, and reopen if the source, account, or timing differ.\"],\"escalate\":false,\"reasoning\":\"The context flags lateral RDP as highly suspicious when it comes from non-admin workstations (T1021.001), but this session came from a documented jump host and the alert contains no exploit, credential theft, or other attack indicator. The authorization claim should still be quickly checked against the change ticket and the 4624 logon details, but nothing here supports escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1174,
-    "output_tokens": 604
+    "input_tokens": 1389,
+    "output_tokens": 497
   },
-  "latency_seconds": 6.42,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:23Z"
+  "latency_seconds": 6.487,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:13Z"
 }

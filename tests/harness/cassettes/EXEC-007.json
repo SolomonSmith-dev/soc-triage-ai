@@ -1,14 +1,14 @@
 {
   "case_id": "EXEC-007",
-  "prompt_sha256": "0b259d2da441c94d5ca8a9407b61f7b3c38125ad010f4ccc2d5a4cb3752d1f7c",
+  "prompt_sha256": "265e37b7b969ce8942f2ae9cfcd3ef7b96a53ba942b910197416485ada192bce",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1059.003\"], \"summary\": \"The Java process of an internal ERP application spawned cmd.exe, which ran domain reconnaissance ('whoami && net user /domain'), and certutil.exe then downloaded a file from an external host, indicating likely server-side code execution and an active intrusion.\", \"recommended_actions\": [\"Isolate the ERP server from the network immediately while preserving volatile evidence (memory, running processes, active network connections).\", \"Identify the external host certutil contacted, block its IP/domain at the perimeter, and retrieve, hash, and analyze the downloaded file.\", \"Review full Event ID 4688 process creation logs for the Java parent process, including command lines, user context, and logon ID, to map all child processes and any follow-on execution of the downloaded payload.\", \"Pivot to network logs to find C2 beaconing or data exfiltration from the ERP server, and hunt across the environment for the same external host and file hash.\", \"Review ERP application and web/access logs around the event time to identify the exploitation vector, and check the ERP stack for unpatched vulnerabilities.\", \"Check whether the account running the ERP service has domain privileges, and review authentication events for lateral movement using that account.\"], \"escalate\": true, \"reasoning\": \"The context lists cmd.exe spawned by an unusual parent, recon commands like whoami and net.exe, and LOLBin use of certutil as high-priority 4688 patterns. A server-side Java process spawning cmd.exe maps to T1059.003 (Windows Command Shell) and strongly suggests exploitation of the ERP application. The chain of recon followed by an external payload download indicates hands-on-keyboard activity. Discovery and tool-download techniques also apply, but their technique IDs are not in the provided context, so only T1059.003 is listed.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1059.003\",\"T1033\",\"T1087.002\",\"T1105\",\"T1190\"],\"summary\":\"A Java process of an internal ERP application spawned cmd.exe, ran the discovery commands 'whoami && net user /domain', and then used certutil.exe to download a file from an external host. This chain fits likely exploitation of the application followed by reconnaissance and tool transfer.\",\"recommended_actions\":[\"Isolate the ERP application server from the network pending investigation\",\"Identify the external host and the downloaded file from certutil command-line logs, recover the file, and hash and analyze it\",\"Block the external host's IP/domain at the proxy and firewall, and search other endpoints for connections to it\",\"Review ERP application and web/Java logs around the event time for exploit attempts against the application\",\"Pivot from the process tree to network events to check for C2 or exfiltration, correlating by logon ID\",\"Review domain account enumeration activity and check the service account running the Java process for misuse\"],\"escalate\":true,\"reasoning\":\"The context flags cmd.exe with an unusual parent (T1059.003), recon commands such as whoami and net.exe, and LOLBins like certutil as high-priority patterns, and all three appear here in sequence. A server-side Java process spawning a shell that runs discovery and then downloads an external file strongly suggests an exploit attempt (T1190) with ingress tool transfer (T1105), which requires escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1209,
-    "output_tokens": 1026
+    "input_tokens": 1424,
+    "output_tokens": 484
   },
-  "latency_seconds": 9.696,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:06Z"
+  "latency_seconds": 5.235,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:53Z"
 }

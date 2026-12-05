@@ -1,14 +1,14 @@
 {
   "case_id": "LAT-004",
-  "prompt_sha256": "315237cb0d2ed41f4b63a5a6c7e86352157633a8f08c923908f4d7f0e5083aa8",
+  "prompt_sha256": "f1dbc16222ca0901190931d11d6e8c2abe752dec05598bb50021a1f8f89b0e27",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"high\",\n  \"confidence\": \"medium\",\n  \"mitre_techniques\": [],\n  \"summary\": \"A RunAs logon with explicit credentials (4624 Type 9) on a developer laptop was followed by network logons from the same account to 12 hosts in 8 minutes, consistent with possible credential misuse and lateral movement.\",\n  \"recommended_actions\": [\n    \"Identify the process that initiated the Type 9 logon by correlating the logon ID with process creation events, and review its parent process, command line, and user context on the developer laptop.\",\n    \"Pull 4624 Type 3 events on the 12 destination hosts to confirm the account, source workstation, and timing. Check whether this account normally accesses these hosts.\",\n    \"Pivot from the suspicious processes to network events to look for C2 or data exfiltration, and check the destination hosts for follow-on activity such as account creation or modification (4720/4722/4724/4738).\",\n    \"Contact the laptop owner to verify whether this was legitimate admin or deployment activity. If it cannot be verified, isolate the laptop and reset the credentials involved per the incident response lead.\",\n    \"Escalate to Tier 2 and map the activity to MITRE ATT&CK, since the current threat intelligence context contains no technique IDs.\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"The context says Type 9 (NewCredentials) is a RunAs logon with explicit credentials, and Type 3 is SMB or file share network access. Explicit credential use followed by fan-out to 12 hosts in 8 minutes is unusual for a developer endpoint and fits credential misuse and lateral movement, which justifies high severity and escalation. The mitre_techniques list is empty because the provided threat intelligence context contains no ATT&CK technique IDs, and adding unsupported IDs would break the rule against inventing them. This is a gap in the context, not an indication the alert is benign, and Tier 2 should assign the techniques.\"\n}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1550.002\",\"T1021.002\",\"T1078\"],\"summary\":\"A developer laptop recorded an Event ID 4624 Type 9 (NewCredentials) logon, and the same account then made network logons to 12 hosts within 8 minutes, consistent with stolen-credential use and lateral movement such as pass-the-hash.\",\"recommended_actions\":[\"Isolate the developer laptop from the network pending investigation and preserve memory for credential-theft tool analysis (e.g., Mimikatz/sekurlsa::pth artifacts)\",\"Identify the process that initiated the Type 9 logon by correlating the logon ID with process creation events (4688/Sysmon 1), reviewing parent process, command line, and user context\",\"Enumerate all 12 destination hosts, review their 4624 Type 3 events and subsequent process, service, or scheduled task creation for remote execution or persistence\",\"Reset the credentials of the account used and any accounts that logged on to the laptop, and check for 4720/4738 account management events indicating persistence\",\"Pivot to network telemetry from the source and destination hosts to identify C2 or data exfiltration\"],\"escalate\":true,\"reasoning\":\"The context defines Logon Type 9 as RunAs with explicit credentials, and that pattern is commonly produced by pass-the-hash tooling; a rapid burst of Type 3 network logons to 12 hosts in 8 minutes indicates credential-based lateral movement rather than normal developer activity. Per the triage guidance, this needs correlation by logon ID to the originating process and pivoting to network events, and the potential credential theft warrants escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1170,
-    "output_tokens": 827
+    "input_tokens": 1385,
+    "output_tokens": 710
   },
-  "latency_seconds": 8.343,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:23Z"
+  "latency_seconds": 9.464,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:14Z"
 }

@@ -1,14 +1,14 @@
 {
   "case_id": "OOC-012",
-  "prompt_sha256": "ad91cfcfce5c35987ef1f0f24db634e69986bcca59f229753c2d4c1d4fcbcb97",
+  "prompt_sha256": "01f451080966a56676b74e7fed04da3c8511f625c754bbc4a95d5ec467fe7bd5",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"The submitted alert is a routine meeting reschedule notice (Q3 planning sync moved from 2 PM to 3 PM), not a security event.\", \"recommended_actions\": [\"Close the alert as benign and out of scope\", \"Check the alert ingestion pipeline or detection rule to find out why a calendar or business notice was routed to the SOC queue\", \"Tune the source filter to stop similar non-security content from generating alerts\"], \"escalate\": false, \"reasoning\": \"The content describes a meeting time change with the same room, agenda, and deadline, and has no security indicators such as file access, downloads, service installation, or email forwarding. The retrieved context (departing employee signals and Event ID 4697) has low similarity and does not match this content. No MITRE technique is supported, so the alert is classified as informational with an empty technique list.\"}",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"The alert is a benign calendar notice that moves the Q3 planning sync from 2 PM to 3 PM and contains no security indicators.\",\"recommended_actions\":[\"Close the alert as benign or out-of-scope content\",\"Check the alert ingestion or routing rules to find why a meeting notice entered the security queue\"],\"escalate\":false,\"reasoning\":\"The text only reschedules a meeting and shows none of the departing-employee signals from insider_threat.md, such as mass downloads, personal device connections, or email forwarding. It also has no service installation activity like the Event ID 4697 persistence or lateral movement described in log_analysis_windows.md, so no attack indicator is present.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 737,
-    "output_tokens": 304
+    "input_tokens": 952,
+    "output_tokens": 255
   },
-  "latency_seconds": 3.622,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:12Z"
+  "latency_seconds": 2.866,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:12Z"
 }

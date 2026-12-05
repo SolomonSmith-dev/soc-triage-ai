@@ -1,14 +1,14 @@
 {
   "case_id": "PHISH-002",
-  "prompt_sha256": "03a57f8fc9db31fdfa8b9f9d28f691bd92e855ae804690dc170a1fc7e98c7413",
+  "prompt_sha256": "978841029bbb8d19f94f034189bdc1a52738138c86e31bc54c64487749bfa414",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"medium\", \"confidence\": \"medium\", \"mitre_techniques\": [\"T1566\", \"T1566.002\"], \"summary\": \"User-reported credential phishing email from lookalike domain micros0ft-support.example with a mailbox quota verification link, also delivered to 3 other Finance recipients whose interaction status is unknown.\", \"recommended_actions\": [\"Identify the 3 other Finance recipients, check whether any clicked the link or submitted credentials, and contain any account whose credentials may be compromised\", \"Hunt across the tenant for similar messages from micros0ft-support.example and related infrastructure, and purge them from mailboxes\", \"Block the sender domain and the linked URL infrastructure at the email gateway and DNS\", \"Review M365 audit logs for suspicious OAuth grants or sign-ins associated with the recipients\", \"Check SPF, DKIM, and DMARC results and domain registration age for the sender domain to strengthen the verdict\"], \"escalate\": true, \"reasoning\": \"The sender uses a lookalike domain impersonating Microsoft ('micros0ft'), matching the domain mismatch sender indicator (T1566). The message also impersonates IT/authority with a pretext to verify a mailbox quota via a link (T1566.002). The reporting user did not click, but 3 other Finance recipients received the message and their exposure is unconfirmed, so escalation is warranted to verify they did not click and to scope the campaign.\"}",
+  "response_text": "{\"severity\":\"medium\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1566.002\",\"T1566\"],\"summary\":\"A user reported a likely credential-harvesting phishing email from the lookalike domain micros0ft-support.example with a mailbox-quota verification link, delivered to 3 other Finance recipients whose interaction is unknown.\",\"recommended_actions\":[\"Pull the message from all recipient mailboxes and hunt across the tenant for similar messages from micros0ft-support.example or related infrastructure\",\"Check click logs and proxy/DNS logs to see whether any of the 3 other Finance recipients visited the link, and contain any account that did by resetting credentials and revoking sessions\",\"Block the sender domain and the linked URL or domain at the email gateway, DNS, and web proxy\",\"Review M365 audit logs for suspicious sign-ins or OAuth grants on the recipient accounts\",\"Check SPF, DKIM, and DMARC results and domain registration age to confirm the impersonation\"],\"escalate\":true,\"reasoning\":\"The sender uses a lookalike Microsoft domain with a credential-verification lure, which matches the context's domain-mismatch and spearphishing-link indicators (T1566, T1566.002). The reporting user did not click, but the message reached 3 other Finance recipients with unknown interaction, so this is an active credential-theft attempt that warrants escalation and a search for additional victims.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1269,
-    "output_tokens": 682
+    "input_tokens": 1484,
+    "output_tokens": 691
   },
-  "latency_seconds": 6.458,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:38Z"
+  "latency_seconds": 7.916,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:29Z"
 }

@@ -1,14 +1,14 @@
 {
   "case_id": "PERSIST-002",
-  "prompt_sha256": "e254685ca90aa14ed8a93291d2b46637af467fb13265e728b872ce8d6c90594a",
+  "prompt_sha256": "1862198241475a86a3d1168baa63da294b84114a6d3a6664203adff424d457b6",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1053.005\"],\"summary\":\"A non-admin user on WKSTN-090 used schtasks.exe to create a SYSTEM-level scheduled task named 'WindowsUpdateCheck' that runs the PowerShell script C:\\\\Users\\\\Public\\\\upd.ps1, consistent with scheduled-task persistence and possible privilege escalation.\",\"recommended_actions\":[\"Escalate to Tier 2/IR and consider isolating WKSTN-090 from the network until the task and script are analyzed.\",\"Collect and preserve C:\\\\Users\\\\Public\\\\upd.ps1 (hash, contents, file creation and owner metadata) and the full task definition (schtasks /query /tn WindowsUpdateCheck /v /fo LIST, plus the task XML under C:\\\\Windows\\\\System32\\\\Tasks) before any remediation.\",\"Determine how a non-admin account was able to register a task that runs as SYSTEM, checking for local privilege escalation, misconfigured permissions, or misuse of an admin credential.\",\"Review Event ID 4688 process creation logs on WKSTN-090 around the task creation time for the parent process of schtasks.exe, any execution of upd.ps1, and follow-on activity such as encoded or hidden PowerShell, recon commands (whoami, net.exe, nltest.exe), or LOLBin use (certutil, bitsadmin, regsvr32, msiexec).\",\"Investigate the creating user account for compromise (recent logons, source hosts, other activity) and hunt across the environment for the same task name or script path.\",\"After evidence is preserved and IR approves, disable and remove the malicious task and script.\"],\"escalate\":true,\"reasoning\":\"The threat intelligence identifies T1053.005 (schtasks.exe creating tasks with SYSTEM privileges) and lists task creation by non-admin accounts and tasks pointing to scripts in user-writable locations as key indicators; this alert matches all three. The task name 'WindowsUpdateCheck' appears chosen to look legitimate while running a PowerShell script from the world-writable C:\\\\Users\\\\Public directory. A non-admin account obtaining SYSTEM-level execution also suggests a possible privilege escalation, so the alert warrants high severity and escalation.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1053.005\",\"T1036.004\",\"T1059.001\"],\"summary\":\"On WKSTN-090, a non-admin user used schtasks.exe to create a SYSTEM-level task named 'WindowsUpdateCheck' that runs C:\\\\Users\\\\Public\\\\upd.ps1, which points to malicious persistence and likely privilege escalation.\",\"recommended_actions\":[\"Isolate WKSTN-090 from the network until triage is complete\",\"Collect and analyze C:\\\\Users\\\\Public\\\\upd.ps1 and export the 'WindowsUpdateCheck' task XML (author, triggers, hidden flag)\",\"Review Event ID 4688 and 4698 logs on WKSTN-090 to find the parent process and command line that created the task\",\"Determine how a non-admin account was able to register a SYSTEM task, and check for exploitation or misconfigured privileges\",\"Investigate the creating user account for compromise, reset its credentials, and search other hosts for the same task name or script\",\"Disable and remove the task only after evidence is preserved\"],\"escalate\":true,\"reasoning\":\"The context lists T1053.005 schtasks creating SYSTEM tasks, task creation by non-admin accounts, and tasks pointing to scripts in user-writable paths as indicators, and this alert matches all three. A non-admin user obtaining SYSTEM execution through a task with a masqueraded update name suggests a privilege escalation or exploit attempt with persistence, so it warrants escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1096,
-    "output_tokens": 1016
+    "input_tokens": 1311,
+    "output_tokens": 748
   },
-  "latency_seconds": 9.593,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:32Z"
+  "latency_seconds": 6.822,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:17Z"
 }

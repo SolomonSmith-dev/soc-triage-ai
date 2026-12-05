@@ -1,14 +1,14 @@
 {
   "case_id": "RANSOM-005",
-  "prompt_sha256": "f0b6fbeaa28f36215f396f157288b3d81f249714864550357308ec9b7388d24e",
+  "prompt_sha256": "4b5a6268d81715b2105888f43963e39478513d5f586724271d28af0cf1684ea4",
   "model": "claude-opus-5-5",
-  "response_text": "{\n  \"severity\": \"high\",\n  \"confidence\": \"medium\",\n  \"mitre_techniques\": [],\n  \"summary\": \"EDR blocked a user-downloaded binary matching a known ransomware family on SALES-07 before any files were modified, which points to a ransomware delivery attempt that needs same-shift investigation.\",\n  \"recommended_actions\": [\n    \"Isolate SALES-07 from the network and preserve the dropped binary, the ZIP archive, and EDR telemetry for analysis.\",\n    \"Find the download source (email, URL, or web proxy logs) and check whether the same ZIP or binary hash was delivered to or seen on other hosts.\",\n    \"Check SALES-07 and the user's account for signs of earlier compromise, such as credential use, lateral movement, unusual SMB activity, or exfiltration, since operators often spend 7-30 days in an environment before encrypting.\",\n    \"Reset the user's credentials if phishing or credential entry is suspected, and block the file hash and download source across controls.\",\n    \"Have a senior analyst map MITRE ATT&CK technique IDs, because the provided threat intelligence context contains none.\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"A binary matching a known ransomware family on an endpoint is a pre-encryption ransomware indicator, which the triage framework rates High, even though EDR blocked it and no file was modified. The context notes that modern ransomware runs in multiple stages, so a delivery attempt may mean earlier access or other payloads that the block did not stop, which justifies escalation. The mitre_techniques list is empty, not because this alert is informational, but because the threat intelligence context contains no MITRE technique IDs and the instructions prohibit inventing them; the behavior (a user executing a malicious file from a downloaded archive) should be mapped manually by an analyst.\"\n}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1204.002\",\"T1486\"],\"summary\":\"EDR blocked a binary matching a known ransomware family on host SALES-07 before any files were modified; a user dropped it from a downloaded ZIP archive.\",\"recommended_actions\":[\"Isolate SALES-07 from the network until the investigation is complete\",\"Collect the blocked binary and source ZIP archive, record hashes, and identify the ransomware family\",\"Trace the download source (URL, email, or web session) and block related domains, IPs, and hashes across the environment\",\"Search the EDR fleet for the same hash, ZIP filename, or download source on other hosts\",\"Review SALES-07 and the user's account for earlier reconnaissance, credential access, lateral movement, or exfiltration\",\"Reset the user's credentials if any compromise indicators are found, and confirm no ransom notes or mass file changes occurred\"],\"escalate\":true,\"reasoning\":\"The triage framework rates pre-encryption ransomware indicators as High, and a ransomware binary on an endpoint is one, even though EDR blocked it before any file changed. The context notes that ransomware operators often spend 7-30 days in an environment before encrypting, so the delivery chain and possible earlier intrusion activity need urgent investigation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1253,
-    "output_tokens": 1023
+    "input_tokens": 1468,
+    "output_tokens": 670
   },
-  "latency_seconds": 10.466,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:45:01Z"
+  "latency_seconds": 6.538,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:40Z"
 }

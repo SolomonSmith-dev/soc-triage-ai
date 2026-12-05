@@ -1,14 +1,14 @@
 {
   "case_id": "INSIDER-004",
-  "prompt_sha256": "0bb9e09732454da296aa40d3cfc2d975d88cd52e7ec1854d17495205e105e944",
+  "prompt_sha256": "7ff5524890cc38cd503634c4f036e84dc8e5a3570c4b63c4b3039a2327ea52f3",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"critical\", \"confidence\": \"high\", \"mitre_techniques\": [\"T1114.003\", \"T1070\"], \"summary\": \"Privileged account adm_ross created an external forwarding rule on the CFO mailbox and then cleared the related audit log entry, indicating likely email collection or exfiltration with deliberate anti-forensics, either by a compromised admin account or an insider.\", \"recommended_actions\": [\"Immediately disable or contain the adm_ross account, revoke its active sessions and tokens, and reset its credentials.\", \"Remove the forwarding rule from the CFO mailbox and block the external recipient domain at the email gateway and DNS.\", \"Preserve evidence and review M365 unified audit logs, OAuth grants, and other log sources for what was forwarded and for activity the cleared entry may have hidden.\", \"Hunt across the tenant for similar forwarding rules on other mailboxes, especially executives, and search for additional victims.\", \"Review account management events (4720, 4722, 4724, 4738) and adm_ross's recent activity for persistence, such as new accounts or password resets.\", \"Escalate to IR and notify the CFO and leadership through an out-of-band channel, since financial fraud or BEC may follow.\"], \"escalate\": true, \"reasoning\": \"Forwarding an executive mailbox externally and then clearing the audit record matches serious attack activity. The context's phishing guidance calls for containing compromised accounts, blocking infrastructure, hunting tenant-wide, and reviewing M365 audit logs. The context's Windows guidance flags account management events as indicators of adversary persistence. The retrieved context contains no ATT&CK IDs, so the listed techniques come from general ATT&CK knowledge, not the provided context, and should be verified: T1114.003 (Email Forwarding Rule) and T1070 (Indicator Removal).\"}",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1114.003\",\"T1070\",\"T1078\"],\"summary\":\"Privileged account adm_ross created an external forwarding rule on the CFO mailbox and then cleared the related audit log entry, which points to likely data theft by an insider or a compromised admin account.\",\"recommended_actions\":[\"Disable or remove the forwarding rule on the CFO mailbox immediately and block the external recipient address and domain at the email gateway\",\"Contain the adm_ross account by disabling it or resetting its credentials, revoking active sessions and tokens, and confirming with the account owner and management whether this action was sanctioned\",\"Recover the cleared audit data from secondary sources such as M365 Unified Audit Log exports, SIEM copies, or retention backups to reconstruct the full timeline\",\"Review M365 audit logs for OAuth grants, other mailbox rules, permission changes, and account management events (4720/4722/4724/4738) made by adm_ross\",\"Hunt across the tenant for other mailboxes with external forwarding rules and determine what CFO email was already forwarded to assess data exposure\",\"Escalate to Tier 2/IR and notify legal/HR due to the potential privileged insider threat\"],\"escalate\":true,\"reasoning\":\"An external forwarding rule on an executive mailbox is email collection and data theft, and the context calls for reviewing M365 audit logs and containing accounts whose credentials may be compromised. Clearing the audit entry afterward is deliberate defense evasion by a privileged account, which meets the escalation criteria for both a privileged insider action and data theft.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1125,
-    "output_tokens": 1375
+    "input_tokens": 1340,
+    "output_tokens": 713
   },
-  "latency_seconds": 14.32,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:16Z"
+  "latency_seconds": 6.67,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:00Z"
 }

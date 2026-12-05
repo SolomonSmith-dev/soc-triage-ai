@@ -1,14 +1,14 @@
 {
   "case_id": "BRUTE-006",
-  "prompt_sha256": "b845d1481808333234c31af8e5f10625cba18e45fb18aba695a3cbd939af136e",
+  "prompt_sha256": "d26bc5980c56385770a110581faf573327c82a5e307ed638c016b028c8b6e639",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"medium\", \"confidence\": \"medium\", \"mitre_techniques\": [\"T1133\"], \"summary\": \"An internet-facing RDP gateway (RDP-GW-01) is under a password-guessing attack, with 1,200 failed logons from 3 source IPs in 15 minutes that locked out 7 accounts, and no successful logon is reported so far.\", \"recommended_actions\": [\"Search Event ID 4624 on RDP-GW-01 for successful logons from the 3 source IPs, especially Logon Type 10 (RemoteInteractive) and Type 8 (NetworkCleartext), and check whether any success immediately followed failures.\", \"Block the 3 source IPs at the perimeter firewall and check them against threat intel and reputation sources.\", \"Find out whether the 7 locked accounts are valid or privileged, verify them with their owners, and review their recent activity before unlocking.\", \"Check whether the same source IPs targeted other external services such as VPN, SSH, or other RDP endpoints.\", \"Recommend reducing RDP exposure by placing it behind a VPN or gateway with MFA, or restricting access to allowlisted IPs.\", \"Escalate to Tier 2 to confirm there is no compromise and no follow-on lateral movement from RDP-GW-01.\"], \"escalate\": true, \"reasoning\": \"The context describes adversaries leveraging exposed RDP as External Remote Services (T1133), often paired with T1078 once credentials are obtained. The context also lists high failed authentication counts and attempts across many accounts as credential-attack indicators, but it gives no technique ID for brute force, so none is assigned here. No successful logon is reported, and NLA plus account lockout appear to be blocking the attack, which keeps severity at medium; it still warrants escalation because the lockouts suggest the attacker is using valid usernames and a success would point to T1078 and possible lateral movement.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1110\",\"T1110.003\",\"T1133\"],\"summary\":\"Internet-facing RDP gateway RDP-GW-01 received 1,200 failed logons from 3 source IPs in 15 minutes, with lockouts on 7 accounts, indicating an active brute-force or password-spraying attack against external remote services.\",\"recommended_actions\":[\"Block or rate-limit the 3 source IPs at the perimeter firewall and check them against threat intelligence\",\"Search RDP-GW-01 logs for any Event ID 4624 Type 10 successful logon from these IPs or the targeted accounts, especially right after failures\",\"Review the 7 locked accounts and all targeted usernames, and force password resets for any account that later shows a successful logon\",\"Restrict RDP-GW-01 exposure using VPN, MFA, or IP allowlisting\",\"Check for lateral RDP or SMB activity from RDP-GW-01 if any successful logon is found\"],\"escalate\":true,\"reasoning\":\"The context lists high failed-authentication counts and attempts across many accounts from a single source as brute-force indicators, and this alert shows both against exposed RDP, which matches T1133. NLA and lockouts reduce the risk, but this is an active credential attack, and analysts need to confirm no successful logon followed the failures, since T1133 is often paired with T1078 once credentials are obtained.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1131,
-    "output_tokens": 995
+    "input_tokens": 1346,
+    "output_tokens": 764
   },
-  "latency_seconds": 10.957,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:30Z"
+  "latency_seconds": 8.273,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:26Z"
 }

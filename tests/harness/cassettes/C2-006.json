@@ -1,14 +1,14 @@
 {
   "case_id": "C2-006",
-  "prompt_sha256": "b3fb95cd7a30d3b66cda5c312efc064f4f0ab501500a2bf48ca01b71a37c8592",
+  "prompt_sha256": "43616cc0c13b09ada514a3fc4bc4b82c2e78d14a0a92591c0f113ef40d2dc3bc",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"informational\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"Authorized vulnerability scanner 10.0.9.5, listed in the approved asset register, completed its scheduled weekly scan of the server VLAN with 12,000 connection attempts.\", \"recommended_actions\": [\"Confirm the scan window and volume match the approved weekly schedule and change records\", \"Verify that 10.0.9.5 remains listed in the approved asset register and that its scan scope covers only the server VLAN\", \"Consider a SIEM suppression or allowlist rule for scheduled scans from this host, and keep alerting on activity outside the approved window or scope\"], \"escalate\": false, \"reasoning\": \"The threat intelligence lists high connection attempt rates and many hosts or ports scanned as port scanning indicators, and internal scanning from a compromised host can signal lateral movement reconnaissance. In this case the source is a documented, authorized vulnerability scanner running its expected weekly job, which points to benign, sanctioned activity rather than an attacker. No exploitation indicators, such as the Ivanti CVE-2024-21887 web shell or KrustyLoader behaviors, are present, so no MITRE technique applies and escalation is not warranted.\"}",
+  "response_text": "{\"severity\":\"low\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1046\"],\"summary\":\"Host 10.0.9.5 made 12,000 connection attempts across the server VLAN in what the alert describes as an authorized weekly vulnerability scan; this matches scanning behavior and has not yet been confirmed against the asset register.\",\"recommended_actions\":[\"Confirm that 10.0.9.5 is in the approved asset register and that this scan matches the scheduled weekly window and scope\",\"Check that the scan traffic came from the registered scanner itself (MAC address, credentials, scan profile) and not from a spoofed or compromised host\",\"Review whether any traffic from 10.0.9.5 went beyond scanning, such as exploit payloads, authentication attempts, or outbound transfers\",\"Add a documented suppression for the verified scanner during its approved window so future alerts are not noisy\"],\"escalate\":false,\"reasoning\":\"The context says many connection attempts with patterned destinations indicate port scanning (Network Service Discovery), but the alert shows no exploit attempt, credential theft, ransomware, data theft, or C2 that would require escalation. The claim that the scanner is authorized is unverified, so the alert is rated low rather than informational until the asset register and scan schedule are checked.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 959,
-    "output_tokens": 499
+    "input_tokens": 1174,
+    "output_tokens": 848
   },
-  "latency_seconds": 5.05,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:35Z"
+  "latency_seconds": 15.439,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:43Z"
 }

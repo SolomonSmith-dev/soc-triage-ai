@@ -1,14 +1,14 @@
 {
   "case_id": "BRUTE-002",
-  "prompt_sha256": "903c6c5d908941b2aa812dcd37b4f61e8ad4a3fe29ab21505e8e267fa5843013",
+  "prompt_sha256": "7769ae335b9dfefd86a9e1fdb9b06d115826334ee8be52f8ca40f388ca80b086",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\":\"medium\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1110.003\"],\"summary\":\"Password spray from single source IP 198.51.100.23 tried one password against 600 distinct accounts over 40 minutes, generating 4625 failures (0xC000006A) with no successful logons observed.\",\"recommended_actions\":[\"Block or rate-limit source IP 198.51.100.23 at the perimeter/firewall and check threat intel reputation for the IP\",\"Search authentication logs for any successful logon (4624) from 198.51.100.23 or for any of the 600 targeted accounts during and after the spray window, since a success right after failures is a key compromise indicator\",\"Monitor for follow-on account management events (4720, 4722, 4724, 4738) on targeted accounts that could indicate persistence\",\"Review the targeted account list for privileged or service accounts and confirm MFA and lockout policies are enforced\",\"Check whether the same password was attempted from other source IPs to identify a distributed spray campaign\"],\"escalate\":true,\"reasoning\":\"The context states that high-volume 4625 events from a single source indicate password spraying, matching T1110.003 (a single password against many accounts to evade lockout), and this alert shows one IP trying one password against 600 accounts. Severity is medium rather than high because no successful logons were observed, which the context lists as a key compromise indicator. Escalation is still warranted given the scale and the need to confirm that no account was compromised.\"}",
+  "response_text": "{\"severity\":\"medium\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1110.003\"],\"summary\":\"Source IP 198.51.100.23 tried a single password against 600 distinct accounts over 40 minutes, generating 4625 failures with status 0xC000006A (bad password) and no observed successful logons.\",\"recommended_actions\":[\"Block or rate-limit 198.51.100.23 at the perimeter and check threat intel for other activity from this IP\",\"Search authentication logs for any successful logon (4624) from 198.51.100.23 or for the targeted accounts during and after the spray window\",\"Check whether the targeted accounts were valid usernames, since 0xC000006A indicates the account exists but the password was wrong, and confirm MFA and lockout policies cover them\",\"Watch the targeted accounts for account management events (4720, 4722, 4724, 4738) and unusual logons in the coming days\",\"Consider forcing password resets for targeted accounts with weak or commonly used passwords\"],\"escalate\":true,\"reasoning\":\"The context says high-volume 4625 events from a single source indicate password spray, and T1110.003 describes one password tried against many accounts to evade lockout, which matches this alert. No successes were seen, but this is an active credential theft attempt against valid usernames, so it warrants escalation and follow-up checks for any later successful logon.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 943,
-    "output_tokens": 693
+    "input_tokens": 1158,
+    "output_tokens": 547
   },
-  "latency_seconds": 7.519,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:43:19Z"
+  "latency_seconds": 5.7,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:17Z"
 }

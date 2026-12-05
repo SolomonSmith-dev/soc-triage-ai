@@ -1,14 +1,14 @@
 {
   "case_id": "INSIDER-005",
-  "prompt_sha256": "20f5dff96768e448b9c7e22fad45ee188e6400b42218e0d3d943383441e12955",
+  "prompt_sha256": "b1c4e5cf17d9ee5a60bc2ef4e9b6af65cc28ebb80eb7973a4dd21c21e59d6865",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"high\", \"confidence\": \"high\", \"mitre_techniques\": [], \"summary\": \"Employee on a performance improvement plan printed 300 pages from the customer contract folder, copied the same folder to a USB drive, and badged into the office late at night, consistent with insider data exfiltration.\", \"recommended_actions\": [\"Escalate to the insider threat team and notify HR and Legal, preserving chain of custody for all evidence\", \"Collect and preserve DLP, USB device, print server, file access, and badge logs for the employee's recent activity, including the late-night visit\", \"Identify the USB device and review the employee's other recent activity for additional indicators such as email forwarding rules, personal cloud storage uploads, or contact with competitor domains\", \"Coordinate with HR and Legal on restricting removable media and print access or suspending the account, and on recovering the USB drive and printed material\"], \"escalate\": true, \"reasoning\": \"The alert matches several context indicators: a high-risk life event (performance improvement plan), bulk copy operations, removable media usage, off-hours access, and mass collection of customer data, all of which strongly suggest insider exfiltration. No MITRE technique is listed because the only technique in the provided context, T1570 Lateral Tool Transfer, covers moving tools between systems and does not fit USB or print exfiltration, so assigning it would be inaccurate. The analyst should add an appropriate exfiltration technique once the threat intelligence context is updated to include one.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1052.001\",\"T1005\"],\"summary\":\"An employee on a performance improvement plan printed 300 pages from the customer contract folder, copied the same folder to a USB drive, and badged into the office late at night, which indicates possible insider data theft.\",\"recommended_actions\":[\"Escalate to the insider threat team and notify HR and Legal under established insider-risk procedures\",\"Preserve DLP, endpoint USB, print server, file access, and badge logs for the employee and host\",\"Identify the USB device serial number and determine the exact files copied and printed\",\"Review the employee's recent email forwarding rules, personal cloud storage use, and contact with competitor domains\",\"Coordinate with management on restricting the user's removable media and sensitive-folder access pending investigation\"],\"escalate\":true,\"reasoning\":\"The context lists a performance improvement plan as a high-risk life event, and removable media use, bulk copy operations, and off-hours access as insider behavioral indicators, all of which appear together in this alert. Copying customer contracts to USB and mass-printing them are potential data theft and exfiltration over a physical medium, which requires escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1048,
-    "output_tokens": 759
+    "input_tokens": 1263,
+    "output_tokens": 472
   },
-  "latency_seconds": 8.041,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:13Z"
+  "latency_seconds": 6.008,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:02Z"
 }

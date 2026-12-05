@@ -1,14 +1,14 @@
 {
   "case_id": "PERSIST-004",
-  "prompt_sha256": "1bdc7c0829262b339425a8fafa41adb286fde79eb766c7c5cc1556acc391e878",
+  "prompt_sha256": "176a6584f2effb0d561262e03a9000dbbc8307bf8e3cc6fba2ccda2ec9943955",
   "model": "claude-opus-5-5",
-  "response_text": "{\"severity\": \"high\", \"confidence\": \"medium\", \"mitre_techniques\": [\"T1543.003\"], \"summary\": \"A suspicious auto-start service 'WinSvcHelper' was created on SRV-APP-01 via sc.exe from a remotely launched cmd.exe, with its binary in C:\\\\ProgramData, consistent with service-based persistence and possible lateral movement.\", \"recommended_actions\": [\"Retrieve Event ID 4697 and Event ID 4688 (with command line) or Sysmon Event ID 1 records for the sc.exe and parent cmd.exe processes to identify the full command, user account, and originating remote host.\", \"Collect and hash the service binary in C:\\\\ProgramData, check whether it is signed, and check it against known-good software inventory and change tickets for SRV-APP-01.\", \"Review Sysmon Event IDs 3, 11, and 22 on SRV-APP-01 around the install time for related network connections, dropped files, and DNS queries.\", \"Identify the source of the remote session and check other hosts for similar service installations, such as PsExec-like activity.\", \"If the service is not authorized, isolate SRV-APP-01, disable the service without deleting evidence, and escalate to Tier 2/IR.\"], \"escalate\": true, \"reasoning\": \"The threat intelligence lists sc.exe creating services that point to suspicious binaries as T1543.003 (Windows Service), and notes that service installations (Event ID 4697) reveal persistence and lateral movement, as with PsExec creating services. The combination of a generic service name, a binary in the user-writable C:\\\\ProgramData directory, automatic start, and a cmd.exe parent launched through a remote session strongly suggests malicious persistence or lateral movement. Confidence is medium because legitimate admin activity has not yet been ruled out and the lateral movement technique ID is not provided in the context.\"}",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1543.003\",\"T1569.002\",\"T1021\"],\"summary\":\"Suspicious auto-start service 'WinSvcHelper' was installed on SRV-APP-01 via sc.exe from a remote cmd.exe session, with its binary in C:\\\\ProgramData, indicating likely persistence or lateral movement.\",\"recommended_actions\":[\"Retrieve and hash the service binary in C:\\\\ProgramData, check it against threat intel, and submit it for sandbox analysis.\",\"Identify the remote session source (account, source IP, logon type) using Event IDs 4624/4648 and correlate with Event ID 4697 and 4688 logs.\",\"Review Sysmon events on SRV-APP-01 for process creation (1), network connections (3), and file creation (11) tied to the service binary.\",\"Isolate SRV-APP-01 if the binary is unsigned, unknown, or malicious, and disable the WinSvcHelper service.\",\"Check other hosts for the same service name or binary to determine lateral movement scope.\"],\"escalate\":true,\"reasoning\":\"The context states that service creation events (4697) reveal persistence and lateral movement, and that sc.exe creating services that point to suspicious binaries maps to T1543.003. This service was created by a privileged remote cmd.exe session with an auto-start binary in C:\\\\ProgramData, which matches PsExec-style lateral movement and persistence and warrants escalation.\"}",
   "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 1114,
-    "output_tokens": 626
+    "input_tokens": 1329,
+    "output_tokens": 685
   },
-  "latency_seconds": 6.106,
-  "git_sha": "bb7ff7b",
-  "recorded_at": "2026-12-05T03:44:29Z"
+  "latency_seconds": 6.772,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:21Z"
 }
