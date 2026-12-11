@@ -13,15 +13,15 @@ Retrieval-grounded triage for security alerts. It extracts observables, retrieve
 
 ## Setup and checks
 
-- Install: `pip install -e packages/contracts -e services/triage-worker -e "apps/demo[ui,space]" pytest` (README.md, Quick start)
+- Install: `pip install -e packages/contracts -e services/triage-worker -e "apps/demo[ui,space]" pytest` (README.md, How to run)
 - Unit tests (offline, no API key): `pytest tests/unit packages/contracts/tests` (.github/workflows/ci.yml, line 39)
 - API tests: `pytest apps/api/tests` (ci.yml, line 79)
-- Harness validation and replay: `python -m tests.harness.loader --validate`, `python -m tests.harness.test_harness --replay` (README.md, Quick start)
+- Harness validation and replay: `python -m tests.harness.loader --validate`, `python -m tests.harness.test_harness --replay` (README.md, How to run)
 - Live harness run (needs `ANTHROPIC_API_KEY`, spend capped at 5 USD): `python -m tests.harness.test_harness --record`
 
 ## Pipeline
 
-Six stages, in order: observable extraction, embedding retrieval, guardrail check, grounded prompting, schema validation, case packaging. Changes to the guardrail or schema stages change the safety behavior, so call them out in the PR. Do not weaken a guardrail to make a test pass.
+Six stages, in order: observable extraction, embedding retrieval, guardrail check, grounded prompting, schema validation, case packaging. Changes to the guardrail or schema stages change the safety behavior, so call them out in the PR. Do not weaken a guardrail to make a test pass. If a change would weaken a guardrail, stop and ask.
 
 ## Conventions
 
@@ -38,7 +38,7 @@ Treat the results in `tests/harness/` (`RESULTS.md`, `baseline.json`, `harness_r
 ## Safety
 
 - Never commit secrets. `ANTHROPIC_API_KEY` goes in an untracked `.env` (see `.env.example`).
-- Use only the sample alerts in `assets/` or anonymized fixtures. Do not commit real alert data.
+- Use only the sample alerts in `assets/` or anonymized fixtures. Do not commit real alert data. If a real alert appears in a tracked file, refuse to commit and flag it for redaction.
 
 ## Done means
 
