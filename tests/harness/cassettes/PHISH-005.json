@@ -1,13 +1,14 @@
 {
   "case_id": "PHISH-005",
-  "prompt_sha256": "8973cafe61d32d02273ad990fc8ba203c0bf53ff7b29bc7fb04bad9bb104552a",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1566.002\", \"T1078\"],\n  \"summary\": \"Employee compromised work credentials via QR code phishing (quishing) leading to credential harvesting and subsequent unauthorized sign-in from new ASN.\",\n  \"recommended_actions\": [\n    \"Immediately revoke and reset the employee's credentials and terminate all active sessions\",\n    \"Review all account activity from the new ASN for unauthorized access or data exfiltration\",\n    \"Enforce MFA re-enrollment for the affected account and verify no additional authentication methods were added\",\n    \"Check for any OAuth consent grants, mailbox rules, or forwarding rules created during the unauthorized session\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This is a successful credential phishing attack using QR codes (quishing), matching T1566.002 Spearphishing Link indicators from threat intelligence. The subsequent sign-in from a new ASN within 10 minutes indicates T1078 Valid Accounts compromise, where the adversary is now using legitimate stolen credentials to access corporate resources. Requires immediate escalation for credential revocation and forensic review of post-compromise activity.\"\n}\n```",
+  "prompt_sha256": "c347dd0ed39ce223a861ea4bd61cac467ac9efc43ba83671a249977d0e5bdf89",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1566.002\",\"T1078\"],\"summary\":\"An employee submitted work credentials to a fake Microsoft 365 login page reached by a QR code on a printed flyer, and a sign-in from a new ASN followed 10 minutes later, indicating likely account compromise.\",\"recommended_actions\":[\"Immediately disable or reset the affected user's password and revoke all active sessions and refresh tokens in Microsoft 365/Entra ID\",\"Review sign-in logs for the new ASN session (IP, location, device, MFA result) and block the source IP/ASN if malicious\",\"Audit post-authentication activity from the suspicious session, including mailbox rules, forwarding, OAuth app consents, file access, and MFA method changes\",\"Re-register MFA for the user and verify no attacker-added authentication methods remain\",\"Identify the phishing domain from the QR code and block it at web proxy/DNS, then search for other users who visited it\",\"Locate and remove the printed flyers and notify staff about the quishing campaign\",\"Escalate to Tier 2/IR for confirmed credential theft with follow-on account use\"],\"escalate\":true,\"reasoning\":\"The context lists QR codes leading to credential harvesting (quishing) as a phishing indicator under T1566, and this employee entered work credentials on a fake Microsoft 365 page. A sign-in from a new ASN 10 minutes later matches T1078 Valid Accounts use of phished credentials, so this is credential theft with likely active compromise that requires escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 864,
-    "output_tokens": 290
+    "input_tokens": 1431,
+    "output_tokens": 705
   },
-  "latency_seconds": 8.044,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:45Z"
+  "latency_seconds": 7.366,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:33Z"
 }

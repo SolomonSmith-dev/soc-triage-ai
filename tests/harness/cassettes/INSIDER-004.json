@@ -1,13 +1,14 @@
 {
   "case_id": "INSIDER-004",
-  "prompt_sha256": "5667c5aaab9e857d0364bb0111811491a9c176a493ecb4c4eab26cbf5b1437a5",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Sysadmin account adm_ross created unauthorized mailbox forwarding rule for CFO to external address and tampered with audit logs to hide activity.\",\n  \"recommended_actions\": [\n    \"Immediately disable adm_ross account and reset credentials\",\n    \"Remove the malicious forwarding rule from CFO mailbox and review all mailbox rules across tenant\",\n    \"Review M365 audit logs for additional unauthorized actions by adm_ross and hunt for similar forwarding rules\",\n    \"Investigate what data was exfiltrated via the forwarding rule and identify the external recipient address\",\n    \"Block external recipient domain at email gateway and assess if CFO credentials or other accounts are compromised\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert indicates a privileged insider threat or compromised administrator account conducting data exfiltration through email forwarding combined with audit log tampering to evade detection. The targeting of a high-value CFO mailbox with forwarding to external infrastructure, followed by deliberate evidence destruction, demonstrates sophisticated malicious intent requiring immediate incident response and executive notification.\"\n}\n```",
+  "prompt_sha256": "7ff5524890cc38cd503634c4f036e84dc8e5a3570c4b63c4b3039a2327ea52f3",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1114.003\",\"T1070\",\"T1078\"],\"summary\":\"Privileged account adm_ross created an external forwarding rule on the CFO mailbox and then cleared the related audit log entry, which points to likely data theft by an insider or a compromised admin account.\",\"recommended_actions\":[\"Disable or remove the forwarding rule on the CFO mailbox immediately and block the external recipient address and domain at the email gateway\",\"Contain the adm_ross account by disabling it or resetting its credentials, revoking active sessions and tokens, and confirming with the account owner and management whether this action was sanctioned\",\"Recover the cleared audit data from secondary sources such as M365 Unified Audit Log exports, SIEM copies, or retention backups to reconstruct the full timeline\",\"Review M365 audit logs for OAuth grants, other mailbox rules, permission changes, and account management events (4720/4722/4724/4738) made by adm_ross\",\"Hunt across the tenant for other mailboxes with external forwarding rules and determine what CFO email was already forwarded to assess data exposure\",\"Escalate to Tier 2/IR and notify legal/HR due to the potential privileged insider threat\"],\"escalate\":true,\"reasoning\":\"An external forwarding rule on an executive mailbox is email collection and data theft, and the context calls for reviewing M365 audit logs and containing accounts whose credentials may be compromised. Clearing the audit entry afterward is deliberate defense evasion by a privileged account, which meets the escalation criteria for both a privileged insider action and data theft.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 797,
-    "output_tokens": 284
+    "input_tokens": 1340,
+    "output_tokens": 713
   },
-  "latency_seconds": 7.106,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:06Z"
+  "latency_seconds": 6.67,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:00Z"
 }

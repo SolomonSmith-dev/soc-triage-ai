@@ -1,13 +1,14 @@
 {
   "case_id": "WEB-004",
-  "prompt_sha256": "1dddf51dcc3d93223be94c520671c7660a0c4e5a4ff5a44bd8c189d833de69a1",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1136\"],\n  \"summary\": \"Unauthenticated creation of administrator account on Confluence server matches CVE-2023-22515 exploitation pattern previously used by Storm-0062.\",\n  \"recommended_actions\": [\n    \"Immediately isolate the affected Confluence server from the network to prevent further unauthorized access\",\n    \"Disable or delete the newly created 'sysadm2' administrator account and audit all administrative accounts for unauthorized additions\",\n    \"Review all REST API calls to /setup endpoints and examine logs for additional indicators of Storm-0062 activity\",\n    \"Apply security patches for CVE-2023-22515 if not already deployed and conduct full compromise assessment\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert matches the exact exploitation pattern for CVE-2023-22515, a critical Confluence vulnerability that allows unauthenticated administrator account creation. The threat intelligence indicates this vulnerability has been actively exploited by Storm-0062 threat actors, and the observed behavior (unauthenticated /setup/setupadministrator.action request followed by new admin account creation) is a direct indicator of compromise requiring immediate incident response.\",\n  \"mitre_techniques_context\": \"T1136 - Create Account, as adversary created unauthorized administrator account to establish persistent access\"\n}\n```",
+  "prompt_sha256": "c643b4e3f776e5f4b02693f2a2f5644c6bd7ce4eb5b2749dd52cd932f6b10714",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1190\",\"T1136.001\",\"T1078\"],\"summary\":\"An unauthenticated request to /setup/setupadministrator.action on the Confluence server was followed by creation of the new administrator account 'sysadm2', consistent with exploitation of CVE-2023-22515.\",\"recommended_actions\":[\"Isolate the Confluence server from the network, or restrict it to internal access, and preserve logs and a disk/memory image for forensics\",\"Disable and investigate the 'sysadm2' account, and audit all other administrator accounts for unauthorized additions or changes\",\"Block external access to /setup/* endpoints and upgrade Confluence to a fixed version per Atlassian's advisory for CVE-2023-22515\",\"Review Confluence access logs and REST API calls for the source IP, then hunt for follow-on activity such as plugin uploads, web shells, and data access or exfiltration\",\"Escalate to Tier 2/IR and check whether the activity matches Storm-0062 tradecraft\"],\"escalate\":true,\"reasoning\":\"The context states that CVE-2023-22515 allows unauthenticated creation of Confluence administrator accounts and lists new admin user creation and unusual calls to /setup endpoints as indicators, which matches this alert exactly. This is an exploit attempt against a public-facing application that has already resulted in a persistent privileged account, so it requires critical severity and immediate escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 714,
-    "output_tokens": 329
+    "input_tokens": 1205,
+    "output_tokens": 485
   },
-  "latency_seconds": 8.117,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:39:07Z"
+  "latency_seconds": 5.26,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:49Z"
 }
