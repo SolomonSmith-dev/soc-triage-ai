@@ -1,8 +1,12 @@
-# pnpm 11 and later read settings from this file, not from package.json.
+# pnpm 11 and later read `overrides` from this file, not from package.json.
 #
 # next pins postcss to exactly 8.4.31, which is inside the vulnerable range of
 # GHSA-qx2v-qp2m-jg93, GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849 and
-# GHSA-fxqj-rqcc-2cmp (first patched in 8.5.23). The override replaces that one
-# nested copy. Remove it when next depends on postcss >= 8.5.23 itself.
+# GHSA-fxqj-rqcc-2cmp. 8.5.23 is the first version that is outside all four
+# ranges. The override replaces that one nested copy. Remove it when next
+# depends on postcss >= 8.5.23 itself.
+#
+# The override applies to pnpm installs only. apps/web/Dockerfile runs
+# `npm install` from package.json and does not read this file.
 overrides:
   "next>postcss": "^8.5.23"
