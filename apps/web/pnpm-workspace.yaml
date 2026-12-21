@@ -1,0 +1,8 @@
+# pnpm 11 and later read settings from this file, not from package.json.
+#
+# next pins postcss to exactly 8.4.31, which is inside the vulnerable range of
+# GHSA-qx2v-qp2m-jg93, GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849 and
+# GHSA-fxqj-rqcc-2cmp (first patched in 8.5.23). The override replaces that one
+# nested copy. Remove it when next depends on postcss >= 8.5.23 itself.
+overrides:
+  "next>postcss": "^8.5.23"
