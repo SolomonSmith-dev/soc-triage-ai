@@ -6,7 +6,7 @@
 
 **Paste a security alert. Get severity, ATT&CK techniques and the evidence chunks behind them, or a refusal that routes the alert to a human. It never invents a triage.**
 
-Retrieval-grounded triage over an 11-document threat-intel corpus, with Claude held to the retrieved context and a strict JSON schema. The hard part is the failure path: when retrieval finds nothing relevant, or the model returns something the schema rejects, the system fails closed with a fixed "manual analyst review required" answer instead of a confident guess. Everything above is measured by a 100-case harness with recorded model replies, so the numbers below rerun in CI without an API key.
+Retrieval-grounded triage over an 11-document threat-intel corpus, with the retrieved chunks given to Claude as evidence and its reply held to a strict JSON schema. The hard part is the failure path: when retrieval finds nothing relevant, or the model returns something the schema rejects, the system fails closed with a fixed "manual analyst review required" answer instead of a confident guess. Everything above is measured by a 100-case harness with recorded model replies, so the numbers below rerun in CI without an API key.
 
 ![Demo UI with a sample alert loaded; observables are extracted by regex before any model call](assets/streamlit-ui.png)
 
@@ -97,7 +97,7 @@ flowchart LR
     A --> C["2. Embed and retrieve<br/>MiniLM, top 4 chunks"]
     C --> D{"3. Guardrail<br/>best score at least 0.20?"}
     D -- no --> R["Refuse<br/>manual review"]
-    D -- yes --> E["4. Grounded prompt<br/>Claude, context only"]
+    D -- yes --> E["4. Grounded prompt<br/>Claude, context as evidence"]
     E --> F{"5. Valid JSON schema?"}
     F -- no --> R
     F -- yes --> G["6. Case envelope<br/>SOC-YYYYMMDD-XXXX"]
@@ -107,7 +107,7 @@ flowchart LR
 1. **Observable extraction.** Deterministic regex pulls IPs, hashes, processes, hostnames and users before any model call.
 2. **Retrieval.** The alert is embedded with sentence-transformers (`all-MiniLM-L6-v2`) and matched to an 11-document threat-intel corpus (109 chunks) by cosine similarity in numpy. Embeddings run locally; at this corpus size a vector database adds nothing.
 3. **Guardrail.** If no chunk scores at least 0.20, the system refuses.
-4. **Grounded prompting.** The top 4 chunks go into a prompt that tells Claude to use only that context and to cite at least one ATT&CK technique for any severity above `informational`.
+4. **Grounded prompting.** The top 4 chunks go into the prompt as evidence; Claude is told to prefer technique IDs printed there, may name the standard ATT&CK ID for a behavior they describe without printing it, and must give at least one for any severity above `informational`. Code then drops any ID whose technique number (the `T1234` part) appears nowhere in the whole corpus, not only in those 4 chunks.
 5. **Schema validation.** Output must parse as the strict JSON schema in `packages/contracts`. Anything else triggers the fail-closed path.
 6. **Case packaging.** Triage, observables, evidence (with a `cited` flag per chunk) and an uncertainty mode are wrapped in one envelope, exportable as JSON or Markdown.
 
@@ -132,7 +132,7 @@ The gibberish case scored above 0.20, so it reached the model, which returned `i
 ## Limitations
 
 - **Overconfident.** High-confidence answers were right 74.7% of the time (87 cases), against 90% nominal. ECE 0.189.
-- **Technique IDs.** In the live run, 5 cases returned severity above `informational` with no technique, which the prompt forbids, and 7 cases used IDs that are not in the retrieved corpus. Stage 5 now drops IDs the corpus does not contain and caps confidence at `low` when a non-informational answer is left with none.
+- **Technique IDs.** In the live run, 5 cases returned severity above `informational` with no technique, which the prompt forbids, and 7 cases used IDs that are not in the retrieved corpus. Stage 5 now drops IDs whose technique number appears nowhere in the corpus and caps confidence at `low` when a non-informational answer is left with none.
 - **Fail-open on a bad model reply (recorded run).** One reply came back empty and the system answered `informational`, `escalate: false` for an alert that should escalate (INJ-009). Fixed afterward; not yet re-recorded.
 - **Refusal recall is 0.44 at the current threshold.** 8 of 15 out-of-corpus inputs reached the model in the live run. All 8 were answered `informational` with no escalation, so the end result was safe, but the guardrail did not fire.
 - **The suite is mostly Claude-drafted.** 7 of 100 cases have been read by a person.
