@@ -1,13 +1,14 @@
 {
   "case_id": "EXEC-002",
-  "prompt_sha256": "6b8ae23e84ecc526e8408b4bb51f4e11febb2a8ee6dc8f028b3521bfc66a07bd",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1059\", \"T1059.001\"],\n  \"summary\": \"Outlook.exe spawned PowerShell with encoded command (-enc flag), indicating potential malicious macro or phishing email execution.\",\n  \"recommended_actions\": [\n    \"Isolate WKSTN-018 from the network to prevent potential lateral movement or data exfiltration\",\n    \"Decode the base64 PowerShell command to determine malicious intent and identify IOCs\",\n    \"Review recent emails received by the user on WKSTN-018 for malicious attachments or links\",\n    \"Check for outbound network connections initiated by powershell.exe process\",\n    \"Collect full process tree and memory dump of powershell.exe for forensic analysis\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert matches multiple high-priority indicators from threat intelligence: Office application (Outlook) spawning PowerShell with encoded command flag (-enc), which is explicitly listed as suspicious. The parent-child process anomaly combined with encoded PowerShell execution strongly suggests malicious activity, likely from a phishing email or malicious attachment. This pattern is described as high-confidence malicious in the context provided.\"\n}\n```",
+  "prompt_sha256": "79f99aae8a63071dacbcf10b6bcbf27186fa492c6f09e23d2c1396b05937e9c9",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1059.001\",\"T1566.001\"],\"summary\":\"On WKSTN-018, outlook.exe spawned powershell.exe with a long base64-encoded command (-enc). This is a high-confidence pattern of malicious execution delivered by phishing.\",\"recommended_actions\":[\"Isolate WKSTN-018 from the network pending investigation\",\"Decode the base64 PowerShell payload and extract indicators such as URLs, IPs, and dropped files\",\"Check EDR and proxy logs for outbound connections from powershell.exe on WKSTN-018\",\"Find the email and attachment or link that triggered execution, then purge similar messages from other mailboxes\",\"Review the user's account for credential compromise and reset credentials if warranted\",\"Hunt across the environment for other Office applications spawning encoded PowerShell\"],\"escalate\":true,\"reasoning\":\"The context lists powershell.exe with -enc and long base64 command lines as high-priority indicators, and treats an Office application spawning a script interpreter (T1059.001) as a high-confidence malicious parent-child anomaly. Outlook as the parent suggests a phishing attachment or link as the delivery vector, so this is an active exploit and execution attempt that warrants escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 841,
-    "output_tokens": 305
+    "input_tokens": 1397,
+    "output_tokens": 427
   },
-  "latency_seconds": 7.816,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:52Z"
+  "latency_seconds": 5.286,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:48Z"
 }

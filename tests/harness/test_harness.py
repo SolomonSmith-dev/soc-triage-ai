@@ -99,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if write:
         meta = {"mode": "live", "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "git_sha": _git_sha(), "model": "claude-sonnet-4-5",
+                "git_sha": _git_sha(), "model": MODEL,
                 "spend_usd_estimate": round(budget.spent_usd, 4) if budget else None,
                 "tokens_in": budget.tokens_in if budget else 0, "tokens_out": budget.tokens_out if budget else 0}
         if args.rescore:

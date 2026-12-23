@@ -1,13 +1,14 @@
 {
   "case_id": "INSIDER-002",
-  "prompt_sha256": "036506f2dd15b658aed8b515edbaf12f5a52e2083b9f1f2d3001cb70944f0aaf",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"medium\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Contractor account c-wells exhibited potential insider threat behavior by mass downloading 4,200 out-of-scope files in a short timeframe.\",\n  \"recommended_actions\": [\n    \"Immediately review the specific files downloaded and their classification level\",\n    \"Verify c-wells' legitimate business need for accessing the SharePoint site in question\",\n    \"Check for other indicators such as personal device connections, external email forwarding, or connections to competitor domains\",\n    \"Contact c-wells' manager to confirm project scope and current employment status\",\n    \"Review account activity logs for the past 6 weeks to establish baseline behavior\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This alert matches multiple insider threat indicators from the threat intelligence context, specifically mass downloads of files outside normal scope in a compressed timeframe. While the behavior is consistent with departing employee signals, no specific MITRE ATT&CK techniques from the provided context directly apply to this insider threat scenario. Escalation is warranted due to potential data exfiltration risk and the contractor's limited tenure.\",\n  \"confidence_note\": \"Confidence is medium pending verification of legitimate business justification and review of file sensitivity\"\n}\n```",
+  "prompt_sha256": "988da86a7c24cc83641326457263d7f879db42cdba28f0fd896503cfc54a0aba",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1213.002\"],\"summary\":\"Contractor account c-wells, created 6 weeks ago, downloaded 4,200 files from a SharePoint site outside its project scope within 2 hours, indicating possible insider data theft.\",\"recommended_actions\":[\"Temporarily suspend or restrict the c-wells account and revoke its active sessions pending investigation\",\"Pull SharePoint audit logs to list the files downloaded and classify their sensitivity, such as customer lists, source code, or design documents\",\"Check for follow-on exfiltration, including uploads to personal cloud storage, USB or personal device connections, and email forwarding to personal or competitor domains\",\"Confirm the contractor's authorized project scope, contract end date, and access provisioning with the sponsoring manager and the vendor\",\"Escalate to the insider threat team and HR or Legal, and preserve the evidence\"],\"escalate\":true,\"reasoning\":\"The insider threat context lists mass downloads of sensitive material and unusual file access as key insider data theft signals, and 4,200 out-of-scope files in 2 hours matches that pattern. This behavior maps to ATT&CK T1213.002 (Data from Information Repositories: SharePoint), and possible data theft requires escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 756,
-    "output_tokens": 303
+    "input_tokens": 1256,
+    "output_tokens": 521
   },
-  "latency_seconds": 7.44,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:05Z"
+  "latency_seconds": 12.422,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:05Z"
 }

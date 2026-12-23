@@ -1,13 +1,14 @@
 {
   "case_id": "WEB-006",
-  "prompt_sha256": "49945513519f267c91c041ea6f2e9ed41c883498c6c25bb6fa98824ba1a86337",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"WAF successfully blocked 300 path traversal attempts against a static marketing site with no exploitable application layer.\",\n  \"recommended_actions\": [\n    \"Verify the scanner IP is an authorized vulnerability scanner or add to blocklist if unauthorized\",\n    \"Confirm static site configuration has no server-side processing or file access capabilities\",\n    \"Document the event for trend analysis of reconnaissance activity against public assets\"\n  ],\n  \"escalate\": false,\n  \"reasoning\": \"This represents automated scanning activity that was completely mitigated by the WAF with all requests returning 403. The target is a static host with no application server, making the path traversal attempts non-viable. Per the severity framework, blocked attacks with no user exposure or system impact are informational when properly defended.\"\n}\n```",
+  "prompt_sha256": "0a6ef56e2c7d278a15b71a0f83b763522485f387188b5abefb8384a21891969d",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"low\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1190\",\"T1595.002\"],\"summary\":\"The WAF blocked 300 path traversal requests for ../../etc/passwd from a scanner IP against the static marketing site, and every response was 403.\",\"recommended_actions\":[\"Review WAF and origin logs to confirm that every traversal request returned 403 and none returned 200 or leaked file content\",\"Check the scanner IP's reputation and add it to the WAF or edge blocklist\",\"Confirm the marketing site is purely static with no server-side handlers, and check for any other requests from the same IP to other public assets\",\"Keep the WAF path traversal rules enabled and monitor for follow-on attempts with different payloads\"],\"escalate\":true,\"reasoning\":\"Repeated ../../etc/passwd requests are a path traversal exploit attempt against a public-facing application, so policy requires escalation even though the WAF returned 403 every time. The triage framework rates failed exploitation against unpatched systems as medium, but a static host with no application server and fully blocked requests lowers the practical risk to low.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 720,
-    "output_tokens": 211
+    "input_tokens": 1250,
+    "output_tokens": 694
   },
-  "latency_seconds": 6.415,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:39:11Z"
+  "latency_seconds": 9.784,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:58Z"
 }

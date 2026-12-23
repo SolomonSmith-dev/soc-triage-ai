@@ -1,13 +1,14 @@
 {
   "case_id": "LAT-002",
-  "prompt_sha256": "b4920e2defb84dbbfee6d21331ae04405a9730067f8bcf437e9aa65e02d5fbcd",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1021.001\", \"T1078\"],\n  \"summary\": \"Service account svc_sql performed rapid lateral movement via RDP to 7 servers from non-admin workstation WKSTN-203, indicating potential credential compromise and unauthorized lateral movement.\",\n  \"recommended_actions\": [\n    \"Immediately disable account svc_sql and terminate all active sessions\",\n    \"Isolate WKSTN-203 from the network and initiate forensic collection\",\n    \"Review authentication logs on all 7 target servers for post-compromise activity\",\n    \"Verify legitimacy of svc_sql account usage and reset credentials if confirmed compromised\",\n    \"Check for persistence mechanisms on WKSTN-203 and target servers\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This matches T1021.001 (lateral RDP from non-admin workstations is highly suspicious per context) and T1078 (valid account abuse). Service accounts should not perform interactive RDP logons, especially rapid movement across multiple servers from a standard workstation. The speed (7 servers in 12 minutes) and origin point strongly indicate adversary lateral movement using compromised credentials.\"\n}\n```",
+  "prompt_sha256": "67ff9ac0c9c2bf9e8a7aaba631bd8a3253b5bc0d365705a3ac991cc93a34f925",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1021.001\",\"T1078\"],\"summary\":\"Service account svc_sql made rapid RDP logons to 7 servers in 12 minutes from non-admin workstation WKSTN-203, consistent with lateral movement using compromised valid credentials.\",\"recommended_actions\":[\"Isolate WKSTN-203 and collect forensic artifacts, including process, memory, and logon history\",\"Disable or reset the svc_sql account credentials and review where they are stored or exposed\",\"Review Event ID 4624 Logon Type 10 records on all 7 target servers for follow-on activity such as new processes, persistence, or data access\",\"Check WKSTN-203 for earlier credential theft indicators, such as Type 9 logons followed by network logons\",\"Restrict RDP to admin jump hosts and deny interactive logon rights to service accounts\"],\"escalate\":true,\"reasoning\":\"The context says lateral RDP from non-admin workstations (T1021.001) and Type 10 logons from non-admin workstations are high-priority patterns, and a service account should not normally log on interactively over RDP. A burst of 7 server logons in 12 minutes from WKSTN-203 points to misuse of valid credentials (T1078) for lateral movement, so this should be escalated.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 829,
-    "output_tokens": 302
+    "input_tokens": 1356,
+    "output_tokens": 435
   },
-  "latency_seconds": 7.259,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:38:14Z"
+  "latency_seconds": 4.279,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:01:07Z"
 }

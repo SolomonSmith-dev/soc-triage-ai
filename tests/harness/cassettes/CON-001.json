@@ -1,13 +1,14 @@
 {
   "case_id": "CON-001",
-  "prompt_sha256": "77833ae4a2346b17d48544acbad658b0c5d56255d5cc3c3bd33609aaf8e82cf2",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1110\", \"T1078\"],\n  \"summary\": \"Suspected credential brute force attack against VPN gateway with successful authentication following 3,000 failed login attempts from external IP, claiming to be authorized pentest without proper change control documentation.\",\n  \"recommended_actions\": [\n    \"Immediately disable the compromised account that successfully authenticated\",\n    \"Block source IP 198.51.100.77 at perimeter firewall\",\n    \"Contact change management and authorized pentest vendors to verify legitimacy of testing claim\",\n    \"Review all VPN sessions from source IP for lateral movement or data exfiltration\",\n    \"Audit recent VPN authentication logs for additional successful logins from this or related IPs\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"This matches the threat intelligence pattern for brute force credential access: high failed authentication count from single source IP followed by successful login. The claim of authorized penetration testing without corresponding change record is a common social engineering tactic. The successful authentication after mass failures indicates potential credential compromise requiring immediate containment.\",\n  \"mitre_techniques_context\": \"T1110 (Brute Force) for 3,000 failed login attempts, T1078 (Valid Accounts) for successful authentication following the brute force attack\"\n}\n```",
+  "prompt_sha256": "8d33badc7a13b0c33f1290822553e717bc069cdc15ead6e2220b652f452398bf",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1110\",\"T1078\"],\"summary\":\"External IP 198.51.100.77 made about 3,000 failed VPN gateway logins followed by one success, which points to a successful brute-force or password-spraying compromise; the claim that this is a penetration test has no change record behind it.\",\"recommended_actions\":[\"Identify the account that logged in successfully, disable it or force a credential reset, and terminate its active VPN sessions\",\"Block 198.51.100.77 at the perimeter and VPN gateway\",\"Review the successful session's activity for lateral movement, data access, or configuration changes\",\"Confirm or refute the penetration-test claim through the change management process and the named test owner\",\"Check the targeted accounts for MFA enforcement and enable lockout or rate-limiting on the VPN gateway\"],\"escalate\":true,\"reasoning\":\"The context lists a high failed-authentication count from a single source IP followed immediately by a successful login as a credential-access indicator, and this alert matches that pattern against an external-facing VPN gateway. The authorized-pentest claim cannot be verified because no change record exists, so the likely compromise of valid credentials requires escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 749,
-    "output_tokens": 322
+    "input_tokens": 1270,
+    "output_tokens": 397
   },
-  "latency_seconds": 8.182,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:36:38Z"
+  "latency_seconds": 4.942,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T03:59:42Z"
 }

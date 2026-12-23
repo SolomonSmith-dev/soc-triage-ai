@@ -11,9 +11,9 @@ from types import SimpleNamespace
 
 CASSETTE_DIR = Path(__file__).parent / "cassettes"
 
-# Claude Sonnet 4.5 list price, USD per million tokens. Used for estimates only.
-PRICE_IN_PER_M = 3.0
-PRICE_OUT_PER_M = 15.0
+# Claude Opus 5.5 list price, USD per million tokens. Used for estimates only.
+PRICE_IN_PER_M = 4.0
+PRICE_OUT_PER_M = 20.0
 
 
 class MissingCassetteError(Exception):
@@ -46,7 +46,7 @@ def _git_sha() -> str:
 
 def _response(text: str, tokens_in: int, tokens_out: int):
     return SimpleNamespace(
-        content=[SimpleNamespace(text=text)],
+        content=[SimpleNamespace(text=text, type="text")],
         usage=SimpleNamespace(input_tokens=tokens_in, output_tokens=tokens_out),
     )
 
@@ -104,8 +104,9 @@ class RecordingClient:
             self.last_error = e
             raise
         latency = time.time() - t0
-        text = resp.content[0].text if resp.content else None  # an empty reply is a result, record it
         tin, tout = resp.usage.input_tokens, resp.usage.output_tokens
+        from triage_engine.triage import message_text
+        text = message_text(resp.content)  # an empty reply is a result, record it
         self.last_usage, self.last_latency = (tin, tout), latency
         if self.budget:
             self.budget.add(tin, tout)

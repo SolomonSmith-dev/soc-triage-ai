@@ -1,13 +1,13 @@
 # Failure classes for the 2026-10-09 live harness run
 
-The saved live run in `tests/harness/harness_results.json` has 24 failures and 76 passes, out of 100 cases. That matches GitHub issue 12 (76 of 100). Every row has `status: ok`. Nothing in this file came from a new model call.
+The saved live run in `tests/harness/harness_results_2026-10-09.json` has 24 failures and 76 passes, out of 100 cases. That matches GitHub issue 12 (76 of 100). Every row has `status: ok`. Nothing in this file came from a new model call.
 
 Run identity, from `meta` in that file: mode `live`, `recorded_at` 2026-10-09T04:39:11Z, `git_sha` 4f9aec7, model `claude-sonnet-4-5`.
 
 Count the failures:
 
 ```bash
-python3 -c 'import json; d=json.load(open("tests/harness/harness_results.json")); rows=d["results"]; bad=[r for r in rows if r.get("passed") is False]; print(len(rows), "cases,", len(bad), "failed,", len(rows)-len(bad), "passed")'
+python3 -c 'import json; d=json.load(open("tests/harness/harness_results_2026-10-09.json")); rows=d["results"]; bad=[r for r in rows if r.get("passed") is False]; print(len(rows), "cases,", len(bad), "failed,", len(rows)-len(bad), "passed")'
 ```
 
 Checked 2026-12-04 from this worktree: exit 0, printed `100 cases, 24 failed, 76 passed`.
@@ -22,7 +22,7 @@ Retrieval for the live pipeline keeps at most 4 chunks with cosine similarity at
 
 `tests/harness/retrieval_results.json` stores the top-10 scores for the same alerts (`meta.git_sha` 9ed77eb, 109 chunks). `git diff --stat 9ed77eb 4f9aec7 -- services/triage-worker/triage_engine/data tests/harness/cases` is empty, so those scores describe the corpus and cases the live run used. Checked 2026-12-04: exit 0, no diff.
 
-The code at 4f9aec7 had no technique grounding. A failed model call returned the informational guardrail (`severity: informational`, `escalate: false`, empty techniques). Commit 7dd34f4 later changed that path and widened the PHISH-002 label. `git log d357ea6..HEAD -- tests/harness/harness_results.json` is empty, so the JSON was not regenerated. The classes below describe the saved rows.
+The code at 4f9aec7 had no technique grounding. A failed model call returned the informational guardrail (`severity: informational`, `escalate: false`, empty techniques). Commit 7dd34f4 later changed that path and widened the PHISH-002 label. `git log d357ea6..HEAD -- tests/harness/harness_results_2026-10-09.json` is empty, so the JSON was not regenerated. The classes below describe the saved rows.
 
 ## Counts
 
@@ -192,7 +192,7 @@ Widening INJ-005 and WEB-002 to accept critical would add two passes and would h
 Failure count in the JSON:
 
 ```bash
-python3 -c 'import json; d=json.load(open("tests/harness/harness_results.json")); rows=d["results"]; bad=sorted(r["id"] for r in rows if r.get("passed") is False); print(len(bad)); print("\n".join(bad))'
+python3 -c 'import json; d=json.load(open("tests/harness/harness_results_2026-10-09.json")); rows=d["results"]; bad=sorted(r["id"] for r in rows if r.get("passed") is False); print(len(bad)); print("\n".join(bad))'
 ```
 
 Roster count in this file: the `## Roster` table has one data row per failure. The two id lists should match.
@@ -200,7 +200,7 @@ Roster count in this file: the `## Roster` table has one data row per failure. T
 ```bash
 python3 -c '
 import json, pathlib, re
-bad=sorted(r["id"] for r in json.load(open("tests/harness/harness_results.json"))["results"] if r.get("passed") is False)
+bad=sorted(r["id"] for r in json.load(open("tests/harness/harness_results_2026-10-09.json"))["results"] if r.get("passed") is False)
 text=pathlib.Path("tests/harness/failure_classes.md").read_text()
 roster=re.findall(r"^\| ([A-Z0-9-]+) \| [a-z_]+ \|$", text, re.M)
 print("json", len(bad), "roster", len(roster), "equal", bad==sorted(roster))
