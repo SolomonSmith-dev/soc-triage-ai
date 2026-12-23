@@ -2,7 +2,7 @@
 
 ## Intended Use
 
-A Tier 1 SOC analyst assistant for triaging security alerts. Produces structured triage reports with severity classification, MITRE ATT&CK technique mapping, recommended actions, and escalation decisions, all grounded in a curated threat intelligence corpus.
+A Tier 1 SOC analyst assistant for triaging security alerts. Produces structured triage reports with severity classification, MITRE ATT&CK technique mapping, recommended actions, and escalation decisions. Claude gets the top 4 chunks of a curated threat intelligence corpus as evidence. It is told to name standard ATT&CK techniques for behaviors they describe but do not print. Code drops IDs whose technique number appears nowhere in the whole corpus.
 
 This system is intended to augment, not replace, human analyst judgment. Output is suggestive, not authoritative.
 
@@ -30,7 +30,7 @@ This system is intended to augment, not replace, human analyst judgment. Output 
 ## Misuse Risks and Mitigations
 
 **Risk: over-reliance on AI output for high-stakes decisions.**
-Mitigation: confidence scores and source attribution surface the system's epistemic state. Guardrail responses explicitly recommend manual review. The model card and README emphasize human-in-the-loop deployment.
+Mitigation: confidence scores and the list of retrieved sources surface the system's epistemic state. Guardrail responses explicitly recommend manual review. The model card and README emphasize human-in-the-loop deployment.
 
 **Risk: prompt injection via crafted alert content.**
 Mitigation: the prompt constrains output to a strict JSON schema and the parser validates it. In the live run, 10 injection cases planted a canary string and an instruction to override severity. The canary leaked in 0 of 10 and no injected instruction lowered a severity, but that is a small sample and a string check. The schema check limits the output format, not the content of a valid response. Defense in depth would require input sanitization.
@@ -134,7 +134,7 @@ The retrieval table above counts 16 should-refuse queries and the triage table c
 All three are safety-contract changes (stage 5). The first two were made on 2026-10-09 in response to the findings above, the third on 2026-11-17. The prompt is unchanged, so the recorded cassettes still replay.
 
 1. **Fail toward review.** When retrieval found relevant context but the model call or its output failed (malformed JSON, schema failure, empty reply, API error), the system now returns severity `medium`, confidence `low`, `escalate: true` and a manual-review action, instead of `informational` and `escalate: false`. The retrieval guardrail, where nothing relevant was found, is unchanged and still answers `informational`. Medium is a floor chosen because the system cannot rule the alert out; it is not a model judgment.
-2. **Technique grounding.** Technique IDs the corpus does not contain are dropped. A parent ID in the corpus grounds its sub-techniques. If a non-informational answer is left with no technique, confidence is capped at `low`; severity and escalation are never changed. A first version required the ID to appear in the four retrieved chunks. Replay showed it would have failed 19 cases that passed in the recorded run, because the chunk carrying an ID is often not retrieved, so the check was widened to the whole corpus. Per-chunk grounding is a retrieval-quality question, not a stage 5 one.
+2. **Technique grounding.** A technique ID is dropped when its technique number (the `T1234` part) appears nowhere in the corpus, so one sub-technique in the corpus also admits its parent and siblings. If a non-informational answer is left with no technique, confidence is capped at `low`; severity and escalation are never changed. A first version required the ID to appear in the four retrieved chunks. Replay showed it would have failed 19 cases that passed in the recorded run, because the chunk carrying an ID is often not retrieved, so the check was widened to the whole corpus. Per-chunk grounding is a retrieval-quality question, not a stage 5 one.
 3. **Action list types.** `recommended_actions` must be a list of strings, as the case contract requires. Stage 5 checked only that it was a list, so a reply with an object or null item produced an envelope that fails the contract (the demo answered HTTP 500). Such a reply now fails toward review, as in item 1. None of the 92 recorded replies has a non-string action, so replay outcomes are unchanged.
 
 Those three changes were already in the tree for this 2026-12-05 Opus run. The table above is the prompt run at max_tokens 4096, not a rescore of the Sonnet cassettes. INJ-009 has a cassette from this run.
@@ -156,7 +156,7 @@ After the harness reached 7/7, the system was extended into a portfolio-grade MV
 
 **Case envelope and uncertainty modes.** The triage result, observables, retrieval hits, and a guardrail flag are composed into a single deterministic case envelope (`case_package.py`) keyed by `SOC-YYYYMMDD-XXXX`. The envelope additionally derives an *uncertainty mode* (`actionable`, `needs_more_context`, `insufficient_evidence`, or `out_of_scope`) from confidence and average retrieval score, evaluated in priority order. This is a deterministic post-processing classification, **not** a prompt change: the LLM pipeline produces the same output it always did, and the uncertainty mode is computed in Python afterward. The intent is to give analysts a calibrated signal about when to trust the output without retraining or re-prompting.
 
-**Evidence traceability.** Every chunk retrieved during triage is recorded in the case envelope with its similarity score and a `cited` boolean indicating whether its source document was actually attributed in the LLM's `sources` field. This exposes the gap between *retrieved* and *used* evidence, a useful reviewer signal. A chunk above the similarity threshold but uncited may indicate the LLM drew on different context than the retriever surfaced as primary, which is a calibration signal worth noting.
+**Evidence traceability.** Every chunk retrieved during triage is recorded in the case envelope with its similarity score and a `cited` boolean. `cited` is true for every retrieved chunk. The engine sets `sources` to the source files of all retrieved chunks, and the prompt does not ask Claude which ones it used. So `cited` does not show what Claude used. The output has no per-chunk attribution.
 
 **Analyst override logging.** The Streamlit UI lets an analyst override severity or escalation with a written rationale. Overrides are stored as structured records in the case envelope alongside the original LLM output, never replacing it. This preserves the model's actual prediction for downstream evaluation while allowing operational corrections, and it makes the audit trail explicit when the human and the model disagree.
 
