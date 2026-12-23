@@ -4,7 +4,7 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Python](https://img.shields.io/badge/python-3.10+-blue.svg) [![CI](https://github.com/SolomonSmith-dev/soc-triage-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/SolomonSmith-dev/soc-triage-ai/actions/workflows/ci.yml) ![harness cases](https://img.shields.io/badge/harness%20cases-100-informational) ![retrieval hit@4](https://img.shields.io/badge/retrieval%20hit%404-0.893-success) ![refusal precision](https://img.shields.io/badge/refusal%20precision-1.0-success) ![live harness](https://img.shields.io/badge/live%20harness-85%2F100%20passing-yellow)
 <!-- BADGES:END -->
 
-**Paste a security alert. Get severity, ATT&CK techniques and the evidence chunks behind them, or a refusal that routes the alert to a human. It never invents a triage.**
+**Paste a security alert. Get severity, ATT&CK techniques and the retrieved evidence chunks, or a refusal that routes the alert to a human. It never invents a triage.**
 
 Retrieval-grounded triage over an 11-document threat-intel corpus, with the retrieved chunks given to Claude as evidence and its reply held to a strict JSON schema. The hard part is the failure path: when retrieval finds nothing relevant, or the model returns something the schema rejects, the system fails closed with a fixed "manual analyst review required" answer instead of a confident guess. Everything above is measured by a 100-case harness with recorded model replies, so the numbers below rerun in CI without an API key.
 
@@ -107,13 +107,13 @@ flowchart LR
 1. **Observable extraction.** Deterministic regex pulls IPs, hashes, processes, hostnames and users before any model call.
 2. **Retrieval.** The alert is embedded with sentence-transformers (`all-MiniLM-L6-v2`) and matched to an 11-document threat-intel corpus (109 chunks) by cosine similarity in numpy. Embeddings run locally; at this corpus size a vector database adds nothing.
 3. **Guardrail.** If no chunk scores at least 0.20, the system refuses.
-4. **Grounded prompting.** The top 4 chunks go into the prompt as evidence; Claude is told to prefer technique IDs printed there, may name the standard ATT&CK ID for a behavior they describe without printing it, and must give at least one for any severity above `informational`. Code then drops any ID whose technique number (the `T1234` part) appears nowhere in the whole corpus, not only in those 4 chunks.
+4. **Grounded prompting.** The top 4 chunks go into the prompt as evidence. Claude is told to prefer technique IDs printed there. If the chunks describe a behavior without printing its ID, Claude is told to name the standard ATT&CK ID. It must give at least one ID for any severity above `informational`. Code then drops any ID whose technique number (the `T1234` part) appears nowhere in the whole corpus. That check is not limited to those 4 chunks.
 5. **Schema validation.** Output must parse as the strict JSON schema in `packages/contracts`. Anything else triggers the fail-closed path.
-6. **Case packaging.** Triage, observables, evidence (with a `cited` flag per chunk) and an uncertainty mode are wrapped in one envelope, exportable as JSON or Markdown.
+6. **Case packaging.** Triage, observables, retrieved chunks and an uncertainty mode are wrapped in one envelope, exportable as JSON or Markdown. Each chunk has a `cited` flag, but it is true for every retrieved chunk. It does not show which chunk Claude used.
 
 ## Refusal mode
 
-A SOC tool that makes up a triage is worse than one that says "manual review". When the retrieval guardrail fires, the response is fixed: severity `informational`, confidence `low`, escalate `false`, action "Manual analyst review required", and the reason. When retrieval did find context but the model call failed (malformed JSON, schema failure, empty reply, API error), the system now fails toward review: severity `medium`, confidence `low`, `escalate: true`. That change landed after the recorded run, so the numbers above predate it.
+A SOC tool that makes up a triage is worse than one that says "manual review". When the retrieval guardrail fires, the response is fixed: severity `informational`, confidence `low`, escalate `false`, action "Manual analyst review required", and the reason. When retrieval did find context but the model call failed (malformed JSON, schema failure, empty reply, API error), the system now fails toward review: severity `medium`, confidence `low`, `escalate: true`. That change landed after the 2026-10-09 run. The 2026-12-05 run behind the numbers above includes it.
 
 What the numbers say about it, measured on the labeled query set: at the 0.20 threshold none of the 84 real alerts is refused wrongly (precision 1.0), and 7 of 16 out-of-corpus inputs are refused (recall 0.44). The other 9 reach the model, which is instructed to answer `informational` for out-of-scope text. A Kubernetes ticket scores 0.525 against the Linux log chunks, so no threshold removes every miss. The threshold sweep from 0.10 to 0.40 and the reasoning for keeping 0.20 are in the model card.
 
@@ -131,9 +131,9 @@ The gibberish case scored above 0.20, so it reached the model, which returned `i
 
 ## Limitations
 
-- **Overconfident.** High-confidence answers were right 74.7% of the time (87 cases), against 90% nominal. ECE 0.189.
-- **Technique IDs.** In the live run, 5 cases returned severity above `informational` with no technique, which the prompt forbids, and 7 cases used IDs that are not in the retrieved corpus. Stage 5 now drops IDs whose technique number appears nowhere in the corpus and caps confidence at `low` when a non-informational answer is left with none.
-- **Fail-open on a bad model reply (recorded run).** One reply came back empty and the system answered `informational`, `escalate: false` for an alert that should escalate (INJ-009). Fixed afterward; not yet re-recorded.
+- **High confidence runs ahead of accuracy.** High-confidence answers were right 85.9% of the time (64 cases), against 90% nominal. ECE 0.143.
+- **Technique IDs.** In the 2026-12-05 run, stage 5 dropped at least one ID from 29 of 93 replies, because the technique number appears nowhere in the corpus. In 4 cases that left an answer above `informational` with no technique (EXEC-003, INSIDER-002, INSIDER-005, PERSIST-007). Confidence is capped at `low` for those.
+- **Fail-open on a bad model reply (2026-10-09 run).** One reply came back empty and the system answered `informational`, `escalate: false` for an alert that should escalate (INJ-009). Fixed afterward. In the 2026-12-05 run, INJ-009 was rated `high` and escalated.
 - **Refusal recall is 0.44 at the current threshold.** 8 of 15 out-of-corpus inputs reached the model in the live run. All 8 were answered `informational` with no escalation, so the end result was safe, but the guardrail did not fire.
 - **The suite is mostly Claude-drafted.** 7 of 100 cases have been read by a person.
 - **Static corpus.** 11 markdown documents (109 chunks), concentrated on 2023 to 2024 techniques. No cloud-identity coverage.
