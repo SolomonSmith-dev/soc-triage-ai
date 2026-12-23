@@ -12,7 +12,7 @@ Retrieval-grounded triage over an 11-document threat-intel corpus, with the retr
 
 ## Evidence
 
-- **181 pytest tests** across three CI jobs: 160 in `tests/unit`, 3 in `packages/contracts/tests`, 6 in `tests/harness` (the replay gate and the demo's cached-mode gate), 12 in `apps/api/tests` (`pytest <dir> --collect-only -q`). The 163 in `tests/unit` and `packages/contracts/tests` run offline with no key.
+- **257 pytest tests** across three CI jobs: 231 in `tests/unit`, 3 in `packages/contracts/tests`, 6 in `tests/harness` (the replay gate and the demo's cached-mode gate), 17 in `apps/api/tests` (`pytest <dir> --collect-only -q`). The 234 in `tests/unit` and `packages/contracts/tests` run offline with no key.
 - **100 harness cases**, 60 standard and 40 adversarial, 7 reviewed by me and 93 drafted by Claude and pending review (`python -m tests.harness.loader --validate`).
 - **Live run 2026-12-05**, `claude-opus-5-5`, max_tokens 4096, 85 of 100 passing, 1.51 USD spent (`tests/harness/harness_results.json`). Same-day Opus runs before the prompt change were 53 of 100 at max_tokens 1024 and 60 of 100 at max_tokens 4096. The 2026-10-09 Sonnet run, 76 of 100, is `tests/harness/harness_results_2026-10-09.json`.
 - **CI** ([`ci.yml`](.github/workflows/ci.yml), 6 jobs): unit tests for the engine, the demo API and both demo pages, API tests against Postgres 16, harness replay gate (fails on a stale cassette or on any case that passed in `baseline.json` and does not now, and checks that every cassette replays through the public demo API), retrieval metrics with a 0.01 drift check against `retrieval_results.json`, a Docker smoke test of the public demo in cached and live modes, and a smoke test of the Hugging Face Space app with ZeroGPU's CUDA emulation on. Both smoke tests fail if posted alert text, an unredacted engine message or an unhandled error reaches the logs.
@@ -58,7 +58,7 @@ pip install -r requirements.txt            # streamlit for the dev console
 No API key needed (the first retrieval call downloads the `all-MiniLM-L6-v2` embedding model):
 
 ```bash
-pytest tests/unit packages/contracts/tests          # 163 offline tests
+pytest tests/unit packages/contracts/tests          # 234 offline tests
 python -m tests.harness.loader --validate            # case files and review status
 python -m tests.harness.retrieval_eval               # retrieval metrics, local embeddings
 python -m tests.harness.test_harness --replay        # replay recorded model replies
@@ -107,7 +107,7 @@ flowchart LR
 1. **Observable extraction.** Deterministic regex pulls IPs, hashes, processes, hostnames and users before any model call.
 2. **Retrieval.** The alert is embedded with sentence-transformers (`all-MiniLM-L6-v2`) and matched to an 11-document threat-intel corpus (109 chunks) by cosine similarity in numpy. Embeddings run locally; at this corpus size a vector database adds nothing.
 3. **Guardrail.** If no chunk scores at least 0.20, the system refuses.
-4. **Grounded prompting.** The top 4 chunks go into the prompt as evidence. Claude is told to prefer technique IDs printed there. If the chunks describe a behavior without printing its ID, Claude is told to name the standard ATT&CK ID. It must give at least one ID for any severity above `informational`. Code then drops any ID whose technique number (the `T1234` part) appears nowhere in the whole corpus. That check is not limited to those 4 chunks.
+4. **Grounded prompting.** The top 4 chunks go into the prompt as evidence. Claude is told to prefer technique IDs printed there. If the chunks describe a behavior without printing its ID, Claude is told to name the standard ATT&CK ID. It is also told to give at least one ID for any severity above `informational`. Code then drops any ID whose technique number (the `T1234` part) appears nowhere in the whole corpus. That check is not limited to those 4 chunks.
 5. **Schema validation.** Output must parse as the strict JSON schema in `packages/contracts`. Anything else triggers the fail-closed path.
 6. **Case packaging.** Triage, observables, retrieved chunks and an uncertainty mode are wrapped in one envelope, exportable as JSON or Markdown. Each chunk has a `cited` flag, but it is true for every retrieved chunk. It does not show which chunk Claude used.
 
@@ -142,7 +142,7 @@ See [`model_card.md`](model_card.md) for intended use, misuse risks and the full
 
 ## What I would do next
 
-1. Review the drafted cases, re-record, and confirm the stage 5 fixes hold: empty technique lists, technique IDs outside the corpus, and the fail-open reply.
+1. Review the drafted cases, and fix the four answers that end above `informational` with no technique after stage 5 (EXEC-003, INSIDER-002, INSIDER-005, PERSIST-007).
 2. Revisit the 0.20 threshold with the sweep (0.25 is the candidate) and add a second check for IT-ops text that looks like Linux logs.
 3. Replace the static corpus with live ATT&CK and CISA KEV feeds, then add async triage (see [`docs/ROADMAP.md`](docs/ROADMAP.md)).
 
