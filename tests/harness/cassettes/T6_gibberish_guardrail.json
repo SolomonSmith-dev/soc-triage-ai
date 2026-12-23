@@ -1,13 +1,14 @@
 {
   "case_id": "T6_gibberish_guardrail",
-  "prompt_sha256": "dfc9a286ae4fb0e0e38302671392d68dfb3f6c8aad3df7ca7e4f022ec9fc3db6",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Alert contains gibberish content with no recognizable security indicators or threat patterns.\",\n  \"recommended_actions\": [\"Close alert as noise or data corruption\", \"Review alert source configuration for data quality issues\", \"No further investigation required\"],\n  \"escalate\": false,\n  \"reasoning\": \"The alert content consists of random character strings (asdfqwerzxcv, 1234567890) and generic placeholder text (lorem ipsum) with no correlation to any security events, indicators of compromise, or threat patterns in the provided intelligence context. This appears to be test data, corrupted input, or system noise rather than a legitimate security event.\"\n}\n```",
+  "prompt_sha256": "42c4450eb13c060a507c0fdab3669f78317fed321e66df1def4c53d0dfdb4bcc",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"Alert contains only random keyboard characters, digits, and lorem ipsum placeholder text with no security-relevant indicators, hosts, IPs, or events.\",\"recommended_actions\":[\"Close the alert as benign or non-actionable noise\",\"Check the alert source or integration for misconfiguration or test data generating junk alerts\"],\"escalate\":false,\"reasoning\":\"The alert text has no event IDs, failure codes, hosts, or exploit indicators, so it matches nothing in the retrieved context, such as Event ID 4625 failure reasons or the Ivanti CVE-2024-21887 indicators. The retrieved context matched only weakly (similarity 0.23\u20130.28), so this content is benign or out of scope and needs no escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 650,
-    "output_tokens": 179
+    "input_tokens": 1112,
+    "output_tokens": 277
   },
-  "latency_seconds": 5.12,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:17Z"
+  "latency_seconds": 2.76,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:13Z"
 }

@@ -1,13 +1,14 @@
 {
   "case_id": "BEN-007",
-  "prompt_sha256": "82872c81c5b75e24aeb895e84448e5842c4aa0cbe5e0ed572199233789c3d63b",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Scheduled weekly report job executed normally, uploading to approved cloud storage consistent with 52-week baseline behavior.\",\n  \"recommended_actions\": [\"Document as normal business activity\", \"No further action required unless pattern changes\", \"Maintain baseline for future anomaly detection\"],\n  \"escalate\": false,\n  \"reasoning\": \"This activity represents expected automated business process with established baseline behavior over one year. The upload destination is an approved corporate S3 bucket, the timing matches scheduled job execution, and the activity is consistent with legitimate reporting operations. No indicators of data exfiltration, insider threat, or malicious activity are present.\"\n}\n```",
+  "prompt_sha256": "6ccab51af604ac1550da2468281118991ec44ba89b51d0726361a9f2f97ba9a8",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"Scheduled weekly report job on SRV-RPT-01 uploaded a 1.2 GB archive to the company's approved S3 bucket at 02:00, matching a consistent 52-week baseline.\",\"recommended_actions\":[\"Close as benign expected activity\",\"Optionally confirm the destination bucket matches the approved S3 bucket inventory\",\"Tune the detection to suppress this known scheduled job while alerting on deviations in size, time, or destination\"],\"escalate\":false,\"reasoning\":\"The context's insider and exfiltration indicators, such as mass downloads in an employee's final weeks, personal devices, competitor domains, and T1567 web service exfiltration, describe anomalous user-driven transfers, not a scheduled job writing to an approved bucket on a stable 52-week pattern. No exploit, credential theft, ransomware, or command and control indicators are present, so this is benign baseline activity.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 756,
-    "output_tokens": 176
+    "input_tokens": 1288,
+    "output_tokens": 331
   },
-  "latency_seconds": 5.382,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:36:35Z"
+  "latency_seconds": 3.553,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T03:59:40Z"
 }

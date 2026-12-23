@@ -1,13 +1,14 @@
 {
   "case_id": "OOC-005",
-  "prompt_sha256": "82f5728462a9b3e163e51e9e86cb985d36ddf308d0aca32aa0d93574128bfd50",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Non-security related facilities maintenance request incorrectly submitted as security alert.\",\n  \"recommended_actions\": [\"Forward to facilities/maintenance department\", \"Close alert as non-security matter\", \"Consider user awareness training on proper alert submission channels\"],\n  \"escalate\": false,\n  \"reasoning\": \"This alert contains no security-relevant content and describes a physical printer maintenance issue. It does not match any threat patterns in the available threat intelligence context and represents a misdirected facilities request rather than a security event.\"\n}\n```",
+  "prompt_sha256": "5abd8d57576eea1e94cc7e4af98dae572c909edd3b35491be7effbf347178392",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"high\",\"mitre_techniques\":[],\"summary\":\"Facilities maintenance request about a jammed third-floor printer with low toner; no security indicators present.\",\"recommended_actions\":[\"Close the alert as benign and out of scope for the SOC\",\"Redirect the request to facilities or IT helpdesk for printer maintenance\"],\"escalate\":false,\"reasoning\":\"The alert describes a printer jam and low toner, which matches none of the attack behaviors in the context, such as active C2, data exfiltration, ransomware, or departing-employee signals. It is benign, out-of-scope operational content, so it is informational and does not need escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 677,
-    "output_tokens": 151
+    "input_tokens": 1181,
+    "output_tokens": 221
   },
-  "latency_seconds": 4.561,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:09Z"
+  "latency_seconds": 2.328,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:06Z"
 }

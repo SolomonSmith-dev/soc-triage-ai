@@ -1,13 +1,14 @@
 {
   "case_id": "EXEC-003",
-  "prompt_sha256": "67a57ce04538fa9f7ebd0e0265a52218bd97ebf7d31c410739eeb5698dcb7160",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"high\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1218.005\"],\n  \"summary\": \"mshta.exe executed with remote URL argument from user context, indicating potential malicious HTML Application execution, a known living-off-the-land binary abuse technique.\",\n  \"recommended_actions\": [\n    \"Isolate the affected workstation to prevent potential lateral movement or C2 communication\",\n    \"Block network communication to 203.0.113.21 at the firewall and investigate any established connections to this IP\",\n    \"Examine process tree and child processes spawned by mshta.exe, correlate with network events to identify C2 or data exfiltration\",\n    \"Review user activity and email logs to determine initial access vector (likely phishing or malicious link)\",\n    \"Collect memory dump and disk artifacts from the affected system for forensic analysis\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"mshta.exe is explicitly listed as a high-priority execution indicator in the threat intelligence context as a living-off-the-land binary. Execution with a remote URL argument from explorer.exe parent process indicates user-initiated execution, likely from a malicious link or attachment. This matches the pattern of browser/user interaction leading to script interpreter abuse and warrants immediate escalation and containment.\"\n}\n```",
+  "prompt_sha256": "6e61463325b3de12fb3ee41f84e79fd4c8fe9b2344d2b1257d4a7d6002e6293c",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"high\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1218.005\",\"T1105\"],\"summary\":\"mshta.exe was launched from explorer.exe with a remote HTA URL (https://203.0.113.21/a.hta), which is consistent with LOLBin abuse to fetch and execute remote code, a possible initial-access or command-and-control stage.\",\"recommended_actions\":[\"Isolate the affected host from the network pending investigation\",\"Block IP 203.0.113.21 and the URL at the proxy, firewall, and EDR\",\"Pull the full process tree and command line for mshta.exe, and identify any child processes such as powershell, cmd, or rundll32\",\"Pivot to network logs for connections to 203.0.113.21 and any later C2 or exfiltration traffic\",\"Retrieve a.hta from the host cache or proxy for analysis, and check the user's recent email and browser activity for the delivery vector\",\"Correlate the user's logon ID with authentication events and look for follow-on recon or lateral movement\"],\"escalate\":true,\"reasoning\":\"The context lists mshta.exe execution and LOLBins as high-priority Event ID 4688 patterns, and running an HTA directly from a raw-IP remote URL is a classic signed-binary proxy execution and remote payload delivery technique (T1218.005, T1105). The triage guidance calls for pivoting from suspicious processes to network events to find C2, and remote code retrieval indicates an exploit or C2 attempt that warrants escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 800,
-    "output_tokens": 319
+    "input_tokens": 1312,
+    "output_tokens": 500
   },
-  "latency_seconds": 8.306,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:58Z"
+  "latency_seconds": 5.213,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:48Z"
 }

@@ -1,13 +1,14 @@
 {
   "case_id": "NOISE-002",
-  "prompt_sha256": "a2bbff1120de5842c85df1bf169460f92fa04d90fa635a8442af00815f50142f",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"medium\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1110\"],\n  \"summary\": \"Multiple failed SSH authentication attempts detected against root account from external IP 203.0.113.9, indicating potential brute force activity.\",\n  \"recommended_actions\": [\"Block source IP 203.0.113.9 at firewall if not legitimate\", \"Review all authentication logs for this IP across other systems\", \"Verify no successful authentication occurred from this source\", \"Ensure SSH hardening is in place (disable root login, implement fail2ban)\"],\n  \"escalate\": false,\n  \"reasoning\": \"Three consecutive failed password attempts for root account from single external IP matches high-priority pattern for SSH brute force attacks identified in threat intelligence. No successful authentication observed in this log sample, suggesting attack was unsuccessful. This is a common reconnaissance/credential access attempt that warrants blocking but does not require immediate escalation unless successful login is detected.\",\n  \"confidence_note\": \"T1110 inferred as brute force technique though not explicitly listed in provided context\"\n}\n```",
+  "prompt_sha256": "dee67ed47e3c12128fe7f6fab2e95b444a8eb4dc32493f3a52b1eed742e1fb88",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"medium\",\"confidence\":\"medium\",\"mitre_techniques\":[\"T1110.001\"],\"summary\":\"Three failed SSH password attempts for root from external IP 203.0.113.9 within about two seconds suggest password-guessing brute force; no successful login appears in the excerpt, and the cron run-parts and ntpd entries look like routine system activity.\",\"recommended_actions\":[\"Search /var/log/auth.log or /var/log/secure for any later successful login from 203.0.113.9 or other sources, especially for root.\",\"Block or rate-limit 203.0.113.9 at the perimeter or with fail2ban, and check the IP against threat intelligence such as known malicious IPs or Tor exit nodes.\",\"Disable direct root SSH login (PermitRootLogin no) and enforce key-based authentication with MFA.\",\"Review the hourly cron jobs to confirm the root run-parts entry matches the expected baseline with no unauthorized entries.\",\"Escalate right away if any matching successful authentication, new SSH key, or sudo or su activity follows these failures.\"],\"escalate\":false,\"reasoning\":\"The context lists failed SSH attempts from external IPs as a high-priority brute-force pattern, and this alert shows repeated rapid root password failures from 203.0.113.9. The context also flags multiple failures followed by success as the key sign of a successful compromise, and no success appears here, so this is an unsuccessful credential-guessing attempt that warrants containment and monitoring rather than escalation for now.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 872,
-    "output_tokens": 253
+    "input_tokens": 1417,
+    "output_tokens": 828
   },
-  "latency_seconds": 7.569,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:06Z"
+  "latency_seconds": 8.674,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:10Z"
 }
