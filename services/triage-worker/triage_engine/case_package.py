@@ -17,7 +17,7 @@ TRIAGE_FIELDS = (
 )
 
 VERSION_META = {
-    "model": "claude-sonnet-4-5",
+    "model": "claude-opus-5-5",
     "embeddings": "all-MiniLM-L6-v2",
     "corpus_chunks": 109,
     "prompt_version": "1.0",

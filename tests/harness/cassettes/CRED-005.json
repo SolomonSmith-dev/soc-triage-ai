@@ -1,13 +1,14 @@
 {
   "case_id": "CRED-005",
-  "prompt_sha256": "eeb35cc4fba8bd3dfd0236ea862f2a214bf781d0f963c4effe3fff880bce00a7",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"critical\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [\"T1003.003\", \"T1570\"],\n  \"summary\": \"Unauthorized ntdsutil.exe IFM snapshot creation on domain controller by non-approved account with staged output indicates potential NTDS credential theft.\",\n  \"recommended_actions\": [\n    \"Immediately isolate DC-02 from the network and identify the account that executed ntdsutil.exe\",\n    \"Review access logs for the staging share to identify who accessed the IFM snapshot files and confirm if ntds.dit was exfiltrated\",\n    \"Reset krbtgt account password twice and force password resets for all privileged accounts\",\n    \"Hunt for lateral movement indicators and additional credential dumping tools across the environment\"\n  ],\n  \"escalate\": true,\n  \"reasoning\": \"The use of ntdsutil.exe to create an Install From Media (IFM) snapshot on a domain controller is a known method for extracting ntds.dit, which contains all Active Directory credentials including password hashes (T1003.003). The subsequent copying to a staging share suggests preparation for exfiltration or lateral tool transfer (T1570). Execution by an unauthorized account significantly elevates the threat.\"\n}\n```",
+  "prompt_sha256": "de5e1a285b2f31d61cd45a8188f4ef56a56aa4f99a2acbfafc61e5d1032b0c94",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"critical\",\"confidence\":\"high\",\"mitre_techniques\":[\"T1003.003\",\"T1074\"],\"summary\":\"An account not on the Domain Admins change-approval list used ntdsutil.exe to create an IFM snapshot on domain controller DC-02 and copied the output to a staging share, which indicates likely NTDS.dit credential theft and staging for exfiltration.\",\"recommended_actions\":[\"Escalate immediately to Tier 2/IR and treat as a potential full domain credential compromise\",\"Disable or suspend the account that ran ntdsutil.exe and review its recent logons (Event IDs 4624/4672) and process creation (4688) history\",\"Isolate or lock down the staging share, preserve the IFM output as evidence, and identify any hosts or accounts that accessed or copied it\",\"Check for follow-on activity such as DCSync, pass-the-hash (Type 9 followed by network logons), or lateral tool transfer from DC-02\",\"Prepare a domain credential reset plan, including a double KRBTGT reset and privileged account password rotation, if exfiltration is confirmed\"],\"escalate\":true,\"reasoning\":\"The context lists T1003.003 NTDS as ntds.dit extraction on domain controllers, and creating an ntdsutil IFM snapshot is a standard way to obtain ntds.dit, done here by an unapproved account on DC-02. Copying the output to a staging share is data staging ahead of possible exfiltration, which together amounts to credential theft requiring escalation.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 837,
-    "output_tokens": 295
+    "input_tokens": 1368,
+    "output_tokens": 501
   },
-  "latency_seconds": 7.51,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:50Z"
+  "latency_seconds": 5.102,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:42Z"
 }

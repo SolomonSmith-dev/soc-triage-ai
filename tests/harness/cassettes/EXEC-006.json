@@ -1,13 +1,14 @@
 {
   "case_id": "EXEC-006",
-  "prompt_sha256": "59e24c02e876fb4639edf6ed11b80d41e60f83437407e38c0781e101c65e302b",
-  "model": "claude-sonnet-4-5",
-  "response_text": "```json\n{\n  \"severity\": \"informational\",\n  \"confidence\": \"high\",\n  \"mitre_techniques\": [],\n  \"summary\": \"Scheduled PowerShell execution of signed internal backup script by authorized service account with 400-day execution history indicates legitimate administrative activity.\",\n  \"recommended_actions\": [\"Document the alert as benign scheduled task activity\", \"Verify svc_backup account is still authorized for this task\", \"Confirm Backup-Config.ps1 signature and file hash remain unchanged\"],\n  \"escalate\": false,\n  \"reasoning\": \"The alert describes a routine scheduled task executed by a dedicated service account (svc_backup) running a signed internal script with a consistent 400-day execution pattern. The use of -ExecutionPolicy Bypass is standard for automated scripts. No indicators of malicious activity are present; this represents expected administrative behavior.\"\n}\n```",
+  "prompt_sha256": "13019f2266fa2d9f1b75cde60204b7ca783b18af4d9eabcd3eb1873e5246a2f8",
+  "model": "claude-opus-5-5",
+  "response_text": "{\"severity\":\"informational\",\"confidence\":\"medium\",\"mitre_techniques\":[],\"summary\":\"PowerShell with -ExecutionPolicy Bypass ran the signed internal script Backup-Config.ps1 as svc_backup on its established nightly 01:00 schedule, consistent with a long-running benign backup job.\",\"recommended_actions\":[\"Verify the Backup-Config.ps1 signature and file hash against the approved baseline, and confirm it has not been modified recently.\",\"Confirm the scheduled task definition and svc_backup account permissions are unchanged and match change-management records.\",\"If verified, create a narrowly scoped tuning exception for this script hash, account and schedule to reduce recurring noise.\"],\"escalate\":false,\"reasoning\":\"The context's high-priority PowerShell patterns are -enc, -encodedcommand or hidden-window flags, and this alert shows none of them, nor any recon commands, LOLBin abuse or new service or autostart creation. A signed internal script running on a 400-day consistent schedule under its designated service account matches routine automation rather than an exploit, credential theft or C2 indicator.\"}",
+  "stop_reason": "end_turn",
   "usage": {
-    "input_tokens": 790,
-    "output_tokens": 199
+    "input_tokens": 1326,
+    "output_tokens": 603
   },
-  "latency_seconds": 5.18,
-  "git_sha": "4f9aec7",
-  "recorded_at": "2026-10-09T04:37:57Z"
+  "latency_seconds": 8.397,
+  "git_sha": "d87d887",
+  "recorded_at": "2026-12-05T04:00:56Z"
 }
