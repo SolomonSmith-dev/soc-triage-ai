@@ -5,7 +5,7 @@ torch==2.13.0
 # The embedding stack, pinned to the versions CI's space-app job installs and checks the recordings with. pip does
 # not hold transformers to a torch it supports, so an unpinned release could break with the torch above.
 sentence-transformers==6.3.0
-transformers==5.23.0
+transformers==5.25.0
 tokenizers==0.23.3
 soc-contracts @ https://github.com/SolomonSmith-dev/soc-triage-ai/archive/main.tar.gz#subdirectory=packages/contracts
 triage-engine @ https://github.com/SolomonSmith-dev/soc-triage-ai/archive/main.tar.gz#subdirectory=services/triage-worker
